@@ -18,15 +18,15 @@
  */
 export interface PanelState<TDefaults extends object = Record<string, any>> {
   /** Returns the state key, such as `"view"` or `"dialog"`. */
-  key: () => string;
+  key: () => string
 
-  defaults: () => TDefaults;
+  defaults: () => TDefaults
 
   /**
    * Restores the default state; on a feature, also clears its event
    * listeners.
    */
-  reset: () => void;
+  reset: () => void
 
   /**
    * Sets a new state, filling missing and `null` properties from defaults; on
@@ -35,13 +35,13 @@ export interface PanelState<TDefaults extends object = Record<string, any>> {
    * @param state - Partial state to merge
    * @returns The complete merged state
    */
-  set: (state: Partial<TDefaults>) => TDefaults;
+  set: (state: Partial<TDefaults>) => TDefaults
 
   /**
    * Returns the current state, limited to the keys of `defaults()`. A `null`
    * or `undefined` value falls back to its default.
    */
-  state: () => TDefaults;
+  state: () => TDefaults
 }
 // #endregion
 
@@ -50,14 +50,14 @@ export interface PanelState<TDefaults extends object = Record<string, any>> {
 /**
  * @source panel/src/panel/listeners.ts
  */
-export type PanelEventCallback<TReturn = any> = (...args: any[]) => TReturn;
+export type PanelEventCallback<TReturn = any> = (...args: any[]) => TReturn
 
 /**
  * @source panel/src/panel/listeners.ts
  */
 export type PanelEventListenerMap<TEvents extends string = string> = Partial<
   Record<TEvents, PanelEventCallback>
->;
+>
 
 /**
  * Event listener mixin of every feature and modal, such as `panel.view`,
@@ -78,7 +78,7 @@ export type PanelEventListenerMap<TEvents extends string = string> = Partial<
  * @source panel/src/panel/listeners.ts
  */
 export interface PanelEventListeners<TEvents extends string = string> {
-  on: PanelEventListenerMap<TEvents>;
+  on: PanelEventListenerMap<TEvents>
 
   /**
    * Registers the listener for `event`, replacing any other one with a
@@ -87,14 +87,14 @@ export interface PanelEventListeners<TEvents extends string = string> {
    * @param event - Event name to listen for
    * @param callback - Function to call when event fires
    */
-  addEventListener: (event: TEvents, callback: PanelEventCallback) => void;
+  addEventListener: (event: TEvents, callback: PanelEventCallback) => void
 
   /**
    * Registers multiple event listeners at once.
    *
    * @param listeners - Object mapping event names to callbacks
    */
-  addEventListeners: (listeners?: PanelEventListenerMap<TEvents>) => void;
+  addEventListeners: (listeners?: PanelEventListenerMap<TEvents>) => void
 
   /**
    * Emits an event, calling the registered listener if any.
@@ -103,18 +103,18 @@ export interface PanelEventListeners<TEvents extends string = string> {
    * @param args - Arguments to pass to the listener
    * @returns Listener result, or `undefined` when no listener is registered
    */
-  emit: <TReturn = any>(event: TEvents, ...args: any[]) => TReturn | undefined;
+  emit: <TReturn = any>(event: TEvents, ...args: any[]) => TReturn | undefined
 
   /** Checks if a listener is registered for `event`. */
-  hasEventListener: (event: TEvents) => boolean;
+  hasEventListener: (event: TEvents) => boolean
 
-  listeners: () => PanelEventListenerMap<TEvents>;
+  listeners: () => PanelEventListenerMap<TEvents>
 
   /** Removes the listener registered for `event`. */
-  removeEventListener: (event: TEvents) => void;
+  removeEventListener: (event: TEvents) => void
 
   /** Clears every registered listener. */
-  removeEventListeners: () => void;
+  removeEventListeners: () => void
 }
 // #endregion
 
@@ -127,30 +127,30 @@ export interface PanelEventListeners<TEvents extends string = string> {
  */
 export interface PanelFeatureDefaults {
   /** Current Vue component name to render. */
-  component: string | null;
+  component: string | null
 
   /** Whether a `get()`, `post()`, or non-silent `load()` call is running. */
-  isLoading: boolean;
+  isLoading: boolean
 
-  on: PanelEventListenerMap;
+  on: PanelEventListenerMap
 
   /** Relative path, used for API requests and URL building. */
-  path: string | null;
+  path: string | null
 
   /** Props passed to the Vue component. */
-  props: Record<string, any>;
+  props: Record<string, any>
 
   /** URL query parameters from the latest request. */
-  query: Record<string, any>;
+  query: Record<string, any>
 
   /** Previous path for navigation and redirects. */
-  referrer: string | null;
+  referrer: string | null
 
   /**
    * Server time in milliseconds when the view was sent; `null` on other
    * features.
    */
-  timestamp: number | null;
+  timestamp: number | null
 }
 
 /**
@@ -171,15 +171,13 @@ export interface PanelFeatureDefaults {
  * @source panel/src/panel/feature.ts
  * @source panel/src/panel/panel.ts
  */
-export interface PanelFeature<
-  TDefaults extends PanelFeatureDefaults = PanelFeatureDefaults,
->
+export interface PanelFeature<TDefaults extends PanelFeatureDefaults = PanelFeatureDefaults>
   extends PanelState<TDefaults>, PanelEventListeners, PanelFeatureDefaults {
   /**
    * Controller for canceling the pending request, created anew on each
    * `load()` call; `undefined` until the first load.
    */
-  abortController: AbortController | undefined;
+  abortController: AbortController | undefined
 
   /**
    * Sends a GET request and returns the response.
@@ -187,10 +185,7 @@ export interface PanelFeature<
    * @param url - URL to fetch
    * @returns Response data or `false` on error
    */
-  get: (
-    url: string | URL,
-    options?: PanelRequestOptions,
-  ) => Promise<Record<string, any> | false>;
+  get: (url: string | URL, options?: PanelRequestOptions) => Promise<Record<string, any> | false>
 
   /**
    * Loads a feature from the server and opens it. The response may open
@@ -200,10 +195,7 @@ export interface PanelFeature<
    * @param url - Feature URL to load
    * @returns The feature's state after loading
    */
-  load: (
-    url: string | URL,
-    options?: PanelRequestOptions,
-  ) => Promise<TDefaults>;
+  load: (url: string | URL, options?: PanelRequestOptions) => Promise<TDefaults>
 
   /**
    * Opens a feature by URL or state object.
@@ -215,7 +207,7 @@ export interface PanelFeature<
   open: (
     feature: string | URL | Partial<TDefaults>,
     options?: PanelRequestOptions | PanelEventCallback,
-  ) => Promise<TDefaults>;
+  ) => Promise<TDefaults>
 
   /**
    * Sends a POST request to the feature's path.
@@ -228,7 +220,7 @@ export interface PanelFeature<
   post: (
     value?: Record<string, any>,
     options?: PanelRequestOptions,
-  ) => Promise<Record<string, any> | false>;
+  ) => Promise<Record<string, any> | false>
 
   /**
    * Reloads the props from the server, updating them only when the response
@@ -237,7 +229,7 @@ export interface PanelFeature<
    * @returns The feature's state after refresh, or `undefined` when the
    *   request fails or the response targets another component
    */
-  refresh: (options?: PanelRefreshOptions) => Promise<TDefaults | undefined>;
+  refresh: (options?: PanelRefreshOptions) => Promise<TDefaults | undefined>
 
   /**
    * Reloads the feature by re-opening its current URL.
@@ -245,10 +237,10 @@ export interface PanelFeature<
    * @returns `false` if no path exists, otherwise the feature's state after
    *   re-opening
    */
-  reload: (options?: PanelRequestOptions) => Promise<TDefaults | false>;
+  reload: (options?: PanelRequestOptions) => Promise<TDefaults | false>
 
   /** Creates a full URL object for the current path and query. */
-  url: () => URL;
+  url: () => URL
 }
 // #endregion
 
@@ -261,16 +253,16 @@ export interface PanelFeature<
  */
 export interface PanelResponseActions {
   /** Global events to emit, each with the response as payload. */
-  event?: string | string[];
+  event?: string | string[]
   /** Text of the success notification. */
-  message?: string;
+  message?: string
   /** URL to open. */
-  redirect?: string | { url: string; options?: PanelRequestOptions } | null;
+  redirect?: string | { url: string; options?: PanelRequestOptions } | null
   /**
    * Whether to reload the view, or its reload options, when no `redirect` is
    * set.
    */
-  reload?: boolean | PanelRequestOptions;
+  reload?: boolean | PanelRequestOptions
 }
 
 /**
@@ -281,15 +273,15 @@ export interface PanelResponseActions {
  */
 export interface PanelModalSubmitResponse extends PanelResponseActions {
   /** Whether to emit the global `"success"` event, `true` when omitted. */
-  emit?: boolean;
+  emit?: boolean
   /** URL to navigate to, taking precedence over `redirect`. */
-  route?: PanelResponseActions["redirect"];
+  route?: PanelResponseActions['redirect']
   /**
    * Whether to reload the view, or its reload options, when neither `route`
    * nor `redirect` is set, `true` when omitted.
    */
-  reload?: boolean | PanelRequestOptions;
-  [key: string]: any;
+  reload?: boolean | PanelRequestOptions
+  [key: string]: any
 }
 
 /**
@@ -299,7 +291,7 @@ export interface PanelModalDefaults extends PanelFeatureDefaults {
   /**
    * ID that tells nested modals apart, generated when the state brings none.
    */
-  id: string | null;
+  id: string | null
 }
 
 /**
@@ -307,15 +299,12 @@ export interface PanelModalDefaults extends PanelFeatureDefaults {
  * @source panel/src/panel/modal.ts
  */
 export interface PanelModalListeners {
-  cancel: () => Promise<void>;
-  close: (id?: string | true) => Promise<void>;
-  input: (value: Record<string, any>) => void;
-  submit: (
-    value?: Record<string, any>,
-    options?: PanelRequestOptions,
-  ) => Promise<any>;
-  success: (response: PanelModalSubmitResponse | string) => any;
-  [key: string]: ((...args: any[]) => any) | undefined;
+  cancel: () => Promise<void>
+  close: (id?: string | true) => Promise<void>
+  input: (value: Record<string, any>) => void
+  submit: (value?: Record<string, any>, options?: PanelRequestOptions) => Promise<any>
+  success: (response: PanelModalSubmitResponse | string) => any
+  [key: string]: ((...args: any[]) => any) | undefined
 }
 
 /**
@@ -341,20 +330,18 @@ export interface PanelModalListeners {
  * @source panel/src/helpers/focus.ts
  * @source panel/src/panel/panel.ts
  */
-export interface PanelModal<
-  TDefaults extends PanelModalDefaults = PanelModalDefaults,
->
+export interface PanelModal<TDefaults extends PanelModalDefaults = PanelModalDefaults>
   extends PanelFeature<TDefaults>, PanelModalDefaults {
-  isOpen: boolean;
+  isOpen: boolean
 
   /** State snapshots of nested modals, for back navigation. */
-  history: PanelHistory<TDefaults & { id: string }>;
+  history: PanelHistory<TDefaults & { id: string }>
 
   /** Form value, read from `props.value`, or an empty object when unset. */
-  readonly value: Record<string, any>;
+  readonly value: Record<string, any>
 
   /** Cancels the modal by emitting `"cancel"` and closing. */
-  cancel: () => Promise<void>;
+  cancel: () => Promise<void>
 
   /**
    * Closes the modal and reopens the previous one when the history holds
@@ -364,7 +351,7 @@ export interface PanelModal<
    *
    * @param id - ID of the modal to close, or `true` to close all nested modals
    */
-  close: (id?: string | true) => Promise<void>;
+  close: (id?: string | true) => Promise<void>
 
   /**
    * Focuses the given input, else the first autofocus element, input, or
@@ -373,26 +360,26 @@ export interface PanelModal<
    *
    * @param input - Optional input name to focus
    */
-  focus: (input?: string) => void;
+  focus: (input?: string) => void
 
   /**
    * Navigates to a modal in history.
    *
    * @param id - Milestone ID
    */
-  goTo: (id: string) => void;
+  goTo: (id: string) => void
 
   /**
    * Updates the form value and emits the `"input"` event.
    * Ignored while the modal is closed.
    */
-  input: (value: Record<string, any>) => void;
+  input: (value: Record<string, any>) => void
 
   /**
    * Returns the listeners to bind on the modal component via `v-on`:
    * `cancel`, `close`, `input`, `submit`, `success`, plus custom listeners.
    */
-  listeners: () => PanelModalListeners;
+  listeners: () => PanelModalListeners
 
   /**
    * Opens the modal by URL or state object.
@@ -405,14 +392,14 @@ export interface PanelModal<
   open: (
     modal: string | URL | Partial<TDefaults>,
     options?: PanelRequestOptions | PanelEventCallback,
-  ) => Promise<TDefaults>;
+  ) => Promise<TDefaults>
 
   /**
    * Reloads the modal by closing it and re-opening its current URL.
    *
    * @returns `false` if no path exists, otherwise the `open()` result
    */
-  reload: (options?: PanelRequestOptions) => Promise<TDefaults | false>;
+  reload: (options?: PanelRequestOptions) => Promise<TDefaults | false>
 
   /**
    * Submits the modal form to the `submit` listener if one is registered,
@@ -424,10 +411,7 @@ export interface PanelModal<
    *   the request fails, otherwise the `success()` result; `undefined` while
    *   loading or when closing without a path
    */
-  submit: (
-    value?: Record<string, any>,
-    options?: PanelRequestOptions,
-  ) => Promise<any>;
+  submit: (value?: Record<string, any>, options?: PanelRequestOptions) => Promise<any>
 
   /**
    * Handles the submit response: closes the modal, shows the success
@@ -437,7 +421,7 @@ export interface PanelModal<
    * @param success - Success response object or message string
    * @returns The `success` listener's result if one is registered, `undefined` for a string message, otherwise the given response
    */
-  success: (success: PanelModalSubmitResponse | string) => any;
+  success: (success: PanelModalSubmitResponse | string) => any
 }
 // #endregion
 
@@ -448,8 +432,8 @@ export interface PanelModal<
  * @source panel/src/helpers/history.ts
  */
 export interface PanelHistoryMilestone {
-  id: string;
-  [key: string]: any;
+  id: string
+  [key: string]: any
 }
 
 /**
@@ -469,10 +453,8 @@ export interface PanelHistoryMilestone {
  *
  * @source panel/src/helpers/history.ts
  */
-export interface PanelHistory<
-  TMilestone extends { id: string } = PanelHistoryMilestone,
-> {
-  milestones: TMilestone[];
+export interface PanelHistory<TMilestone extends { id: string } = PanelHistoryMilestone> {
+  milestones: TMilestone[]
 
   /**
    * Adds a state to history. A state whose `id` is already stored is
@@ -482,21 +464,21 @@ export interface PanelHistory<
    * @param replace - If `true`, replaces the last milestone instead of adding
    * @throws Error if state has no `id`
    */
-  add: (state: TMilestone, replace?: boolean) => void;
+  add: (state: TMilestone, replace?: boolean) => void
 
   /**
    * Returns the milestone at an index, or `undefined`. Negative indices
    * count from the end, `-1` being the last.
    */
-  at: (index: number) => TMilestone | undefined;
+  at: (index: number) => TMilestone | undefined
 
-  clear: () => void;
+  clear: () => void
 
   /**
    * Returns all milestones when `id` is `null` or omitted, otherwise the
    * milestone with that ID, or `undefined` if none matches.
    */
-  get: (id?: string | null) => TMilestone | TMilestone[] | undefined;
+  get: (id?: string | null) => TMilestone | TMilestone[] | undefined
 
   /**
    * Navigates to a milestone, removing all items after it.
@@ -504,25 +486,25 @@ export interface PanelHistory<
    * @param id - Milestone ID to navigate to
    * @returns The milestone, or `undefined` if not found
    */
-  goto: (id: string) => TMilestone | undefined;
+  goto: (id: string) => TMilestone | undefined
 
   /** Checks if a milestone with the given ID exists in history. */
-  has: (id: string) => boolean;
+  has: (id: string) => boolean
 
   /**
    * Returns `true` when more than one milestone is stored.
    */
-  hasPrevious: () => boolean;
+  hasPrevious: () => boolean
 
   /**
    * Returns the array index of the milestone with the given ID, or `-1` if
    * not found.
    */
-  index: (id: string) => number;
+  index: (id: string) => number
 
-  isEmpty: () => boolean;
+  isEmpty: () => boolean
 
-  last: () => TMilestone | undefined;
+  last: () => TMilestone | undefined
 
   /**
    * Removes the milestone with the given ID, or the last one when `id` is
@@ -530,13 +512,13 @@ export interface PanelHistory<
    *
    * @returns Updated milestones array
    */
-  remove: (id?: string | null) => TMilestone[];
+  remove: (id?: string | null) => TMilestone[]
 
   /** Removes the last milestone and returns the remaining ones. */
-  removeLast: () => TMilestone[];
+  removeLast: () => TMilestone[]
 
   /** Replaces the milestone at an index; `-1` replaces the last one. */
-  replace: (index: number, state: TMilestone) => void;
+  replace: (index: number, state: TMilestone) => void
 }
 // #endregion
 
@@ -549,58 +531,55 @@ export interface PanelHistory<
  * @source panel/src/helpers/url.ts
  * @source src/Panel/State.php
  */
-export interface PanelRequestOptions extends Omit<
-  RequestInit,
-  "body" | "headers" | "referrer"
-> {
-  headers?: Record<string, string>;
+export interface PanelRequestOptions extends Omit<RequestInit, 'body' | 'headers' | 'referrer'> {
+  headers?: Record<string, string>
   /**
    * Request body. Forms, `FormData`, and objects are sent as JSON;
    * strings are sent as-is.
    */
-  body?: string | FormData | HTMLFormElement | Record<string, any> | null;
+  body?: string | FormData | HTMLFormElement | Record<string, any> | null
   /**
    * Query parameters. Nested objects become `parent[child]` keys; `null`
    * removes the param, even one already in the URL.
    */
-  query?: Record<string, any>;
+  query?: Record<string, any>
   /** If `true`, `load()` skips setting the feature's `isLoading` state. */
-  silent?: boolean;
-  on?: PanelEventListenerMap;
+  silent?: boolean
+  on?: PanelEventListenerMap
   /**
    * Content language code sent as the `x-language` header, the browser tab's
    * current content language when omitted; an empty value omits the header.
    */
-  language?: string | null;
+  language?: string | null
   /**
    * CSRF token sent as the `x-csrf` header.
    * The system token when omitted; `false` omits the header.
    */
-  csrf?: string | false;
+  csrf?: string | false
   /**
    * Globals to add to the response, sent as the `x-panel-globals` header:
    * `config`, `system`, `translation`, or `urls`; other names are ignored.
    * Arrays are joined with commas; strings are forwarded as-is.
    */
-  globals?: string | string[];
+  globals?: string | string[]
   /**
    * Referrer path sent as the `x-panel-referrer` header.
    * The current view path when omitted; `false` omits the header.
    */
-  referrer?: string | false;
+  referrer?: string | false
   /**
    * Interface translation code sent as the `x-panel-translation` header, the
    * current interface translation when omitted; an empty value omits the
    * header. When it differs from the user's interface language, the response
    * adds the `translation` global.
    */
-  translation?: string | null;
+  translation?: string | null
   /**
    * If `true`, sends the request to a third-party URL without the Panel's
    * headers, adding a JSON `content-type` only when a body is sent. A failed
    * request throws but does not mark the Panel offline.
    */
-  external?: boolean;
+  external?: boolean
 }
 
 /**
@@ -608,7 +587,7 @@ export interface PanelRequestOptions extends Omit<
  */
 export interface PanelRefreshOptions extends PanelRequestOptions {
   /** URL to refresh from, the current URL when omitted. */
-  url?: string | URL;
+  url?: string | URL
 }
 // #endregion
 
@@ -625,7 +604,7 @@ export interface PanelRefreshOptions extends PanelRequestOptions {
  * @source panel/src/components/Dialogs/Elements/Notification.vue
  * @source panel/src/components/Drawers/Elements/Notification.vue
  */
-export type PanelContext = "view" | "dialog" | "drawer";
+export type PanelContext = 'view' | 'dialog' | 'drawer'
 
 /**
  * Notification type, which decides behavior and persistence. The `success()`
@@ -637,7 +616,7 @@ export type PanelContext = "view" | "dialog" | "drawer";
  * @source panel/src/components/View/Notifications.vue
  * @source panel/src/components/Misc/Fatal.vue
  */
-export type NotificationType = "error" | "fatal";
+export type NotificationType = 'error' | 'fatal'
 
 /**
  * Visual theme for notifications.
@@ -656,13 +635,13 @@ export type NotificationType = "error" | "fatal";
  * @source panel/src/styles/utilities/theme.css
  */
 export type NotificationTheme =
-  | "positive"
-  | "negative"
-  | "notice"
-  | "warning"
-  | "info"
-  | "love"
-  | "passive"
-  | "text"
-  | (string & {});
+  | 'positive'
+  | 'negative'
+  | 'notice'
+  | 'warning'
+  | 'info'
+  | 'love'
+  | 'passive'
+  | 'text'
+  | (string & {})
 // #endregion

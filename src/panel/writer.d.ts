@@ -2,7 +2,7 @@
  * Types for the Kirby Writer, the ProseMirror-based rich text editor.
  */
 
-import type { InputRule } from "prosemirror-inputrules";
+import type { InputRule } from 'prosemirror-inputrules'
 import type {
   Attrs,
   Fragment,
@@ -15,7 +15,7 @@ import type {
   Node as ProseMirrorNode,
   Schema,
   Slice,
-} from "prosemirror-model";
+} from 'prosemirror-model'
 import type {
   Command,
   EditorState,
@@ -23,12 +23,8 @@ import type {
   PluginSpec,
   Selection as ProseMirrorSelection,
   Transaction,
-} from "prosemirror-state";
-import type {
-  EditorView,
-  MarkViewConstructor,
-  NodeViewConstructor,
-} from "prosemirror-view";
+} from 'prosemirror-state'
+import type { EditorView, MarkViewConstructor, NodeViewConstructor } from 'prosemirror-view'
 
 // #region Writer Toolbar
 
@@ -44,35 +40,35 @@ export interface WriterToolbarButton {
    * block dropdown also marks an entry as current when its `id` matches the
    * active node's entry, so node buttons there need a unique `id`.
    */
-  id?: string;
+  id?: string
   /** Command name to execute, the button's key when omitted. */
-  command?: string;
+  command?: string
   /** Icon name from Kirby's icon set. */
-  icon: string;
-  label: string;
+  icon: string
+  label: string
   /**
    * Name of the mark or node the button belongs to, filled in for a single
    * button. A button in an array sets it itself, or the toolbar never marks
    * the button current.
    */
-  name?: string;
+  name?: string
   /**
    * Node attributes that mark this button as current when they equal the
    * active node's attributes, for nodes with several buttons such as headings.
    * List every attribute of the node, in the schema's order.
    */
-  attrs?: Record<string, any>;
+  attrs?: Record<string, any>
   /**
    * Whether a separator line follows this button in the block dropdown.
    * Ignored for inline buttons and after the last entry.
    */
-  separator?: boolean;
+  separator?: boolean
   /**
    * Whether a node button shows inline in the toolbar instead of in the block dropdown.
    */
-  inline?: boolean;
+  inline?: boolean
   /** Node names whose dropdown buttons stay enabled while this button's node is active. */
-  when?: string[];
+  when?: string[]
 }
 // #endregion
 
@@ -84,11 +80,11 @@ export interface WriterToolbarButton {
  * @source panel/src/components/Forms/Writer/Editor.ts
  */
 export interface WriterEditorTransactionPayload {
-  editor: WriterEditor;
-  getHTML: (fragment?: Fragment) => string;
-  getJSON: () => Record<string, any>;
-  state: EditorState;
-  transaction: Transaction;
+  editor: WriterEditor
+  getHTML: (fragment?: Fragment) => string
+  getJSON: () => Record<string, any>
+  state: EditorState
+  transaction: Transaction
 }
 
 /**
@@ -97,10 +93,10 @@ export interface WriterEditorTransactionPayload {
  * @source panel/src/components/Forms/Writer/Editor.ts
  */
 export interface WriterEditorSelectPayload extends WriterEditorTransactionPayload {
-  from: number;
+  from: number
   /** Whether the selection differs from the one before the transaction. */
-  hasChanged: boolean;
-  to: number;
+  hasChanged: boolean
+  to: number
 }
 
 /**
@@ -115,22 +111,22 @@ export interface WriterEditorSelectPayload extends WriterEditorTransactionPayloa
  * @source panel/src/components/Forms/Writer/Emitter.ts
  */
 export interface WriterEditorEvents {
-  blur: { event: FocusEvent; state: EditorState; view: EditorView };
-  deselect: WriterEditorSelectPayload;
-  drop: { event: DragEvent; moved: boolean; slice: Slice; view: EditorView };
+  blur: { event: FocusEvent; state: EditorState; view: EditorView }
+  deselect: WriterEditorSelectPayload
+  drop: { event: DragEvent; moved: boolean; slice: Slice; view: EditorView }
   /** The editor, sent when the email toolbar button is clicked without Alt or Meta held. */
-  email: WriterEditor;
-  focus: { event: FocusEvent; state: EditorState; view: EditorView };
-  init: { state: EditorState; view: EditorView };
+  email: WriterEditor
+  focus: { event: FocusEvent; state: EditorState; view: EditorView }
+  init: { state: EditorState; view: EditorView }
   /** The editor, sent when the link toolbar button is clicked without Alt or Meta held. */
-  link: WriterEditor;
-  select: WriterEditorSelectPayload;
-  transaction: WriterEditorTransactionPayload;
+  link: WriterEditor
+  select: WriterEditorSelectPayload
+  transaction: WriterEditorTransactionPayload
   /**
    * Payload of a document change. `setContent()` and `clearContent()` skip it
    * unless `emitUpdate` is `true`.
    */
-  update: WriterEditorTransactionPayload;
+  update: WriterEditorTransactionPayload
 }
 
 /**
@@ -154,75 +150,75 @@ export interface WriterEditor {
    * reactive, refreshed after every transaction.
    */
   active: {
-    isCursorAtEnd: boolean;
-    isCursorAtStart: boolean;
-    marks: string[];
-    nodes: string[];
-    markAttrs: Record<string, Record<string, any>>;
-    nodeAttrs: Record<string, Record<string, any>>;
-  };
-  activeMarks: string[];
+    isCursorAtEnd: boolean
+    isCursorAtStart: boolean
+    marks: string[]
+    nodes: string[]
+    markAttrs: Record<string, Record<string, any>>
+    nodeAttrs: Record<string, Record<string, any>>
+  }
+  activeMarks: string[]
   /**
    * Attributes of every schema mark, keyed by name; `{}` for a mark the
    * selection lacks.
    */
-  activeMarkAttrs: Record<string, Record<string, any>>;
-  activeNodes: string[];
+  activeMarkAttrs: Record<string, Record<string, any>>
+  activeNodes: string[]
   /**
    * Attributes of every schema node, keyed by name; `{}` for a node the
    * selection lacks.
    */
-  activeNodeAttrs: Record<string, Record<string, any>>;
+  activeNodeAttrs: Record<string, Record<string, any>>
   /**
    * Fresh `doc`, `text`, and `paragraph` nodes on every read, not bound to the
    * editor.
    */
-  builtInExtensions: WriterNodeExtension[];
+  builtInExtensions: WriterNodeExtension[]
   /**
    * Commands from all extensions, keyed by command name. Each focuses the
    * view before it runs and returns `false` while the editor is not editable.
    */
-  commands: Record<string, (attrs?: any) => any>;
+  commands: Record<string, (attrs?: any) => any>
   /** The DOM element the editor is mounted to. */
-  element: HTMLElement | null;
+  element: HTMLElement | null
   /** Event handlers passed via `options.events`. */
-  events: Record<string, (...args: any[]) => any>;
-  extensions: WriterExtensions;
-  focused: boolean;
-  inputRules: InputRule[];
-  keymaps: Plugin[];
+  events: Record<string, (...args: any[]) => any>
+  extensions: WriterExtensions
+  focused: boolean
+  inputRules: InputRule[]
+  keymaps: Plugin[]
   /** Raw mark specs; `schema.marks` holds the `MarkType` instances. */
-  marks: Record<string, MarkSpec>;
+  marks: Record<string, MarkSpec>
   /** Raw node specs; `schema.nodes` holds the `NodeType` instances. */
-  nodes: Record<string, NodeSpec>;
+  nodes: Record<string, NodeSpec>
   /** Options merged over the defaults, so every key is set. */
-  options: Required<WriterEditorOptions>;
-  pasteRules: Plugin[];
+  options: Required<WriterEditorOptions>
+  pasteRules: Plugin[]
   /** ProseMirror plugins contributed by the extensions. */
-  plugins: Plugin[];
-  schema: Schema;
-  selection: ProseMirrorSelection;
-  selectionAtEnd: ProseMirrorSelection;
-  selectionAtStart: ProseMirrorSelection;
-  selectionIsAtEnd: boolean;
-  selectionIsAtStart: boolean;
+  plugins: Plugin[]
+  schema: Schema
+  selection: ProseMirrorSelection
+  selectionAtEnd: ProseMirrorSelection
+  selectionAtStart: ProseMirrorSelection
+  selectionIsAtEnd: boolean
+  selectionIsAtStart: boolean
   /** Current state of the view, `undefined` wherever `view` is `null`. */
-  state: EditorState;
+  state: EditorState
   /**
    * ProseMirror view, created after the extensions are set up, so `null`
    * inside their `init()`, `keys()`, `inputRules()`, `pasteRules()`, and
    * `plugins()`, and again after `destroy()`.
    */
-  view: EditorView;
+  view: EditorView
   // #endregion
 
   // #region Methods
 
-  blur: () => void;
+  blur: () => void
   /** Returns toolbar buttons for the given type, `mark` when omitted. */
-  buttons: (type?: "mark" | "node") => Record<string, WriterToolbarButton>;
-  clearContent: (emitUpdate?: boolean) => void;
-  command: (command: string, attrs?: any) => void;
+  buttons: (type?: 'mark' | 'node') => Record<string, WriterToolbarButton>
+  clearContent: (emitUpdate?: boolean) => void
+  command: (command: string, attrs?: any) => void
   /**
    * Creates a ProseMirror document from content.
    *
@@ -233,54 +229,46 @@ export interface WriterEditor {
     content: string | Record<string, any> | null,
     parseOptions?: ParseOptions,
   ) => ProseMirrorNode) &
-    ((
-      content: unknown,
-      parseOptions?: ParseOptions,
-    ) => ProseMirrorNode | false);
-  destroy: () => void;
+    ((content: unknown, parseOptions?: ParseOptions) => ProseMirrorNode | false)
+  destroy: () => void
   /**
    * Applies a transaction to the view and emits the matching editor events;
    * a transaction with the `preventUpdate` meta emits no `update`.
    */
-  dispatchTransaction: (transaction: Transaction) => void;
-  emit: (<K extends keyof WriterEditorEvents>(
-    event: K,
-    payload: WriterEditorEvents[K],
-  ) => this) &
-    ((event: string, ...args: any[]) => this);
+  dispatchTransaction: (transaction: Transaction) => void
+  emit: (<K extends keyof WriterEditorEvents>(event: K, payload: WriterEditorEvents[K]) => this) &
+    ((event: string, ...args: any[]) => this)
   /**
    * Focuses the editor and moves the cursor: `"start"` or `true` to the
    * start, `"end"` to the end, a number to that position. Without a position
    * it keeps the selection and does nothing while the editor has focus;
    * `false` does nothing.
    */
-  focus: (position?: "start" | "end" | number | boolean | null) => void;
+  focus: (position?: 'start' | 'end' | number | boolean | null) => void
   /** @param fragment - Fragment to serialize (default: the whole document) */
-  getHTML: (fragment?: Fragment) => string;
-  getHTMLStartToSelection: () => string;
-  getHTMLSelectionToEnd: () => string;
+  getHTML: (fragment?: Fragment) => string
+  getHTMLStartToSelection: () => string
+  getHTMLSelectionToEnd: () => string
   /** Returns the HTML before and after the selection, in that order. */
-  getHTMLStartToSelectionToEnd: () => [string, string];
-  getJSON: () => Record<string, any>;
+  getHTMLStartToSelectionToEnd: () => [string, string]
+  getJSON: () => Record<string, any>
   /**
    * Returns the attributes of the named mark in the selection: `{}` when no
    * text in the selection carries the mark, `undefined` without a name or for
    * a name the schema lacks.
    */
-  getMarkAttrs: <T extends object = Record<string, any>>(
-    type?: string | null,
-  ) => T | undefined;
+  getMarkAttrs: <T extends object = Record<string, any>>(type?: string | null) => T | undefined
   /**
    * Inserts text at the current selection; with `selected`, selects the
    * inserted text.
    */
-  insertText: (text: string, selected?: boolean) => void;
-  isEditable: () => boolean;
+  insertText: (text: string, selected?: boolean) => void
+  isEditable: () => boolean
   /**
    * Checks if the document has no text, so a document holding only non-text
    * nodes such as a horizontal rule counts as empty.
    */
-  isEmpty: () => boolean;
+  isEmpty: () => boolean
   /**
    * Unsubscribes from events.
    *
@@ -291,7 +279,7 @@ export interface WriterEditor {
     event: K,
     fn?: (payload: WriterEditorEvents[K]) => void,
   ) => this) &
-    ((event?: string, fn?: (...args: any[]) => any) => this);
+    ((event?: string, fn?: (...args: any[]) => any) => this)
   /**
    * Subscribes to an event.
    *
@@ -301,29 +289,29 @@ export interface WriterEditor {
     event: K,
     fn: (payload: WriterEditorEvents[K]) => void,
   ) => this) &
-    ((event: string, fn: (...args: any[]) => any) => this);
+    ((event: string, fn: (...args: any[]) => any) => this)
   /**
    * Removes a mark from the current selection. With a collapsed cursor, it
    * removes the whole run of that mark around the cursor, and returns `false`
    * when the cursor sits outside one. Returns `undefined` for a mark name the
    * schema lacks.
    */
-  removeMark: (mark: string) => boolean | undefined;
+  removeMark: (mark: string) => boolean | undefined
   /**
    * Returns the selection for a position: the current selection for `null`
    * or no position, the document start for `"start"` or `true`, its end for
    * `"end"`, and a collapsed `{ from, to }` range for a number.
    */
   selectionAtPosition: (
-    position?: "start" | "end" | number | true | null,
-  ) => ProseMirrorSelection | { from: number; to: number };
+    position?: 'start' | 'end' | number | true | null,
+  ) => ProseMirrorSelection | { from: number; to: number }
   /** Recomputes `active` from the current state. */
-  setActiveNodesAndMarks: () => void;
+  setActiveNodesAndMarks: () => void
   setContent: (
     content?: string | Record<string, any> | null,
     emitUpdate?: boolean,
     parseOptions?: ParseOptions,
-  ) => void;
+  ) => void
   /**
    * Selects the range between two positions, each clamped to the document's
    * first and last text positions.
@@ -331,15 +319,15 @@ export interface WriterEditor {
    * @param from - Start position (default: `0`)
    * @param to - End position (default: `0`)
    */
-  setSelection: (from?: number, to?: number) => void;
+  setSelection: (from?: number, to?: number) => void
   /** Toggles a mark on the current selection. */
-  toggleMark: (mark: string) => boolean | undefined;
+  toggleMark: (mark: string) => boolean | undefined
   /**
    * Sets the mark with the given attributes on the selection, or on the
    * mark's range around a collapsed cursor. Returns `false` when the cursor
    * is outside the mark and `undefined` for a name the schema lacks.
    */
-  updateMark: (mark: string, attrs: Record<string, any>) => boolean | undefined;
+  updateMark: (mark: string, attrs: Record<string, any>) => boolean | undefined
   // #endregion
 }
 
@@ -348,32 +336,28 @@ export interface WriterEditor {
  * @source panel/src/components/Forms/Writer/Extensions.ts
  */
 export interface WriterEditorOptions {
-  autofocus?: boolean | "start" | "end" | number;
-  content?: string | Record<string, any> | null;
+  autofocus?: boolean | 'start' | 'end' | number
+  content?: string | Record<string, any> | null
   /** `true` skips every input rule; an array names the extensions whose input rules are skipped. */
-  disableInputRules?: boolean | string[];
+  disableInputRules?: boolean | string[]
   /** `true` skips every paste rule; an array names the extensions whose paste rules are skipped. */
-  disablePasteRules?: boolean | string[];
-  editable?: boolean;
-  element?: HTMLElement | null;
-  extensions?: (WriterExtension | WriterMarkExtension | WriterNodeExtension)[];
-  emptyDocument?: { type: string; content?: Record<string, any>[] };
+  disablePasteRules?: boolean | string[]
+  editable?: boolean
+  element?: HTMLElement | null
+  extensions?: (WriterExtension | WriterMarkExtension | WriterNodeExtension)[]
+  emptyDocument?: { type: string; content?: Record<string, any>[] }
   /**
    * Listeners registered with `on()` at init, keyed by event name. `paste` is
    * never emitted: the view calls it with the clipboard event and its HTML and
    * plain text, and a return of `true` marks the paste as handled.
    */
   events?: {
-    paste?: (
-      event: ClipboardEvent,
-      html: string,
-      text: string,
-    ) => boolean | void;
-    [event: string]: ((...args: any[]) => any) | undefined;
-  };
-  inline?: boolean;
-  parseOptions?: ParseOptions;
-  topNode?: string;
+    paste?: (event: ClipboardEvent, html: string, text: string) => boolean | void
+    [event: string]: ((...args: any[]) => any) | undefined
+  }
+  inline?: boolean
+  parseOptions?: ParseOptions
+  topNode?: string
 }
 
 /**
@@ -382,25 +366,25 @@ export interface WriterEditorOptions {
  * @source panel/src/components/Forms/Writer/Extensions.ts
  */
 export interface WriterExtensions {
-  extensions: (WriterExtension | WriterMarkExtension | WriterNodeExtension)[];
-  editor: WriterEditor;
+  extensions: (WriterExtension | WriterMarkExtension | WriterNodeExtension)[]
+  editor: WriterEditor
 
   /** Returns toolbar buttons for the given type, `mark` when omitted. */
-  buttons: (type?: "mark" | "node") => Record<string, WriterToolbarButton>;
+  buttons: (type?: 'mark' | 'node') => Record<string, WriterToolbarButton>
   /** Raw mark schema definitions from all mark extensions. */
-  marks: Record<string, MarkSpec>;
+  marks: Record<string, MarkSpec>
   /** Views of the mark extensions that define one, keyed by mark name. */
-  markViews: Record<string, MarkViewConstructor>;
+  markViews: Record<string, MarkViewConstructor>
   /** Raw node schema definitions from all node extensions. */
-  nodes: Record<string, NodeSpec>;
+  nodes: Record<string, NodeSpec>
   /** Views of the node extensions that define one, keyed by node name. */
-  nodeViews: Record<string, NodeViewConstructor>;
+  nodeViews: Record<string, NodeViewConstructor>
   /**
    * Options of each extension, keyed by extension name. Assigning a changed
    * value updates the editor view. Reading it throws unless every extension
    * defines `options`.
    */
-  options: Record<string, Record<string, any>>;
+  options: Record<string, Record<string, any>>
 }
 // #endregion
 
@@ -432,48 +416,48 @@ export interface WriterUtils {
   // #region ProseMirror Commands
 
   /** Chains multiple commands, executing until one returns `true`. */
-  chainCommands: typeof import("prosemirror-commands").chainCommands;
+  chainCommands: typeof import('prosemirror-commands').chainCommands
   /** Exits a code block at the cursor position. */
-  exitCode: typeof import("prosemirror-commands").exitCode;
+  exitCode: typeof import('prosemirror-commands').exitCode
   /** Lifts content out of its wrapping node. */
-  lift: typeof import("prosemirror-commands").lift;
+  lift: typeof import('prosemirror-commands').lift
   /** Creates a command that sets the textblock type of the selection. */
-  setBlockType: typeof import("prosemirror-commands").setBlockType;
+  setBlockType: typeof import('prosemirror-commands').setBlockType
   /** Creates a command that toggles a mark on the selection. */
-  toggleMark: typeof import("prosemirror-commands").toggleMark;
+  toggleMark: typeof import('prosemirror-commands').toggleMark
   /** Creates a command that wraps the selection in a node type. */
-  wrapIn: typeof import("prosemirror-commands").wrapIn;
+  wrapIn: typeof import('prosemirror-commands').wrapIn
   // #endregion
 
   // #region ProseMirror Input Rules
 
   /** Creates an input rule that wraps matching text in a node. */
-  wrappingInputRule: typeof import("prosemirror-inputrules").wrappingInputRule;
+  wrappingInputRule: typeof import('prosemirror-inputrules').wrappingInputRule
   /** Creates an input rule that changes the textblock type. */
-  textblockTypeInputRule: typeof import("prosemirror-inputrules").textblockTypeInputRule;
+  textblockTypeInputRule: typeof import('prosemirror-inputrules').textblockTypeInputRule
   // #endregion
 
   // #region ProseMirror Schema List
 
   /** Returns the node map with list nodes appended. */
-  addListNodes: typeof import("prosemirror-schema-list").addListNodes;
+  addListNodes: typeof import('prosemirror-schema-list').addListNodes
   /** Creates a command that wraps the selection in a list. */
-  wrapInList: typeof import("prosemirror-schema-list").wrapInList;
+  wrapInList: typeof import('prosemirror-schema-list').wrapInList
   /** Creates a command that splits the list item at the cursor. */
-  splitListItem: typeof import("prosemirror-schema-list").splitListItem;
+  splitListItem: typeof import('prosemirror-schema-list').splitListItem
   /** Creates a command that lifts the selected list item out of its parent list. */
-  liftListItem: typeof import("prosemirror-schema-list").liftListItem;
+  liftListItem: typeof import('prosemirror-schema-list').liftListItem
   /** Creates a command that sinks the selected list item into a nested list. */
-  sinkListItem: typeof import("prosemirror-schema-list").sinkListItem;
+  sinkListItem: typeof import('prosemirror-schema-list').sinkListItem
   // #endregion
 
   // #region Custom Utilities
 
   /** Returns the attributes of the active mark of the given type, or `{}`. */
-  getMarkAttrs: (state: EditorState, type: MarkType) => Attrs;
+  getMarkAttrs: (state: EditorState, type: MarkType) => Attrs
 
   /** Returns the attributes of the active node of the given type, or `{}`. */
-  getNodeAttrs: (state: EditorState, type: NodeType) => Attrs;
+  getNodeAttrs: (state: EditorState, type: NodeType) => Attrs
 
   /**
    * Creates a command that replaces the selection with a new node of the given
@@ -484,7 +468,7 @@ export interface WriterUtils {
     attrs?: Attrs | null,
     content?: Fragment | ProseMirrorNode | ProseMirrorNode[] | null,
     marks?: Mark[] | null,
-  ) => Command;
+  ) => Command
 
   /**
    * Creates an input rule that marks the last capture group of a match and
@@ -497,10 +481,10 @@ export interface WriterUtils {
     regexp: RegExp,
     type: MarkType,
     getAttrs?: Attrs | ((match: RegExpMatchArray) => Attrs),
-  ) => InputRule;
+  ) => InputRule
 
   /** Checks if a mark of the given type is active in the current selection. */
-  markIsActive: (state: EditorState, type: MarkType) => boolean;
+  markIsActive: (state: EditorState, type: MarkType) => boolean
 
   /**
    * Creates a paste rule that marks the first capture group of each match in
@@ -514,7 +498,7 @@ export interface WriterUtils {
     regexp: RegExp,
     type: MarkType,
     getAttrs?: Attrs | ((match: RegExpMatchArray) => Attrs),
-  ) => Plugin;
+  ) => Plugin
 
   /**
    * Clamps a value between a minimum and maximum.
@@ -523,20 +507,20 @@ export interface WriterUtils {
    * @param min - The minimum allowed value (default: `0`)
    * @param max - The maximum allowed value (default: `0`)
    */
-  minMax: (value?: number, min?: number, max?: number) => number;
+  minMax: (value?: number, min?: number, max?: number) => number
 
   /** Creates an input rule that inserts a node when the pattern matches. */
   nodeInputRule: (
     regexp: RegExp,
     type: NodeType,
     getAttrs?: Attrs | ((match: RegExpMatchArray) => Attrs),
-  ) => InputRule;
+  ) => InputRule
 
   /**
    * Checks if a node of the given type, carrying `attrs` when given, is active
    * in the current selection.
    */
-  nodeIsActive: (state: EditorState, type: NodeType, attrs?: Attrs) => boolean;
+  nodeIsActive: (state: EditorState, type: NodeType, attrs?: Attrs) => boolean
 
   /**
    * Creates a paste rule that marks each whole match in pasted text.
@@ -548,14 +532,14 @@ export interface WriterUtils {
     regexp: RegExp,
     type: MarkType,
     getAttrs?: Attrs | ((match: string) => Attrs),
-  ) => Plugin;
+  ) => Plugin
 
   /**
    * Creates a command that removes a mark from the current selection. With a
    * collapsed cursor, it removes the whole run of that mark around the cursor,
    * and fails when the cursor sits outside one.
    */
-  removeMark: (type: MarkType) => Command;
+  removeMark: (type: MarkType) => Command
 
   /**
    * Creates a command that toggles between two block types.
@@ -563,11 +547,7 @@ export interface WriterUtils {
    * @param type - The block type to toggle to
    * @param toggleType - The block type to toggle back to, usually `paragraph`
    */
-  toggleBlockType: (
-    type: NodeType,
-    toggleType: NodeType,
-    attrs?: Attrs,
-  ) => Command;
+  toggleBlockType: (type: NodeType, toggleType: NodeType, attrs?: Attrs) => Command
 
   /**
    * Creates a command that lifts the selection out of a list of the given type,
@@ -576,17 +556,17 @@ export interface WriterUtils {
    * nodes count as lists, so inside any other list node it wraps the selection
    * in a new, nested list.
    */
-  toggleList: (type: NodeType, itemType: NodeType) => Command;
+  toggleList: (type: NodeType, itemType: NodeType) => Command
 
   /** Creates a command that toggles wrapping the selection in a node. */
-  toggleWrap: (type: NodeType, attrs?: Attrs) => Command;
+  toggleWrap: (type: NodeType, attrs?: Attrs) => Command
 
   /**
    * Creates a command that sets the mark with the given attributes on every
    * selected range, or on the mark's range around a collapsed cursor. The
    * command returns `false` when the cursor is outside the mark.
    */
-  updateMark: (type: MarkType, attrs: Attrs) => Command;
+  updateMark: (type: MarkType, attrs: Attrs) => Command
   // #endregion
 }
 // #endregion
@@ -618,10 +598,10 @@ export interface WriterUtils {
  */
 export interface WriterMarkContext {
   /** The ProseMirror schema with all registered nodes and marks. */
-  schema: Schema;
+  schema: Schema
   /** Type of the mark this extension defines. */
-  type: MarkType;
-  utils: WriterUtils;
+  type: MarkType
+  utils: WriterUtils
 }
 
 /**
@@ -642,10 +622,10 @@ export interface WriterMarkContext {
  */
 export interface WriterNodeContext {
   /** The ProseMirror schema with all registered nodes and marks. */
-  schema: Schema;
+  schema: Schema
   /** Type of the node this extension defines. */
-  type: NodeType;
-  utils: WriterUtils;
+  type: NodeType
+  utils: WriterUtils
 }
 
 /**
@@ -657,8 +637,8 @@ export interface WriterNodeContext {
  */
 export interface WriterExtensionContext {
   /** The ProseMirror schema with all registered nodes and marks. */
-  schema: Schema;
-  utils: WriterUtils;
+  schema: Schema
+  utils: WriterUtils
 }
 // #endregion
 
@@ -680,34 +660,34 @@ export interface WriterExtensionContext {
  */
 export interface WriterExtension {
   /** Unique name of the extension. */
-  name: string;
+  name: string
 
   /**
    * Discriminator value. A plain extension contributes `inputRules`, `keys`,
    * `pasteRules`, and `plugins` only when typed `"extension"`.
    */
-  type?: string;
+  type?: string
 
   /** The editor instance, available after the extension is bound to an editor. */
-  editor?: WriterEditor;
+  editor?: WriterEditor
 
   /**
    * Extension options. Built-in extensions merge `defaults` and their
    * constructor options into it; a custom extension sets it itself.
    */
-  options?: Record<string, any>;
+  options?: Record<string, any>
 
   /** Default options, merged into `options` only by built-in extensions. */
-  defaults?: Record<string, any>;
+  defaults?: Record<string, any>
 
   /**
    * Stores the editor on `editor`. The editor calls it on every extension
    * before `init()`.
    */
-  bindEditor: (editor: WriterEditor) => void;
+  bindEditor: (editor: WriterEditor) => void
 
   /** Runs after the editor is bound to the extension. */
-  init: () => void;
+  init: () => void
 
   /**
    * Returns the commands this extension provides. The editor calls it on
@@ -715,24 +695,22 @@ export interface WriterExtension {
    */
   commands: (
     context: WriterExtensionContext,
-  ) => ((attrs?: any) => any) | Record<string, (attrs?: any) => any>;
+  ) => ((attrs?: any) => any) | Record<string, (attrs?: any) => any>
 
   /** Returns additional ProseMirror plugins. */
-  plugins?: (context: WriterExtensionContext) => (Plugin | PluginSpec<any>)[];
+  plugins?: (context: WriterExtensionContext) => (Plugin | PluginSpec<any>)[]
 
   /** Returns input rules for automatic formatting. */
-  inputRules?: (context: WriterExtensionContext) => InputRule[];
+  inputRules?: (context: WriterExtensionContext) => InputRule[]
 
   /** Returns paste rules that process pasted content. */
-  pasteRules?: (context: WriterExtensionContext) => Plugin[];
+  pasteRules?: (context: WriterExtensionContext) => Plugin[]
 
   /**
    * Returns keyboard shortcuts. A handler that returns nothing or `false`
    * lets the key fall through to the next binding.
    */
-  keys?: (
-    context: WriterExtensionContext,
-  ) => Record<string, Command | (() => void)>;
+  keys?: (context: WriterExtensionContext) => Record<string, Command | (() => void)>
 }
 // #endregion
 
@@ -785,19 +763,19 @@ export interface WriterMarkExtension {
   // #region Instance Properties (available via `this` in extension methods)
 
   /** Unique mark name, the mark's key in `writerMarks` unless the definition sets one. */
-  name?: string;
+  name?: string
 
-  type?: "mark";
+  type?: 'mark'
 
   /** The editor, set by `bindEditor()` before `init()` runs. */
-  editor?: WriterEditor;
+  editor?: WriterEditor
 
   /**
    * Options of a built-in mark, merged from `defaults` and the mark's object
    * entry in the field's `marks` setting. Unset for a `writerMarks` mark unless
    * the definition provides it.
    */
-  options?: Record<string, any>;
+  options?: Record<string, any>
   // #endregion
 
   // #region Configuration
@@ -806,16 +784,16 @@ export interface WriterMarkExtension {
    * Toolbar button, keyed by the mark's `name`; each button in an array is
    * keyed by its own `id` or `name`.
    */
-  button?: WriterToolbarButton | WriterToolbarButton[];
+  button?: WriterToolbarButton | WriterToolbarButton[]
 
   /** Default options, merged into `options` only for built-in marks. */
-  defaults?: Record<string, any>;
+  defaults?: Record<string, any>
 
   /**
    * Mark spec registered in the editor schema under the mark's `name`, `{}`
    * when omitted.
    */
-  schema?: MarkSpec;
+  schema?: MarkSpec
 
   /**
    * Returns the commands this mark provides. A single function registers under
@@ -843,7 +821,7 @@ export interface WriterMarkExtension {
    */
   commands?: (
     context: WriterMarkContext,
-  ) => ((attrs?: any) => any) | Record<string, (attrs?: any) => any>;
+  ) => ((attrs?: any) => any) | Record<string, (attrs?: any) => any>
 
   /**
    * Returns input rules for automatic formatting.
@@ -857,7 +835,7 @@ export interface WriterMarkExtension {
    * }
    * ```
    */
-  inputRules?: (context: WriterMarkContext) => InputRule[];
+  inputRules?: (context: WriterMarkContext) => InputRule[]
 
   /**
    * Returns keyboard shortcuts. A handler that returns nothing or `false`
@@ -872,7 +850,7 @@ export interface WriterMarkExtension {
    * }
    * ```
    */
-  keys?: (context: WriterMarkContext) => Record<string, Command | (() => void)>;
+  keys?: (context: WriterMarkContext) => Record<string, Command | (() => void)>
 
   /**
    * Returns paste rules that process pasted content.
@@ -886,7 +864,7 @@ export interface WriterMarkExtension {
    * }
    * ```
    */
-  pasteRules?: (context: WriterMarkContext) => Plugin[];
+  pasteRules?: (context: WriterMarkContext) => Plugin[]
 
   /**
    * Returns additional ProseMirror plugins.
@@ -904,13 +882,13 @@ export interface WriterMarkExtension {
    * }
    * ```
    */
-  plugins?: (context: WriterMarkContext) => (Plugin | PluginSpec<any>)[];
+  plugins?: (context: WriterMarkContext) => (Plugin | PluginSpec<any>)[]
 
   /**
    * Creates the mark view that renders this mark in the editor instead of
    * the schema's `toDOM` output.
    */
-  view?: MarkViewConstructor;
+  view?: MarkViewConstructor
   // #endregion
 
   // #region Lifecycle
@@ -919,13 +897,13 @@ export interface WriterMarkExtension {
    * Stores the editor on `editor`. Inherited from the base extension; the
    * editor calls it before `init()`, so an override must keep that assignment.
    */
-  bindEditor?: (editor: WriterEditor) => void;
+  bindEditor?: (editor: WriterEditor) => void
 
   /**
    * Runs after the editor is bound to the extension and before the editor
    * builds its schema, view, and commands.
    */
-  init?: () => void;
+  init?: () => void
   // #endregion
 
   // #region Mark Helper Methods (inherited by every mark)
@@ -935,13 +913,13 @@ export interface WriterMarkExtension {
    * `false` when the mark cannot apply there, and `undefined` for a mark the
    * schema lacks.
    */
-  toggle?: () => boolean | undefined;
+  toggle?: () => boolean | undefined
 
   /** Removes this mark from the current selection. */
-  remove?: () => void;
+  remove?: () => void
 
   /** Updates this mark's attributes on the current selection. */
-  update?: (attrs: Attrs) => void;
+  update?: (attrs: Attrs) => void
   // #endregion
 }
 // #endregion
@@ -999,19 +977,19 @@ export interface WriterNodeExtension {
   // #region Instance Properties (available via `this` in extension methods)
 
   /** Unique node name, the node's key in `writerNodes` unless the definition sets one. */
-  name?: string;
+  name?: string
 
-  type?: "node";
+  type?: 'node'
 
   /** The editor, set by `bindEditor()` before `init()` runs. */
-  editor?: WriterEditor;
+  editor?: WriterEditor
 
   /**
    * Options of a built-in node, merged from `defaults` and the node's object
    * entry in the field's `nodes` setting. Unset for a `writerNodes` node unless
    * the definition provides it.
    */
-  options?: Record<string, any>;
+  options?: Record<string, any>
   // #endregion
 
   // #region Configuration
@@ -1020,10 +998,10 @@ export interface WriterNodeExtension {
    * Toolbar button, keyed by the node's `name`; each button in an array is
    * keyed by its own `id` or `name`.
    */
-  button?: WriterToolbarButton | WriterToolbarButton[];
+  button?: WriterToolbarButton | WriterToolbarButton[]
 
   /** Default options, merged into `options` only for built-in nodes. */
-  defaults?: Record<string, any>;
+  defaults?: Record<string, any>
 
   /**
    * ProseMirror node schema definition, registered under the node's `name`,
@@ -1031,7 +1009,7 @@ export interface WriterNodeExtension {
    *
    * An inline writer installs only nodes whose spec sets `inline: true`.
    */
-  schema?: NodeSpec;
+  schema?: NodeSpec
 
   /**
    * Returns the commands this node provides. A single function registers under
@@ -1043,28 +1021,28 @@ export interface WriterNodeExtension {
    */
   commands?: (
     context: WriterNodeContext,
-  ) => ((attrs?: any) => any) | Record<string, (attrs?: any) => any>;
+  ) => ((attrs?: any) => any) | Record<string, (attrs?: any) => any>
 
   /** Returns input rules for automatic formatting. */
-  inputRules?: (context: WriterNodeContext) => InputRule[];
+  inputRules?: (context: WriterNodeContext) => InputRule[]
 
   /**
    * Returns keyboard shortcuts. A handler that returns nothing or `false`
    * lets the key fall through to the next binding.
    */
-  keys?: (context: WriterNodeContext) => Record<string, Command | (() => void)>;
+  keys?: (context: WriterNodeContext) => Record<string, Command | (() => void)>
 
   /** Returns paste rules that process pasted content. */
-  pasteRules?: (context: WriterNodeContext) => Plugin[];
+  pasteRules?: (context: WriterNodeContext) => Plugin[]
 
   /** Returns additional ProseMirror plugins. */
-  plugins?: (context: WriterNodeContext) => (Plugin | PluginSpec<any>)[];
+  plugins?: (context: WriterNodeContext) => (Plugin | PluginSpec<any>)[]
 
   /**
    * Creates the node view that renders this node in the editor instead of
    * the schema's `toDOM` output.
    */
-  view?: NodeViewConstructor;
+  view?: NodeViewConstructor
   // #endregion
 
   // #region Lifecycle
@@ -1073,13 +1051,13 @@ export interface WriterNodeExtension {
    * Stores the editor on `editor`. Inherited from the base extension; the
    * editor calls it before `init()`, so an override must keep that assignment.
    */
-  bindEditor?: (editor: WriterEditor) => void;
+  bindEditor?: (editor: WriterEditor) => void
 
   /**
    * Runs after the editor is bound to the extension and before the editor
    * builds its schema, view, and commands.
    */
-  init?: () => void;
+  init?: () => void
   // #endregion
 }
 // #endregion

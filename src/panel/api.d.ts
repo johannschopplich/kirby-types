@@ -1,7 +1,7 @@
 /** Types for the Panel API client and its resource modules. */
 
-import type { PanelRequestOptions } from "./base.js";
-import type { Panel, PanelLanguageInfo, PanelPermissions } from "./index.js";
+import type { PanelRequestOptions } from './base.js'
+import type { Panel, PanelLanguageInfo, PanelPermissions } from './index.js'
 
 // #region Request Types
 
@@ -11,23 +11,23 @@ import type { Panel, PanelLanguageInfo, PanelPermissions } from "./index.js";
  */
 export interface PanelApiRequestOptions extends Omit<
   PanelRequestOptions,
-  "csrf" | "external" | "globals" | "on" | "referrer" | "translation"
+  'csrf' | 'external' | 'globals' | 'on' | 'referrer' | 'translation'
 > {
   /**
    * Request body for `request()`; `post()`, `patch()`, and `delete()` send
    * their `data` instead. Forms, `FormData`, and objects are sent as JSON;
    * strings are sent as-is.
    */
-  body?: string | FormData | HTMLFormElement | Record<string, any> | null;
+  body?: string | FormData | HTMLFormElement | Record<string, any> | null
   /**
    * Content language code sent as the `x-language` header, the current
    * content language when omitted or empty.
    */
-  language?: string | null;
+  language?: string | null
   /** HTTP method, `GET` when omitted; the verb helpers overwrite it. */
-  method?: string;
+  method?: string
   /** Whether to skip the loading indicator. */
-  silent?: boolean;
+  silent?: boolean
 }
 
 /**
@@ -42,23 +42,23 @@ export interface PanelApiPagination {
    * Page number, `1` when omitted; a page past either end returns the first or
    * last page.
    */
-  page?: number;
+  page?: number
   /**
    * Items per page, the `pagination.limit` option when omitted (`20` unless
    * configured).
    */
-  limit?: number;
+  limit?: number
 }
 
 /**
  * @source src/Api/Collection.php
  */
 export interface PanelApiCollectionResponse<T = Record<string, any>> {
-  code: 200;
-  data: T[];
-  pagination: { page: number; total: number; offset: number; limit: number };
-  status: "ok";
-  type: "collection";
+  code: 200
+  data: T[]
+  pagination: { page: number; total: number; offset: number; limit: number }
+  status: 'ok'
+  type: 'collection'
 }
 
 /**
@@ -78,16 +78,16 @@ export interface PanelApiSearchQuery {
    * returns every item; a term shorter than the `minlength` option (`2` when
    * omitted), or another object without a `query`, returns none.
    */
-  search?: string | { query?: string; options?: string | Record<string, any> };
+  search?: string | { query?: string; options?: string | Record<string, any> }
   /** Maximum number of items searched – `paginate` limits the results. */
-  limit?: number;
+  limit?: number
   /** Number of items skipped before searching. */
-  offset?: number;
+  offset?: number
   /**
    * Page size, or page and page size, to paginate the results by; the first
    * page of `100` items when omitted.
    */
-  paginate?: number | PanelApiPagination;
+  paginate?: number | PanelApiPagination
 }
 // #endregion
 
@@ -118,14 +118,14 @@ export interface PanelApiSearchQuery {
  */
 export interface PanelModelData<TContent = Record<string, any>> {
   /** Model ID, `undefined` for the site. */
-  id?: string;
+  id?: string
   /** Title of a page or the site – files and users carry `name` instead. */
-  title?: string;
+  title?: string
   /**
    * Field values keyed by field name; an empty array, not an object, for a
    * model without any, except from `pages.get()` and `files.get()`.
    */
-  content: TContent;
+  content: TContent
 }
 // #endregion
 
@@ -136,15 +136,15 @@ export interface PanelModelData<TContent = Record<string, any>> {
  * @source config/api/routes/auth.php
  */
 export interface PanelApiLoginData {
-  email: string;
+  email: string
   /**
    * Password for a password login. An empty, `null`, or missing password
    * starts a login code or password-reset challenge when one of those
    * methods is enabled, and fails otherwise.
    */
-  password?: string | null;
+  password?: string | null
   /** Whether to keep the user logged in for an extended session. */
-  remember?: boolean;
+  remember?: boolean
 }
 
 /**
@@ -165,18 +165,18 @@ export interface PanelApiAuth {
   login: (
     data: PanelApiLoginData,
   ) => Promise<
-    | { code: 200; status: "ok"; user: Record<string, any> }
-    | { code: 200; status: "ok"; challenge: string | null }
-  >;
+    | { code: 200; status: 'ok'; user: Record<string, any> }
+    | { code: 200; status: 'ok'; challenge: string | null }
+  >
 
   /** Logs out the current user. */
-  logout: () => Promise<any>;
+  logout: () => Promise<any>
 
   /** Pings the server to keep the session alive. */
-  ping: () => Promise<any>;
+  ping: () => Promise<any>
 
   /** Gets the current user. */
-  user: (query?: Record<string, any>) => Promise<any>;
+  user: (query?: Record<string, any>) => Promise<any>
 
   /**
    * Verifies the code of the active login, password-reset, or 2FA challenge
@@ -184,9 +184,7 @@ export interface PanelApiAuth {
    *
    * @param code - Verification code
    */
-  verifyCode: (
-    code: string,
-  ) => Promise<{ code: 200; status: "ok"; user: Record<string, any> }>;
+  verifyCode: (code: string) => Promise<{ code: 200; status: 'ok'; user: Record<string, any> }>
 }
 // #endregion
 
@@ -211,19 +209,11 @@ export interface PanelApiFiles {
    * @param to - New name (without extension)
    * @returns Updated file data
    */
-  changeName: (
-    parent: string | null,
-    filename: string,
-    to: string,
-  ) => Promise<any>;
+  changeName: (parent: string | null, filename: string, to: string) => Promise<any>
 
-  delete: (parent: string | null, filename: string) => Promise<any>;
+  delete: (parent: string | null, filename: string) => Promise<any>
 
-  get: (
-    parent: string | null,
-    filename: string,
-    query?: Record<string, any>,
-  ) => Promise<any>;
+  get: (parent: string | null, filename: string, query?: Record<string, any>) => Promise<any>
 
   /**
    * Converts a `file://` UUID or a `/@/file/` permalink to `@<uuid>`, and
@@ -231,24 +221,20 @@ export interface PanelApiFiles {
    *
    * @param id - Filename, UUID, or permalink
    */
-  id: (id: string) => string;
+  id: (id: string) => string
 
   /**
    * Gets Panel link for a file.
    *
    * @param path - Additional path
    */
-  link: (parent: string | null, filename: string, path?: string) => string;
+  link: (parent: string | null, filename: string, path?: string) => string
 
   /**
    * @param data - Content data
    * @returns Updated file data
    */
-  update: (
-    parent: string | null,
-    filename: string,
-    data: Record<string, any>,
-  ) => Promise<any>;
+  update: (parent: string | null, filename: string, data: Record<string, any>) => Promise<any>
 
   /**
    * Returns the API path of a file.
@@ -256,7 +242,7 @@ export interface PanelApiFiles {
    * @param path - Additional path
    * @returns API path, relative to the API endpoint
    */
-  url: (parent: string | null, filename: string, path?: string) => string;
+  url: (parent: string | null, filename: string, path?: string) => string
 }
 // #endregion
 
@@ -270,34 +256,34 @@ export interface PanelApiFiles {
  */
 export interface PanelApiLanguageCreateData {
   /** Language code of at least two characters, slugified on create. */
-  code: string;
+  code: string
   /** Display name, the code when omitted; a blank name is rejected. */
-  name?: string;
+  name?: string
   /** Text direction, `ltr` when omitted. */
-  direction?: "ltr" | "rtl";
+  direction?: 'ltr' | 'rtl'
   /**
    * Whether the language is the default; the first language created always
    * is. `create()` rejects `true` while another default exists; `update()`
    * with `true` makes the language the default in place of the current one,
    * and rejects `false` on the current default.
    */
-  default?: boolean;
+  default?: boolean
   /** Locale, or a locale per category keyed by `LC_*` constant name. */
-  locale?: string | Record<string, string>;
+  locale?: string | Record<string, string>
   /**
    * Language variables keyed by translation key; `update()` replaces every
    * existing variable with them. A key may not be empty, numeric, or one of
    * Kirby's own translation keys.
    */
-  translations?: Record<string, any>;
+  translations?: Record<string, any>
   /** Custom URL for this language, absolute or relative to the site URL. */
-  url?: string;
+  url?: string
 }
 
 /**
  * @source config/api/models/Language.php
  */
-export type PanelApiLanguage = Omit<PanelLanguageInfo, "hasCustomDomain">;
+export type PanelApiLanguage = Omit<PanelLanguageInfo, 'hasCustomDomain'>
 
 /**
  * Methods for a multi-language site. Every call rejects unless the
@@ -309,27 +295,27 @@ export type PanelApiLanguage = Omit<PanelLanguageInfo, "hasCustomDomain">;
  * @source src/Cms/Language.php
  */
 export interface PanelApiLanguages {
-  create: (data: PanelApiLanguageCreateData) => Promise<PanelApiLanguage>;
+  create: (data: PanelApiLanguageCreateData) => Promise<PanelApiLanguage>
 
   /**
    * @param code - Language code
    */
-  delete: (code: string) => Promise<any>;
+  delete: (code: string) => Promise<any>
 
   /**
    * @param code - Language code
    */
-  get: (code: string) => Promise<PanelApiLanguage>;
+  get: (code: string) => Promise<PanelApiLanguage>
 
-  list: () => Promise<PanelApiCollectionResponse<PanelApiLanguage>>;
+  list: () => Promise<PanelApiCollectionResponse<PanelApiLanguage>>
 
   /**
    * @param code - Language code
    */
   update: (
     code: string,
-    data: Partial<Omit<PanelApiLanguageCreateData, "code">>,
-  ) => Promise<PanelApiLanguage>;
+    data: Partial<Omit<PanelApiLanguageCreateData, 'code'>>,
+  ) => Promise<PanelApiLanguage>
 }
 // #endregion
 
@@ -341,13 +327,13 @@ export interface PanelApiLanguages {
  * @source src/Uuid/Uuids.php
  */
 export interface PanelApiPageCompact {
-  id: string;
+  id: string
   /** Sorting number, `null` for an unlisted page or a draft. */
-  num: number | null;
-  title: string;
-  url: string;
+  num: number | null
+  title: string
+  url: string
   /** `null` when the `content.uuid` option is `false`. */
-  uuid: string | null;
+  uuid: string | null
 }
 
 /**
@@ -357,27 +343,27 @@ export interface PanelApiPageCompact {
  */
 export interface PanelApiPageCreateData {
   /** Page slug, derived from `content.title` when omitted. */
-  slug?: string;
+  slug?: string
   /** Template name, `default` when omitted. */
-  template?: string;
+  template?: string
   /**
    * Initial content, run through the fields' save handlers; blueprint
    * defaults fill the fields it omits.
    */
-  content?: Record<string, any>;
+  content?: Record<string, any>
   /**
    * Content per language on a multi-language site. Each translation's
    * content runs through the fields' save handlers.
    */
   translations?: {
     /** Language code, the default language when omitted. */
-    code?: string;
-    content?: Record<string, any>;
+    code?: string
+    content?: Record<string, any>
     /** Slug of the page in this language. */
-    slug?: string;
-  }[];
+    slug?: string
+  }[]
   /** Whether the page starts as a draft, `true` when omitted – `false` creates an unlisted page. */
-  draft?: boolean;
+  draft?: boolean
 }
 
 /**
@@ -385,9 +371,9 @@ export interface PanelApiPageCreateData {
  */
 export interface PanelApiPageDuplicateOptions {
   /** Whether to copy the page's children, `false` when omitted. */
-  children?: boolean;
+  children?: boolean
   /** Whether to copy the page's files, `false` when omitted. */
-  files?: boolean;
+  files?: boolean
 }
 
 /**
@@ -407,7 +393,7 @@ export interface PanelApiPages {
   /**
    * @param parent - Page ID
    */
-  blueprint: (parent: string) => Promise<any>;
+  blueprint: (parent: string) => Promise<any>
 
   /**
    * Gets available blueprints for a page.
@@ -416,16 +402,13 @@ export interface PanelApiPages {
    * @param field - Field name to narrow the blueprints to (default: the
    *   templates the page can change to, its current one included)
    */
-  blueprints: (
-    parent: string,
-    field?: string,
-  ) => Promise<{ name: string; title: string }[]>;
+  blueprints: (parent: string, field?: string) => Promise<{ name: string; title: string }[]>
 
   /**
    * @param id - Page ID
    * @returns Updated page
    */
-  changeSlug: (id: string, slug: string) => Promise<any>;
+  changeSlug: (id: string, slug: string) => Promise<any>
 
   /**
    * @param id - Page ID
@@ -434,21 +417,21 @@ export interface PanelApiPages {
    */
   changeStatus: (
     id: string,
-    status: "draft" | "unlisted" | "listed",
+    status: 'draft' | 'unlisted' | 'listed',
     position?: number,
-  ) => Promise<any>;
+  ) => Promise<any>
 
   /**
    * @param id - Page ID
    * @returns Updated page
    */
-  changeTemplate: (id: string, template: string) => Promise<any>;
+  changeTemplate: (id: string, template: string) => Promise<any>
 
   /**
    * @param id - Page ID
    * @returns Updated page
    */
-  changeTitle: (id: string, title: string) => Promise<any>;
+  changeTitle: (id: string, title: string) => Promise<any>
 
   /**
    * Searches a page's children.
@@ -458,20 +441,20 @@ export interface PanelApiPages {
   children: (
     id: string,
     query?: PanelApiSearchQuery,
-  ) => Promise<PanelApiCollectionResponse<PanelApiPageCompact>>;
+  ) => Promise<PanelApiCollectionResponse<PanelApiPageCompact>>
 
   /**
    * @param parent - Parent page ID (`null` or `/` for the site root)
    * @returns Created page
    */
-  create: (parent: string | null, data: PanelApiPageCreateData) => Promise<any>;
+  create: (parent: string | null, data: PanelApiPageCreateData) => Promise<any>
 
   /**
    * @param id - Page ID
    * @param data - Delete options
    * @param data.force - Force delete even if the page has children or drafts
    */
-  delete: (id: string, data?: { force?: boolean }) => Promise<any>;
+  delete: (id: string, data?: { force?: boolean }) => Promise<any>
 
   /**
    * @param id - Page ID
@@ -482,12 +465,12 @@ export interface PanelApiPages {
     id: string,
     slug: string | null,
     options?: PanelApiPageDuplicateOptions,
-  ) => Promise<any>;
+  ) => Promise<any>
 
   /**
    * @param id - Page ID
    */
-  get: (id: string, query?: Record<string, any>) => Promise<any>;
+  get: (id: string, query?: Record<string, any>) => Promise<any>
 
   /**
    * Converts a page ID to its API form (slashes become `+`), and a `page://`
@@ -496,24 +479,21 @@ export interface PanelApiPages {
    *
    * @param id - Page ID, UUID, or permalink
    */
-  id: (id: string) => string;
+  id: (id: string) => string
 
   /**
    * Searches files in a page.
    *
    * @param id - Page ID
    */
-  files: (
-    id: string,
-    query?: PanelApiSearchQuery,
-  ) => Promise<PanelApiCollectionResponse>;
+  files: (id: string, query?: PanelApiSearchQuery) => Promise<PanelApiCollectionResponse>
 
   /**
    * Gets Panel link for a page.
    *
    * @param id - Page ID, never a UUID or permalink
    */
-  link: (id: string) => string;
+  link: (id: string) => string
 
   /**
    * Gets a page's preview URL.
@@ -521,7 +501,7 @@ export interface PanelApiPages {
    * @param id - Page ID
    * @returns Preview URL, or `null` when the page or the current user cannot preview it
    */
-  preview: (id: string) => Promise<string | null>;
+  preview: (id: string) => Promise<string | null>
 
   /**
    * Searches direct children of a parent page (or the site root).
@@ -533,18 +513,18 @@ export interface PanelApiPages {
     query?: PanelApiSearchQuery,
   ) => Promise<
     PanelApiCollectionResponse<{
-      id: string;
-      title: string;
-      hasChildren: boolean;
+      id: string
+      title: string
+      hasChildren: boolean
     }>
-  >;
+  >
 
   /**
    * @param id - Page ID
    * @param data - Content data
    * @returns Updated page
    */
-  update: (id: string, data: Record<string, any>) => Promise<any>;
+  update: (id: string, data: Record<string, any>) => Promise<any>
 
   /**
    * Returns the API path of a page.
@@ -553,7 +533,7 @@ export interface PanelApiPages {
    * @param path - Additional path
    * @returns API path, relative to the API endpoint
    */
-  url: (id: string | null, path?: string) => string;
+  url: (id: string | null, path?: string) => string
 }
 // #endregion
 
@@ -564,9 +544,9 @@ export interface PanelApiPages {
  * @source src/Cms/Role.php
  */
 export interface PanelApiRoleCompact {
-  description: string | null;
-  name: string;
-  title: string;
+  description: string | null
+  name: string
+  title: string
 }
 
 /**
@@ -574,7 +554,7 @@ export interface PanelApiRoleCompact {
  * @source src/Cms/Permissions.php
  */
 export interface PanelApiRole extends PanelApiRoleCompact {
-  permissions: PanelPermissions;
+  permissions: PanelPermissions
 }
 
 /**
@@ -589,7 +569,7 @@ export interface PanelApiRole extends PanelApiRoleCompact {
  * @source src/Cms/Find.php
  */
 export interface PanelApiRoles {
-  get: (name: string) => Promise<PanelApiRole>;
+  get: (name: string) => Promise<PanelApiRole>
 
   list: (
     params?: {
@@ -598,12 +578,12 @@ export interface PanelApiRoles {
        * another role, `"created"` the roles the current user may create a
        * user with; an admin gets every role.
        */
-      canBe?: "changed" | "created";
-      page?: number;
+      canBe?: 'changed' | 'created'
+      page?: number
       /** Items per page, `100` when omitted. */
-      limit?: number;
+      limit?: number
     } & Record<string, any>,
-  ) => Promise<PanelApiCollectionResponse<PanelApiRoleCompact>>;
+  ) => Promise<PanelApiCollectionResponse<PanelApiRoleCompact>>
 }
 // #endregion
 
@@ -617,30 +597,30 @@ export interface PanelApiRoles {
  * @source config/api/collections.php
  */
 export interface PanelApiSite {
-  blueprint: () => Promise<any>;
+  blueprint: () => Promise<any>
 
   /** Gets the page blueprints the site's `pagelist` fields accept. */
-  blueprints: () => Promise<{ name: string; title: string }[]>;
+  blueprints: () => Promise<{ name: string; title: string }[]>
 
   /**
    * @returns Updated site
    */
-  changeTitle: (title: string) => Promise<any>;
+  changeTitle: (title: string) => Promise<any>
 
   /** Searches the site's children. */
   children: (
     query?: PanelApiSearchQuery,
-  ) => Promise<PanelApiCollectionResponse<PanelApiPageCompact>>;
+  ) => Promise<PanelApiCollectionResponse<PanelApiPageCompact>>
 
   /**
    * @param query - Query parameters (default: `{ view: "panel" }`)
    */
-  get: (query?: Record<string, any>) => Promise<any>;
+  get: (query?: Record<string, any>) => Promise<any>
 
   /**
    * @param data - Content data
    */
-  update: (data: Record<string, any>) => Promise<any>;
+  update: (data: Record<string, any>) => Promise<any>
 }
 // #endregion
 
@@ -655,8 +635,8 @@ export interface PanelApiSite {
  * @source panel/src/components/Views/Installation/InstallationView.vue
  */
 export interface PanelApiSystemInstallData extends PanelApiUserCreateData {
-  password: string;
-  role: "admin";
+  password: string
+  role: 'admin'
 }
 
 /**
@@ -664,9 +644,9 @@ export interface PanelApiSystemInstallData extends PanelApiUserCreateData {
  * @source src/Cms/License.php
  */
 export interface PanelApiSystemRegisterData {
-  license: string;
+  license: string
   /** Licensee email. */
-  email: string;
+  email: string
 }
 
 /**
@@ -679,7 +659,7 @@ export interface PanelApiSystem {
   /**
    * @param query - Query parameters (default: `{ view: "panel" }`)
    */
-  get: (query?: Record<string, any>) => Promise<any>;
+  get: (query?: Record<string, any>) => Promise<any>
 
   /**
    * Creates the first user and logs them in. Rejects once the Panel is
@@ -687,13 +667,13 @@ export interface PanelApiSystem {
    *
    * @returns Created user
    */
-  install: (data: PanelApiSystemInstallData) => Promise<any>;
+  install: (data: PanelApiSystemInstallData) => Promise<any>
 
   /**
    * Registers a license. Rejects without access to the system area, or for
    * an invalid license code or email.
    */
-  register: (data: PanelApiSystemRegisterData) => Promise<any>;
+  register: (data: PanelApiSystemRegisterData) => Promise<any>
 }
 // #endregion
 
@@ -704,13 +684,13 @@ export interface PanelApiSystem {
  * @source src/Cms/Translation.php
  */
 export interface PanelApiTranslation {
-  author: string;
+  author: string
   /** Translation strings by key, the English strings filling the gaps. */
-  data: Record<string, string>;
-  direction: "ltr" | "rtl";
+  data: Record<string, string>
+  direction: 'ltr' | 'rtl'
   /** Translation code. */
-  id: string;
-  name: string;
+  id: string
+  name: string
 }
 
 /**
@@ -726,13 +706,11 @@ export interface PanelApiTranslations {
    *
    * @param locale - Translation code, e.g. `de` or `pt_BR`
    */
-  get: (locale: string) => Promise<PanelApiTranslation>;
+  get: (locale: string) => Promise<PanelApiTranslation>
 
   list: () => Promise<
-    PanelApiCollectionResponse<
-      Pick<PanelApiTranslation, "direction" | "id" | "name">
-    >
-  >;
+    PanelApiCollectionResponse<Pick<PanelApiTranslation, 'direction' | 'id' | 'name'>>
+  >
 }
 // #endregion
 
@@ -752,22 +730,22 @@ export interface PanelApiUserCompact {
    * resized.
    */
   avatar: {
-    filename: string;
-    id: string;
-    type: string | null;
-    url: string;
-  } | null;
-  email: string | null;
-  id: string;
+    filename: string
+    id: string
+    type: string | null
+    url: string
+  } | null
+  email: string | null
+  id: string
   /** Panel language code. */
-  language: string;
-  name: string | null;
+  language: string
+  name: string | null
   /** `null` when the logged-in user may not access the role. */
-  role: PanelApiRoleCompact | null;
+  role: PanelApiRoleCompact | null
   /** The name, or the email when the user has no name. */
-  username: string | null;
+  username: string | null
   /** `null` when the `content.uuid` option is `false`. */
-  uuid: string | null;
+  uuid: string | null
 }
 
 /**
@@ -783,35 +761,35 @@ export interface PanelApiUserCreateData {
    * User ID of letters, digits, `_`, and `-`, generated when omitted;
    * `account`, `kirby`, and `nobody` are reserved.
    */
-  id?: string;
-  email: string;
+  id?: string
+  email: string
   /**
    * Password, checked against the `auth.passwords` policy; a user created
    * without one has no password.
    */
-  password?: string;
-  name?: string;
+  password?: string
+  name?: string
   /**
    * Role ID, `default` when omitted, or `nobody` if no `default` role
    * exists.
    */
-  role?: string;
+  role?: string
   /**
    * Panel interface language code, one of the Panel's translations. When
    * omitted, the `panel.language` option, else the default content
    * language's code without its region, or `en` on a single-language site.
    */
-  language?: string;
-  content?: Record<string, any>;
+  language?: string
+  content?: Record<string, any>
   /**
    * Content per language on a multi-language site. Each translation's
    * content runs through the fields' save handlers.
    */
   translations?: {
     /** Language code, the default language when omitted. */
-    code?: string;
-    content?: Record<string, any>;
-  }[];
+    code?: string
+    content?: Record<string, any>
+  }[]
 }
 
 /**
@@ -833,7 +811,7 @@ export interface PanelApiUsers {
   /**
    * @param id - User ID
    */
-  blueprint: (id: string) => Promise<any>;
+  blueprint: (id: string) => Promise<any>
 
   /**
    * Gets the page blueprints a user's `pagelist` fields accept.
@@ -842,66 +820,59 @@ export interface PanelApiUsers {
    * @param field - Field name to narrow the blueprints to (default: all
    *   fields)
    */
-  blueprints: (
-    id: string,
-    field?: string,
-  ) => Promise<{ name: string; title: string }[]>;
+  blueprints: (id: string, field?: string) => Promise<{ name: string; title: string }[]>
 
   /**
    * @param id - User ID
    * @returns Updated user
    */
-  changeEmail: (id: string, email: string) => Promise<any>;
+  changeEmail: (id: string, email: string) => Promise<any>
 
   /**
    * @param id - User ID
    * @param language - Panel interface language code, e.g. `de` or `pt_BR`
    * @returns Updated user
    */
-  changeLanguage: (id: string, language: string) => Promise<any>;
+  changeLanguage: (id: string, language: string) => Promise<any>
 
   /**
    * @param id - User ID
    * @returns Updated user
    */
-  changeName: (id: string, name: string) => Promise<any>;
+  changeName: (id: string, name: string) => Promise<any>
 
   /**
    * @param id - User ID
    * @param currentPassword - Password of the acting user, required unless they reset their own password after a password-reset login
    * @returns Updated user
    */
-  changePassword: (
-    id: string,
-    password: string,
-    currentPassword?: string,
-  ) => Promise<any>;
+  changePassword: (id: string, password: string, currentPassword?: string) => Promise<any>
 
   /**
    * @param id - User ID
    * @returns Updated user
    */
-  changeRole: (id: string, role: string) => Promise<any>;
+  changeRole: (id: string, role: string) => Promise<any>
 
   /**
    * @returns Created user
    */
-  create: (data: PanelApiUserCreateData) => Promise<any>;
+  create: (data: PanelApiUserCreateData) => Promise<any>
 
   /**
    * @param id - User ID
    */
-  delete: (id: string) => Promise<any>;
+  delete: (id: string) => Promise<any>
 
   /**
    * @param id - User ID
    */
-  deleteAvatar: (id: string) => Promise<any>;
+  deleteAvatar: (id: string) => Promise<any>
 
   /**
    * @param id - User ID
    */
-  get: (id: string, query?: Record<string, any>) => Promise<any>;
+  get: (id: string, query?: Record<string, any>) => Promise<any>
 
   /**
    * Gets Panel link for a user.
@@ -909,11 +880,9 @@ export interface PanelApiUsers {
    * @param id - User ID
    * @param path - Additional path
    */
-  link: (id: string, path?: string) => string;
+  link: (id: string, path?: string) => string
 
-  list: (
-    query?: PanelApiSearchQuery,
-  ) => Promise<PanelApiCollectionResponse<PanelApiUserCompact>>;
+  list: (query?: PanelApiSearchQuery) => Promise<PanelApiCollectionResponse<PanelApiUserCompact>>
 
   /**
    * Returns the roles the user can be switched to, as select options – only
@@ -922,20 +891,16 @@ export interface PanelApiUsers {
    *
    * @param id - User ID
    */
-  roles: (
-    id: string,
-  ) => Promise<{ info: string; text: string; value: string }[]>;
+  roles: (id: string) => Promise<{ info: string; text: string; value: string }[]>
 
-  search: (
-    query?: PanelApiSearchQuery,
-  ) => Promise<PanelApiCollectionResponse<PanelApiUserCompact>>;
+  search: (query?: PanelApiSearchQuery) => Promise<PanelApiCollectionResponse<PanelApiUserCompact>>
 
   /**
    * @param id - User ID
    * @param data - Content data
    * @returns Updated user
    */
-  update: (id: string, data: Record<string, any>) => Promise<any>;
+  update: (id: string, data: Record<string, any>) => Promise<any>
 
   /**
    * Returns the API path of a user.
@@ -944,7 +909,7 @@ export interface PanelApiUsers {
    * @param path - Additional path
    * @returns API path, relative to the API endpoint
    */
-  url: (id: string | null, path?: string) => string;
+  url: (id: string | null, path?: string) => string
 }
 // #endregion
 
@@ -973,34 +938,34 @@ export interface PanelApiUsers {
  */
 export interface PanelApi {
   /** CSRF token for requests, read live from the system. */
-  readonly csrf: string;
+  readonly csrf: string
 
   /** API URL, without a trailing slash. */
-  endpoint: string;
+  endpoint: string
   /**
    * Whether requests other than `GET` and `POST` go out as `POST` with an
    * `x-http-method-override` header – the `api.methodOverride` option
    * (`true` unless configured).
    */
-  methodOverride: boolean;
+  methodOverride: boolean
 
   /** Panel instance the client belongs to, the same object as `window.panel`. */
-  panel: Panel;
+  panel: Panel
 
   /** Interval ID of the auth heartbeat that `ping()` schedules. */
-  pingId: ReturnType<typeof setInterval>;
+  pingId: ReturnType<typeof setInterval>
 
   /** Restarts the auth heartbeat, which pings while the Panel is online. */
-  ping: () => void;
+  ping: () => void
 
   /** Number of API requests in flight. The loading indicator stops once it drops to `0`. */
-  requests: number;
+  requests: number
 
   /**
    * Content language code, refreshed at the start of each request; `null`
    * without one.
    */
-  language: string | null;
+  language: string | null
 
   /**
    * Sends a request to the API. A model response resolves to its `data`, any
@@ -1009,11 +974,7 @@ export interface PanelApi {
    * @param path - API path
    * @param silent - Skip loading indicator
    */
-  request: <T = any>(
-    path: string,
-    options?: PanelApiRequestOptions,
-    silent?: boolean,
-  ) => Promise<T>;
+  request: <T = any>(path: string, options?: PanelApiRequestOptions, silent?: boolean) => Promise<T>
 
   /**
    * Makes a `GET` request.
@@ -1026,7 +987,7 @@ export interface PanelApi {
     query?: Record<string, any>,
     options?: PanelApiRequestOptions,
     silent?: boolean,
-  ) => Promise<T>;
+  ) => Promise<T>
 
   /**
    * Makes a `POST` request.
@@ -1042,7 +1003,7 @@ export interface PanelApi {
     options?: PanelApiRequestOptions,
     method?: string,
     silent?: boolean,
-  ) => Promise<T>;
+  ) => Promise<T>
 
   /**
    * Makes a `PATCH` request.
@@ -1056,7 +1017,7 @@ export interface PanelApi {
     data?: Record<string, any>,
     options?: PanelApiRequestOptions,
     silent?: boolean,
-  ) => Promise<T>;
+  ) => Promise<T>
 
   /**
    * Makes a `DELETE` request.
@@ -1070,24 +1031,24 @@ export interface PanelApi {
     data?: Record<string, any>,
     options?: PanelApiRequestOptions,
     silent?: boolean,
-  ) => Promise<T>;
+  ) => Promise<T>
 
-  auth: PanelApiAuth;
+  auth: PanelApiAuth
 
-  files: PanelApiFiles;
+  files: PanelApiFiles
 
-  languages: PanelApiLanguages;
+  languages: PanelApiLanguages
 
-  pages: PanelApiPages;
+  pages: PanelApiPages
 
-  roles: PanelApiRoles;
+  roles: PanelApiRoles
 
-  site: PanelApiSite;
+  site: PanelApiSite
 
-  system: PanelApiSystem;
+  system: PanelApiSystem
 
-  translations: PanelApiTranslations;
+  translations: PanelApiTranslations
 
-  users: PanelApiUsers;
+  users: PanelApiUsers
 }
 // #endregion

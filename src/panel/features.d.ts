@@ -1,7 +1,7 @@
 /** Types for the Panel's state objects, features, and modals. */
 
-import type { ComponentPublicInstance } from "vue";
-import type { KirbyModelImage } from "../blueprint.js";
+import type { ComponentPublicInstance } from 'vue'
+import type { KirbyModelImage } from '../blueprint.js'
 import type {
   NotificationTheme,
   NotificationType,
@@ -16,8 +16,8 @@ import type {
   PanelModalListeners,
   PanelRequestOptions,
   PanelState,
-} from "./base.js";
-import type { HtmlString } from "./index.js";
+} from './base.js'
+import type { HtmlString } from './index.js'
 
 // #region Timer
 
@@ -27,16 +27,16 @@ import type { HtmlString } from "./index.js";
  * @source panel/src/helpers/timer.ts
  */
 export interface PanelTimer {
-  readonly isRunning: boolean;
+  readonly isRunning: boolean
 
   /**
    * Starts calling `callback` every `timeout` milliseconds, stopping any
    * previous timer first. A `timeout <= 0` only stops the previous timer.
    */
-  start: (timeout: number, callback: () => void) => void;
+  start: (timeout: number, callback: () => void) => void
 
   /** Stops the timer; safe to call when it is not running. */
-  stop: () => void;
+  stop: () => void
 }
 // #endregion
 
@@ -46,7 +46,7 @@ export interface PanelTimer {
  * @source panel/src/panel/activation.ts
  */
 export interface PanelActivationDefaults {
-  isOpen: boolean;
+  isOpen: boolean
 }
 
 /**
@@ -57,10 +57,10 @@ export interface PanelActivationDefaults {
 export interface PanelActivation
   extends PanelState<PanelActivationDefaults>, PanelActivationDefaults {
   /** Closes the activation card; it stays closed after reloads in this tab. */
-  close: () => void;
+  close: () => void
 
   /** Opens the activation card, so it shows again after reloads. */
-  open: () => void;
+  open: () => void
 }
 // #endregion
 
@@ -72,8 +72,8 @@ export interface PanelActivation
  */
 export interface PanelDragDefaults {
   /** Type of the dragged item; `null` when no drag is in progress. */
-  type: string | null;
-  data: string | Record<string, any>;
+  type: string | null
+  data: string | Record<string, any>
 }
 
 /**
@@ -83,9 +83,8 @@ export interface PanelDragDefaults {
  * @source panel/src/components/Collection/Items.vue
  * @source panel/src/components/Misc/Draggable.vue
  */
-export interface PanelDrag
-  extends PanelState<PanelDragDefaults>, PanelDragDefaults {
-  readonly isDragging: boolean;
+export interface PanelDrag extends PanelState<PanelDragDefaults>, PanelDragDefaults {
+  readonly isDragging: boolean
 
   /**
    * Starts a drag operation with type and data.
@@ -93,10 +92,10 @@ export interface PanelDrag
    * @param type - Drag item type (e.g., `"text"`, `"data"`)
    * @param data - Payload, the drag text for `"text"`
    */
-  start: (type: string, data: string | Record<string, any>) => void;
+  start: (type: string, data: string | Record<string, any>) => void
 
   /** Stops the current drag operation and resets state. */
-  stop: () => void;
+  stop: () => void
 }
 // #endregion
 
@@ -107,16 +106,16 @@ export interface PanelDrag
  */
 export interface PanelThemeDefaults {
   /** User's theme preference, stored in this browser; `null` without one. */
-  setting: string | null;
+  setting: string | null
   /** Color scheme the system prefers, updated when it changes. */
-  system: "light" | "dark";
+  system: 'light' | 'dark'
 }
 
 /**
  * Theme preference accepted by `set()`.
  * @source panel/src/panel/theme.ts
  */
-export type PanelThemeValue = "light" | "dark" | "system";
+export type PanelThemeValue = 'light' | 'dark' | 'system'
 
 /**
  * Panel color theme from the user's setting, the `panel.theme` option, or
@@ -126,14 +125,12 @@ export type PanelThemeValue = "light" | "dark" | "system";
  * @source src/Panel/State.php
  */
 export interface PanelTheme
-  extends
-    Omit<PanelState<PanelThemeDefaults>, "reset" | "set">,
-    PanelThemeDefaults {
+  extends Omit<PanelState<PanelThemeDefaults>, 'reset' | 'set'>, PanelThemeDefaults {
   /**
    * Default theme from the `panel.theme` option (`"system"` unless
    * configured).
    */
-  readonly config: string;
+  readonly config: string
 
   /**
    * Resolved current theme.
@@ -141,16 +138,16 @@ export interface PanelTheme
    * Usually `"light"` or `"dark"`, but may be any custom theme key that
    * `setting`, or without it `config`, holds.
    */
-  readonly current: string;
+  readonly current: string
 
   /**
    * Clears the user's stored preference, so `current` falls back to
    * `config` or the system.
    */
-  reset: () => void;
+  reset: () => void
 
   /** Sets the user's theme preference. */
-  set: (theme: PanelThemeValue) => void;
+  set: (theme: PanelThemeValue) => void
 }
 // #endregion
 
@@ -164,17 +161,17 @@ export interface PanelTheme
  */
 export interface PanelLanguageDefaults {
   /** Language code (e.g., `"en"`, `"de"`); `null` on single-language sites. */
-  code: string | null;
+  code: string | null
   /**
    * Whether this is the default language; `false` on single-language sites.
    */
-  default: boolean;
-  direction: "ltr" | "rtl";
-  hasCustomDomain: boolean;
+  default: boolean
+  direction: 'ltr' | 'rtl'
+  hasCustomDomain: boolean
   /** Language name; `null` on single-language sites. */
-  name: string | null;
+  name: string | null
   /** Slug conversion rules; empty on single-language sites. */
-  rules: Record<string, string>;
+  rules: Record<string, string>
 }
 
 /**
@@ -184,10 +181,9 @@ export interface PanelLanguageDefaults {
  * @source src/Panel/State.php
  * @source src/Cms/Language.php
  */
-export interface PanelLanguage
-  extends PanelState<PanelLanguageDefaults>, PanelLanguageDefaults {
+export interface PanelLanguage extends PanelState<PanelLanguageDefaults>, PanelLanguageDefaults {
   /** Alias of `default`. */
-  readonly isDefault: boolean;
+  readonly isDefault: boolean
 }
 // #endregion
 
@@ -199,9 +195,9 @@ export interface PanelLanguage
  * @source panel/src/components/Navigation/Button.vue
  */
 export interface PanelBadge {
-  text: string | number;
+  text: string | number
   /** Theme of the badge, the button's `theme` when omitted. */
-  theme?: string;
+  theme?: string
 }
 
 /**
@@ -216,48 +212,48 @@ export interface PanelBadge {
  * @source src/Panel/Menu.php
  */
 export interface PanelMenuButtonProps {
-  badge?: PanelBadge;
-  class?: string;
+  badge?: PanelBadge
+  class?: string
   /**
    * Whether the entry is currently active; a string sets its `aria-current`
    * value.
    */
-  current?: boolean | string;
+  current?: boolean | string
   /**
    * Dialog URL or options – when set, the entry opens a dialog instead of
    * navigating.
    */
-  dialog?: string | Record<string, any>;
+  dialog?: string | Record<string, any>
   /** Whether the entry is shown disabled and ignores clicks. */
-  disabled: boolean;
+  disabled: boolean
   /**
    * Drawer URL or options – when set, the entry opens a drawer instead of
    * navigating.
    */
-  drawer?: string | Record<string, any>;
-  dropdown?: boolean;
-  icon?: string;
+  drawer?: string | Record<string, any>
+  dropdown?: boolean
+  icon?: string
   /** Area or entry identifier, e.g. `"site"` or `"logout"`. */
-  id?: string;
-  link?: string;
+  id?: string
+  link?: string
   /**
    * Whether the text hides on small screens, keeping only the icon;
    * `"text"` hides the icon instead.
    */
-  responsive: boolean | string;
+  responsive: boolean | string
   /** Button size, e.g. `"xs"` or `"sm"`. */
-  size?: string;
-  style?: string;
+  size?: string
+  style?: string
   /** Anchor target attribute (e.g. `"_blank"`). */
-  target?: string;
-  text?: string;
-  theme?: string;
+  target?: string
+  text?: string
+  theme?: string
   /** Tooltip text. */
-  title?: string;
+  title?: string
   /** Button `type` attribute, `"button"` when unset. */
-  type: string;
+  type: string
   /** Styling variant, e.g. `"filled"` or `"dimmed"`. */
-  variant?: string;
+  variant?: string
 }
 
 /**
@@ -269,13 +265,13 @@ export interface PanelMenuButtonProps {
  */
 export interface PanelMenuItem {
   /** Component name, e.g. `"k-button"`. */
-  component: string;
-  key: string;
+  component: string
+  key: string
   /**
    * Props of a button item; a custom component item sends only its `class`,
    * `style`, and own attributes.
    */
-  props: Partial<PanelMenuButtonProps> & Record<string, any>;
+  props: Partial<PanelMenuButtonProps> & Record<string, any>
 }
 
 /**
@@ -283,10 +279,10 @@ export interface PanelMenuItem {
  * @source src/Panel/State.php
  */
 export interface PanelMenuDefaults {
-  hover: boolean;
-  isOpen: boolean;
+  hover: boolean
+  isOpen: boolean
   /** Menu items and `"-"` separators. */
-  items: (PanelMenuItem | "-")[];
+  items: (PanelMenuItem | '-')[]
 }
 
 /**
@@ -295,38 +291,37 @@ export interface PanelMenuDefaults {
  *
  * @source panel/src/panel/menu.ts
  */
-export interface PanelMenu
-  extends Omit<PanelState<PanelMenuDefaults>, "set">, PanelMenuDefaults {
+export interface PanelMenu extends Omit<PanelState<PanelMenuDefaults>, 'set'>, PanelMenuDefaults {
   /**
    * Closes the mobile menu on a click outside of it.
    * @internal
    */
-  blur: (event?: Event) => void;
+  blur: (event?: Event) => void
 
   /** Collapses the sidebar menu; on desktop, it stays collapsed after reloads. */
-  close: () => void;
+  close: () => void
 
   /**
    * Closes the mobile menu on the escape key.
    * @internal
    */
-  escape: () => void;
+  escape: () => void
 
   /** Expands the sidebar menu; on desktop, it stays expanded after reloads. */
-  open: () => void;
+  open: () => void
 
   /**
    * Handles resize between mobile and desktop.
    * @internal
    */
-  resize: () => void;
+  resize: () => void
 
   /**
    * Sets the menu items and restores the open or closed state.
    */
-  set: (items: (PanelMenuItem | "-")[]) => PanelMenuDefaults;
+  set: (items: (PanelMenuItem | '-')[]) => PanelMenuDefaults
 
-  toggle: () => void;
+  toggle: () => void
 }
 // #endregion
 
@@ -339,26 +334,26 @@ export interface PanelMenu
  */
 export interface PanelNotificationDefaults {
   /** Context where notification appears. */
-  context: PanelContext | null;
+  context: PanelContext | null
   /**
    * Details passed to `open()`, unread by the Panel; an empty object when
    * unset.
    */
-  details: Record<string, any>;
-  icon: string | null;
+  details: Record<string, any>
+  icon: string | null
   /**
    * Whether the notification is open; also `true` for a view-context error,
    * which shows as a dialog instead of the notification bar.
    */
-  isOpen: boolean;
-  message: string | null;
-  theme: NotificationTheme | null;
+  isOpen: boolean
+  message: string | null
+  theme: NotificationTheme | null
   /**
    * Auto-close delay in ms; `0` or less disables auto-close, `0` when unset.
    */
-  timeout: number;
+  timeout: number
   /** Error severity; `null` for success and info notifications. */
-  type: "error" | "fatal" | null;
+  type: 'error' | 'fatal' | null
 }
 
 /**
@@ -368,13 +363,13 @@ export interface PanelNotificationDefaults {
  * @source panel/src/components/Dialogs/ErrorDialog.vue
  */
 export interface PanelErrorObject {
-  message?: string;
+  message?: string
   /**
    * Extra details the error dialog lists in view context: an object or array
    * of `{ label, message }` entries, each `message` a string or a list or
    * object of strings; `fatal()` ignores them.
    */
-  details?: Record<string, any>;
+  details?: Record<string, any>
 }
 
 /**
@@ -383,19 +378,19 @@ export interface PanelErrorObject {
  */
 export interface PanelNotificationOptions {
   /** Context where the notification appears; the current one when omitted. */
-  context?: PanelContext | null;
-  details?: Record<string, any>;
-  icon?: string | null;
-  message?: string | null;
-  theme?: NotificationTheme | null;
+  context?: PanelContext | null
+  details?: Record<string, any>
+  icon?: string | null
+  message?: string | null
+  theme?: NotificationTheme | null
   /**
    * Auto-close delay in ms. For non-error notifications a missing or falsy
    * value (including `0`) falls back to `4000` ms; a negative one disables
    * auto-close. `error` and `fatal` notifications keep the passed value and
    * otherwise never auto-close.
    */
-  timeout?: number;
-  type?: NotificationType | null;
+  timeout?: number
+  type?: NotificationType | null
 }
 
 /**
@@ -412,15 +407,15 @@ export interface PanelNotificationOptions {
  */
 export interface PanelNotification
   extends PanelState<PanelNotificationDefaults>, PanelNotificationDefaults {
-  timer: PanelTimer;
+  timer: PanelTimer
 
-  readonly isFatal: boolean;
+  readonly isFatal: boolean
 
   /** Closes the notification and resets state. */
-  close: () => PanelNotificationDefaults;
+  close: () => PanelNotificationDefaults
 
   /** Logs the message to the console, prefixed with `Deprecated: `. */
-  deprecated: (message: string) => void;
+  deprecated: (message: string) => void
 
   /**
    * Opens an error notification: in view context as an error dialog, in
@@ -433,7 +428,7 @@ export interface PanelNotification
    *   `{ message, details }` object; any other value shows
    *   `Something went wrong`
    */
-  error: (error: unknown) => PanelNotificationDefaults;
+  error: (error: unknown) => PanelNotificationDefaults
 
   /**
    * Creates a fatal error notification, rendering the message as an HTML
@@ -442,9 +437,7 @@ export interface PanelNotification
    *
    * @param error - Error object, string, or plain `{ message }` object
    */
-  fatal: (
-    error: Error | string | PanelErrorObject,
-  ) => PanelNotificationDefaults;
+  fatal: (error: Error | string | PanelErrorObject) => PanelNotificationDefaults
 
   /**
    * Creates an info notification with the `info` icon and theme, which the
@@ -452,7 +445,7 @@ export interface PanelNotification
    *
    * @param info - Message string or options object
    */
-  info: (info?: string | PanelNotificationOptions) => PanelNotificationDefaults;
+  info: (info?: string | PanelNotificationOptions) => PanelNotificationDefaults
 
   /**
    * Opens a notification; a string opens a success notification. Fields the
@@ -460,9 +453,7 @@ export interface PanelNotification
    *
    * @param notification - Message string or options object
    */
-  open: (
-    notification: string | PanelNotificationOptions,
-  ) => PanelNotificationDefaults;
+  open: (notification: string | PanelNotificationOptions) => PanelNotificationDefaults
 
   /**
    * Creates a success notification with the `check` icon and the `positive`
@@ -470,9 +461,7 @@ export interface PanelNotification
    *
    * @param success - Message string or options object
    */
-  success: (
-    success?: string | PanelNotificationOptions,
-  ) => PanelNotificationDefaults;
+  success: (success?: string | PanelNotificationOptions) => PanelNotificationDefaults
 }
 // #endregion
 
@@ -484,20 +473,20 @@ export interface PanelNotification
  */
 export interface PanelSystemDefaults {
   /** ASCII character replacements for slugs. */
-  ascii: Record<string, string>;
+  ascii: Record<string, string>
   /** CSRF token for API requests. */
-  csrf: string;
+  csrf: string
   /** Whether the Panel runs in a local development environment. */
-  isLocal: boolean;
+  isLocal: boolean
   /**
    * Locale of each interface translation, keyed by translation code
    * (e.g. `{ de: "de_DE" }`).
    */
-  locales: Record<string, string>;
+  locales: Record<string, string>
   /** Slug character replacements of the current language. */
-  slugs: Record<string, string>;
+  slugs: Record<string, string>
   /** Site title; `"Kirby Panel"` when the site has none. */
-  title: string;
+  title: string
 }
 
 /**
@@ -506,8 +495,7 @@ export interface PanelSystemDefaults {
  * @source panel/src/panel/system.ts
  * @source src/Panel/State.php
  */
-export interface PanelSystem
-  extends PanelState<PanelSystemDefaults>, PanelSystemDefaults {}
+export interface PanelSystem extends PanelState<PanelSystemDefaults>, PanelSystemDefaults {}
 // #endregion
 
 // #region Translation (Interface Language)
@@ -520,16 +508,16 @@ export interface PanelSystem
  */
 export interface PanelTranslationDefaults {
   /** Translation code (e.g., `"en"`, `"de"`). */
-  code: string;
+  code: string
   /** Translation strings by key. */
-  data: Record<string, string>;
-  direction: "ltr" | "rtl";
-  name: string;
+  data: Record<string, string>
+  direction: 'ltr' | 'rtl'
+  name: string
   /**
    * First day of the week, `0` (Sunday) to `6` (Saturday), from the
    * `date.weekday` option or the translation's locale.
    */
-  weekday: number;
+  weekday: number
 }
 
 /**
@@ -540,14 +528,12 @@ export interface PanelTranslationDefaults {
  * @source src/Panel/State.php
  */
 export interface PanelTranslation
-  extends
-    Omit<PanelState<PanelTranslationDefaults>, "set">,
-    PanelTranslationDefaults {
+  extends Omit<PanelState<PanelTranslationDefaults>, 'set'>, PanelTranslationDefaults {
   /**
    * Sets the state, syncs the document `lang` and the body `dir`, and
    * activates the matching dayjs locale.
    */
-  set: (state: Partial<PanelTranslationDefaults>) => PanelTranslationDefaults;
+  set: (state: Partial<PanelTranslationDefaults>) => PanelTranslationDefaults
 
   /**
    * Fetches a translation string and fills its placeholders from `data`.
@@ -559,14 +545,10 @@ export interface PanelTranslation
    * @param fallback - Fallback if the key is not found
    */
   translate: {
-    (key: string, fallback: string): string;
-    (key: string, data?: Record<string, any>, fallback?: string): string;
-    (
-      key: unknown,
-      data?: Record<string, any> | string,
-      fallback?: string,
-    ): string | undefined;
-  };
+    (key: string, fallback: string): string
+    (key: string, data?: Record<string, any>, fallback?: string): string
+    (key: unknown, data?: Record<string, any> | string, fallback?: string): string | undefined
+  }
 
   /**
    * Translates like `translate()`, but escapes every filled placeholder and
@@ -578,9 +560,9 @@ export interface PanelTranslation
    * @param fallback - Fallback if the key is not found
    */
   translateHtml: {
-    (key: string, fallback: string): HtmlString;
-    (key: string, data?: Record<string, any>, fallback?: string): HtmlString;
-  };
+    (key: string, fallback: string): HtmlString
+    (key: string, data?: Record<string, any>, fallback?: string): HtmlString
+  }
 }
 // #endregion
 
@@ -591,12 +573,12 @@ export interface PanelTranslation
  * @source src/Panel/State.php
  */
 export interface PanelUserDefaults {
-  email: string | null;
-  id: string | null;
+  email: string | null
+  id: string | null
   /** User's interface language. */
-  language: string | null;
-  role: string | null;
-  username: string | null;
+  language: string | null
+  role: string | null
+  username: string | null
 }
 
 /**
@@ -605,8 +587,7 @@ export interface PanelUserDefaults {
  * @source panel/src/panel/user.ts
  * @source src/Panel/State.php
  */
-export interface PanelUser
-  extends PanelState<PanelUserDefaults>, PanelUserDefaults {}
+export interface PanelUser extends PanelState<PanelUserDefaults>, PanelUserDefaults {}
 // #endregion
 
 // #region View
@@ -623,18 +604,18 @@ export interface PanelUser
  * @source src/Panel/Controller/View/PageViewController.php
  */
 export interface PanelBreadcrumbItem {
-  label: string;
+  label: string
   /**
    * Panel path the crumb links to. A crumb without `link`, `click`,
    * `dialog`, or `drawer` renders disabled.
    */
-  link?: string;
+  link?: string
   /**
    * Tooltip text, e.g. why a page's crumb is redacted; `label` when omitted.
    */
-  title?: string;
-  icon?: string;
-  [key: string]: any;
+  title?: string
+  icon?: string
+  [key: string]: any
 }
 
 /**
@@ -653,23 +634,23 @@ export interface PanelViewDefaults extends PanelFeatureDefaults {
    * Crumbs shown after the area crumb, which `breadcrumbLabel`, `icon`, and
    * `link` describe.
    */
-  breadcrumb: PanelBreadcrumbItem[];
+  breadcrumb: PanelBreadcrumbItem[]
   /** Label of the area crumb shown before `breadcrumb`. */
-  breadcrumbLabel: string | null;
-  icon: string | null;
-  id: string | null;
-  link: string | null;
+  breadcrumbLabel: string | null
+  icon: string | null
+  id: string | null
+  link: string | null
   /** Relative path to this view. */
-  path: string;
-  referrer: string;
+  path: string
+  referrer: string
   /**
    * Search type that `panel.search()` and the search dialog use when called
    * without one.
    */
-  search: string;
+  search: string
   /** Server time in milliseconds when the view was sent. */
-  timestamp: number;
-  title: string | null;
+  timestamp: number
+  title: string | null
 }
 
 /**
@@ -680,26 +661,20 @@ export interface PanelViewDefaults extends PanelFeatureDefaults {
  */
 export interface PanelView
   extends
-    Omit<
-      PanelFeature<PanelViewDefaults>,
-      "set" | "path" | "referrer" | "timestamp"
-    >,
+    Omit<PanelFeature<PanelViewDefaults>, 'set' | 'path' | 'referrer' | 'timestamp'>,
     PanelViewDefaults {
   /** Loads a view, canceling any previous request first. */
-  load: (
-    url: string | URL,
-    options?: PanelRequestOptions,
-  ) => Promise<PanelViewDefaults>;
+  load: (url: string | URL, options?: PanelRequestOptions) => Promise<PanelViewDefaults>
 
   /**
    * Sets view state, updates document title and browser URL, and returns the
    * merged state. When the URL changes, it pushes a history entry and scrolls
    * to the top.
    */
-  set: (state: Partial<PanelViewDefaults>) => PanelViewDefaults;
+  set: (state: Partial<PanelViewDefaults>) => PanelViewDefaults
 
   /** Rejects with an error; submitting a view is not implemented. */
-  submit: () => Promise<never>;
+  submit: () => Promise<never>
 }
 // #endregion
 
@@ -727,12 +702,9 @@ export interface PanelDialog extends PanelModal<PanelDialogDefaults> {
    * current dialog in the history instead of stacking on top of it.
    */
   open: (
-    dialog:
-      | string
-      | URL
-      | (Partial<PanelDialogDefaults> & { url?: string; replace?: boolean }),
+    dialog: string | URL | (Partial<PanelDialogDefaults> & { url?: string; replace?: boolean }),
     options?: PanelRequestOptions | PanelEventCallback,
-  ) => Promise<PanelDialogDefaults>;
+  ) => Promise<PanelDialogDefaults>
 }
 // #endregion
 
@@ -753,10 +725,10 @@ export interface PanelDrawerDefaults extends PanelModalDefaults {}
  */
 export interface PanelDrawer extends PanelModal<PanelDrawerDefaults> {
   /** Drawer states stacked in the history, oldest first. */
-  readonly breadcrumb: (PanelDrawerDefaults & { id: string })[];
+  readonly breadcrumb: (PanelDrawerDefaults & { id: string })[]
 
   /** Drawer icon, `"box"` when unset. */
-  readonly icon: string;
+  readonly icon: string
 
   /**
    * Opens a drawer by path, `URL`, or state object, switches to `tab` of a
@@ -771,12 +743,12 @@ export interface PanelDrawer extends PanelModal<PanelDrawerDefaults> {
       | string
       | URL
       | (Partial<PanelDrawerDefaults> & {
-          url?: string;
-          replace?: boolean;
-          tab?: string;
+          url?: string
+          replace?: boolean
+          tab?: string
         }),
     options?: PanelRequestOptions | PanelEventCallback,
-  ) => Promise<PanelDrawerDefaults>;
+  ) => Promise<PanelDrawerDefaults>
 
   /**
    * Switches to `tab`, or to the first key of `props.tabs` when omitted:
@@ -786,16 +758,16 @@ export interface PanelDrawer extends PanelModal<PanelDrawerDefaults> {
    *
    * @param tab - Tab name to switch to
    */
-  tab: (tab?: string) => void;
+  tab: (tab?: string) => void
 
   /**
    * Returns the modal listeners plus the drawer's `crumb` handler, which
    * navigates the history, and its `tab` handler.
    */
   listeners: () => PanelModalListeners & {
-    crumb: (id: string) => void;
-    tab: (tab?: string) => void;
-  };
+    crumb: (id: string) => void
+    tab: (tab?: string) => void
+  }
 }
 // #endregion
 
@@ -812,12 +784,12 @@ export interface PanelDrawer extends PanelModal<PanelDrawerDefaults> {
  */
 export interface PanelDropdownOption {
   /** Text shown in place of `text`. */
-  label?: string;
+  label?: string
 
   /** Text shown without `label`; also the option's accessible label. */
-  text?: string | number;
+  text?: string | number
 
-  icon?: string;
+  icon?: string
 
   /**
    * Click action. The dropdown closes first, then:
@@ -829,15 +801,15 @@ export interface PanelDropdownOption {
   click?:
     | ((this: ComponentPublicInstance) => void)
     | string
-    | { name?: string; payload?: any; global?: string };
+    | { name?: string; payload?: any; global?: string }
 
   /** Whether the option is shown; `false` hides it. */
-  when?: boolean;
+  when?: boolean
 
-  disabled?: boolean;
+  disabled?: boolean
 
   /** Value of the `aria-current` attribute, for active-state styling. */
-  current?: boolean | string;
+  current?: boolean | string
 
   /**
    * URL or Panel path the option links to. A path with a single leading `/`
@@ -845,38 +817,38 @@ export interface PanelDropdownOption {
    * address becomes a `mailto:` link, and a `javascript:` or `data:` URL
    * renders an empty `href`.
    */
-  link?: string;
+  link?: string
 
   /** Link target, such as `"_blank"`. Applies only with `link`. */
-  target?: string;
+  target?: string
 
   /**
    * Value of the link's `rel` attribute. Applies only with `link`. A
    * `"_blank"` target replaces it with `"noreferrer noopener"`.
    */
-  rel?: string;
+  rel?: string
 
   /**
    * Downloads the linked file instead of opening it. Applies only with
    * `link`.
    */
-  download?: boolean;
+  download?: boolean
 
   /** Tooltip text. Also the option's accessible label when `text` is unset. */
-  title?: string;
+  title?: string
 
   /** Dialog to open on click instead of running `click`. */
-  dialog?: Parameters<PanelDialog["open"]>[0];
+  dialog?: Parameters<PanelDialog['open']>[0]
 
   /** Drawer to open on click instead of running `click`. */
-  drawer?: Parameters<PanelDrawer["open"]>[0];
+  drawer?: Parameters<PanelDrawer['open']>[0]
 
   /** Design theme, such as `"negative"` for a destructive entry. */
-  theme?: string;
+  theme?: string
 
-  badge?: PanelBadge;
+  badge?: PanelBadge
 
-  [key: string]: any;
+  [key: string]: any
 }
 
 /**
@@ -889,7 +861,7 @@ export interface PanelDropdownOption {
  */
 export interface PanelDropdown extends PanelFeature<PanelFeatureDefaults> {
   /** Fires the `close` listener, then resets the dropdown state. */
-  close: () => void;
+  close: () => void
 
   /**
    * Opens a dropdown by path, `URL`, or state object.
@@ -898,7 +870,7 @@ export interface PanelDropdown extends PanelFeature<PanelFeatureDefaults> {
   open: (
     dropdown: string | URL | Partial<PanelFeatureDefaults>,
     options?: PanelRequestOptions | PanelEventCallback,
-  ) => Promise<PanelFeatureDefaults>;
+  ) => Promise<PanelFeatureDefaults>
 
   /**
    * Returns a closure that opens the dropdown and invokes `ready(items)` with
@@ -909,13 +881,13 @@ export interface PanelDropdown extends PanelFeature<PanelFeatureDefaults> {
   openAsync: (
     dropdown: string | URL | Partial<PanelFeatureDefaults>,
     options?: PanelRequestOptions | PanelEventCallback,
-  ) => (ready: (items: (PanelDropdownOption | "-")[]) => void) => Promise<void>;
+  ) => (ready: (items: (PanelDropdownOption | '-')[]) => void) => Promise<void>
 
   /**
    * Returns the options from props, or an empty array if they are missing.
    * A `"-"` entry renders a separator.
    */
-  options: () => (PanelDropdownOption | "-")[];
+  options: () => (PanelDropdownOption | '-')[]
 
   /**
    * Sets the dropdown state; a top-level `options` array replaces `props`
@@ -923,9 +895,9 @@ export interface PanelDropdown extends PanelFeature<PanelFeatureDefaults> {
    */
   set: (
     state: Partial<PanelFeatureDefaults> & {
-      options?: (PanelDropdownOption | "-")[];
+      options?: (PanelDropdownOption | '-')[]
     },
-  ) => PanelFeatureDefaults;
+  ) => PanelFeatureDefaults
 }
 // #endregion
 
@@ -940,9 +912,9 @@ export interface PanelDropdown extends PanelFeature<PanelFeatureDefaults> {
  */
 export interface PanelContentEnv {
   /** Panel path of the model, such as `/pages/blog+post`. */
-  api?: string;
+  api?: string
   /** Content language code; `null` on single-language sites. */
-  language?: string | null;
+  language?: string | null
 }
 
 /**
@@ -954,24 +926,24 @@ export interface PanelContentEnv {
  */
 export interface PanelContentLock {
   /** @deprecated Kirby no longer reads legacy `.lock` files. */
-  isLegacy: false;
+  isLegacy: false
   /**
    * Whether another user edited the content recently, in any language;
    * always `false` with the `content.locking` option off.
    */
-  isLocked: boolean;
+  isLocked: boolean
   /**
    * Lock modification timestamp. Initially an ISO 8601 string from the
    * server; after a successful save the Panel replaces it with a `Date`.
    * `null` while that language has no unpublished changes.
    */
-  modified: string | Date | null;
+  modified: string | Date | null
   /**
    * User who last edited that language's content, or the current user while
    * it has no unpublished changes; both fields are `null` when that user is
    * unknown or not listable.
    */
-  user: { id: string | null; email: string | null };
+  user: { id: string | null; email: string | null }
 }
 
 /**
@@ -980,7 +952,7 @@ export interface PanelContentLock {
  * @source src/Panel/Controller/View/ModelViewController.php
  */
 export interface PanelContentVersion {
-  [field: string]: any;
+  [field: string]: any
 }
 
 /**
@@ -990,12 +962,12 @@ export interface PanelContentVersion {
  */
 export interface PanelContentVersions {
   /** Published content. */
-  latest: PanelContentVersion;
+  latest: PanelContentVersion
   /**
    * Content including unpublished changes; equals `latest` when there are
    * none.
    */
-  changes: PanelContentVersion;
+  changes: PanelContentVersion
 }
 
 /**
@@ -1013,21 +985,21 @@ export interface PanelContentVersions {
  */
 export interface PanelContent {
   /** `panel.dialog` while the lock dialog is open, `undefined` otherwise. */
-  dialog: PanelDialog | undefined;
+  dialog: PanelDialog | undefined
 
   /** Whether content is being discarded or published. */
-  isProcessing: boolean;
+  isProcessing: boolean
 
   /**
    * Saves throttled: the first call saves at once, and the calls during each
    * cooldown collapse into one save at its end, with the latest values.
    */
   saveLazy: ((values?: Record<string, any>, env?: PanelContentEnv) => void) & {
-    cancel: () => void;
-  };
+    cancel: () => void
+  }
 
   /** Cancels any ongoing or scheduled save requests. */
-  cancelSaving: () => void;
+  cancelSaving: () => void
 
   /**
    * Returns all changed fields; a field removed from the changes maps to
@@ -1035,7 +1007,7 @@ export interface PanelContent {
    *
    * @throws Error if called for another view
    */
-  diff: (env?: PanelContentEnv) => Record<string, any>;
+  diff: (env?: PanelContentEnv) => Record<string, any>
 
   /**
    * Discards all unpublished changes. Resolves without doing anything while
@@ -1044,7 +1016,7 @@ export interface PanelContent {
    *
    * @throws Error if locked or another view
    */
-  discard: (env?: PanelContentEnv) => Promise<void>;
+  discard: (env?: PanelContentEnv) => Promise<void>
 
   /**
    * Emits a content event with the environment's `api` and `language`
@@ -1053,53 +1025,49 @@ export interface PanelContent {
    * @param event - Event name, emitted as `content.<event>`
    * @param options - Additional event data
    */
-  emit: (
-    event: string,
-    options?: Record<string, any>,
-    env?: PanelContentEnv,
-  ) => void;
+  emit: (event: string, options?: Record<string, any>, env?: PanelContentEnv) => void
 
   /**
    * Returns `env` with its missing `api` and `language` taken from the
    * current view.
    */
   env: (env?: PanelContentEnv) => {
-    api: string | undefined;
-    language: string | null;
-  };
+    api: string | undefined
+    language: string | null
+  }
 
   /**
    * Returns whether the content has unpublished changes.
    *
    * @throws Error if called for another view
    */
-  hasDiff: (env?: PanelContentEnv) => boolean;
+  hasDiff: (env?: PanelContentEnv) => boolean
 
   /**
    * Returns whether the given env's `api` and `language` both match the
    * current view.
    */
-  isCurrent: (env?: PanelContentEnv) => boolean;
+  isCurrent: (env?: PanelContentEnv) => boolean
 
   /**
    * Returns whether the current view is locked.
    *
    * @throws Error if called for another view
    */
-  isLocked: (env?: PanelContentEnv) => boolean;
+  isLocked: (env?: PanelContentEnv) => boolean
 
   /**
    * Gets the lock state for the current view.
    *
    * @throws Error if called for another view
    */
-  lock: (env?: PanelContentEnv) => PanelContentLock;
+  lock: (env?: PanelContentEnv) => PanelContentLock
 
   /**
    * Opens the lock dialog to inform about other edits; closing it reloads
    * the current view.
    */
-  lockDialog: (lock: PanelContentLock) => void;
+  lockDialog: (lock: PanelContentLock) => void
 
   /**
    * Merges the values into the current changes version in place and returns
@@ -1107,10 +1075,7 @@ export interface PanelContent {
    *
    * @throws Error if called for another view
    */
-  merge: (
-    values?: Record<string, any>,
-    env?: PanelContentEnv,
-  ) => Record<string, any>;
+  merge: (values?: Record<string, any>, env?: PanelContentEnv) => Record<string, any>
 
   /**
    * Publishes current changes. Resolves without doing anything while
@@ -1120,17 +1085,14 @@ export interface PanelContent {
    * @param values - Additional values to merge first
    * @throws Error if called for another view
    */
-  publish: (
-    values?: Record<string, any>,
-    env?: PanelContentEnv,
-  ) => Promise<void>;
+  publish: (values?: Record<string, any>, env?: PanelContentEnv) => Promise<void>
 
   /**
    * Sets the lock's `modified` timestamp to a fresh `Date`.
    *
    * @throws Error if called for another view
    */
-  renewLock: (env?: PanelContentEnv) => void;
+  renewLock: (env?: PanelContentEnv) => void
 
   /**
    * Posts the values to `<api>/changes/<method>`. A `save` request is silent,
@@ -1139,10 +1101,10 @@ export interface PanelContent {
    * @param method - Content action (default: `save`)
    */
   request: (
-    method?: "save" | "publish" | "discard",
+    method?: 'save' | 'publish' | 'discard',
     values?: Record<string, any>,
     env?: PanelContentEnv,
-  ) => Promise<void>;
+  ) => Promise<void>
 
   /**
    * Saves the given values to the changes version without merging them into
@@ -1152,10 +1114,7 @@ export interface PanelContent {
    *
    * @returns `true` if saved, `false` if locked or replaced by a newer save
    */
-  save: (
-    values?: Record<string, any>,
-    env?: PanelContentEnv,
-  ) => Promise<boolean>;
+  save: (values?: Record<string, any>, env?: PanelContentEnv) => Promise<boolean>
 
   /**
    * Releases the content lock without discarding changes.
@@ -1166,20 +1125,20 @@ export interface PanelContent {
    * `<api>/changes/unlock` (failures are ignored, the lock expires on its
    * own) and resolves to `true`.
    */
-  unlock: (env?: PanelContentEnv) => Promise<boolean>;
+  unlock: (env?: PanelContentEnv) => Promise<boolean>
 
   /**
    * Sends the unlock request via `navigator.sendBeacon`, which browsers
    * deliver even while the page unloads, and falls back to a regular POST
    * when the beacon cannot be queued. Cancels pending saves first.
    */
-  unlockBeaconRequest: (env?: PanelContentEnv) => void;
+  unlockBeaconRequest: (env?: PanelContentEnv) => void
 
   /**
    * Sends the unlock request as a silent POST to `<api>/changes/unlock`.
    * Cancels pending saves first.
    */
-  unlockPostRequest: (env?: PanelContentEnv) => Promise<void>;
+  unlockPostRequest: (env?: PanelContentEnv) => Promise<void>
 
   /**
    * Updates form values and saves.
@@ -1187,10 +1146,7 @@ export interface PanelContent {
    * @returns `true` if saved, `false` if locked or replaced by a newer save
    * @throws Error if called for another view
    */
-  update: (
-    values?: Record<string, any>,
-    env?: PanelContentEnv,
-  ) => Promise<boolean>;
+  update: (values?: Record<string, any>, env?: PanelContentEnv) => Promise<boolean>
 
   /**
    * Merges the values into the current changes at once and saves them
@@ -1198,11 +1154,11 @@ export interface PanelContent {
    *
    * @throws Error if called for another view
    */
-  updateLazy: (values?: Record<string, any>, env?: PanelContentEnv) => void;
+  updateLazy: (values?: Record<string, any>, env?: PanelContentEnv) => void
 
-  version: (versionId: "latest" | "changes") => PanelContentVersion;
+  version: (versionId: 'latest' | 'changes') => PanelContentVersion
 
-  versions: () => PanelContentVersions;
+  versions: () => PanelContentVersions
 }
 // #endregion
 
@@ -1215,15 +1171,15 @@ export interface PanelContent {
  * @source src/Toolkit/Pagination.php
  */
 export interface PanelSearchPagination {
-  page?: number;
-  firstPage?: number;
-  lastPage?: number;
-  pages?: number;
-  offset?: number;
-  limit?: number;
-  total?: number;
-  start?: number;
-  end?: number;
+  page?: number
+  firstPage?: number
+  lastPage?: number
+  pages?: number
+  offset?: number
+  limit?: number
+  total?: number
+  start?: number
+  end?: number
 }
 
 /**
@@ -1233,12 +1189,12 @@ export interface PanelSearchPagination {
  */
 export interface PanelSearchOptions {
   /** Page to return, `1` when omitted. */
-  page?: number;
+  page?: number
   /**
    * Results per page, the `panel.search.limit` option when omitted (`10`
    * unless configured).
    */
-  limit?: number;
+  limit?: number
 }
 
 /**
@@ -1256,16 +1212,16 @@ export interface PanelSearchResponse {
    * Result items; `null` for a query shorter than two characters and empty
    * when the request fails.
    */
-  results: any[] | null;
-  pagination: PanelSearchPagination;
+  results: any[] | null
+  pagination: PanelSearchPagination
   /** HTTP status code. */
-  code?: number;
+  code?: number
   /** Panel path of the search route. */
-  path?: string;
+  path?: string
   /** Query parameters of the search request. */
-  query?: Record<string, any>;
+  query?: Record<string, any>
   /** Panel path the request came from. */
-  referrer?: string;
+  referrer?: string
 }
 
 /**
@@ -1278,19 +1234,19 @@ export interface PanelSearcher {
    * Controller for canceling the pending search, replaced on each `query()`
    * call; `undefined` until the first query.
    */
-  controller: AbortController | undefined;
+  controller: AbortController | undefined
 
   /** Number of searches in flight. */
-  requests: number;
+  requests: number
 
-  readonly isLoading: boolean;
+  readonly isLoading: boolean
 
   /**
    * Closes the mobile menu and opens the search dialog for the given type.
    *
    * @param type - Search type (e.g., `"pages"`, `"files"`, `"users"`)
    */
-  open: (type: string) => void;
+  open: (type: string) => void
 
   /**
    * Queries a Panel search type, aborting the previous query first. A query
@@ -1303,7 +1259,7 @@ export interface PanelSearcher {
     type: string,
     query: string,
     options?: PanelSearchOptions,
-  ) => Promise<PanelSearchResponse | undefined>;
+  ) => Promise<PanelSearchResponse | undefined>
 }
 // #endregion
 
@@ -1328,18 +1284,18 @@ export interface PanelSearcher {
  */
 export interface PanelUploadReplaceFile {
   /** Relative Panel path of the file. */
-  link: string;
+  link: string
   /** File extension without dot. */
-  extension: string;
+  extension: string
   /** MIME type; `null` when undetectable. */
-  mime: string | null;
+  mime: string | null
   /** Filename with extension. */
-  filename: string;
+  filename: string
   /** Public URL of the current file. */
-  url: string;
+  url: string
   /** Preview image settings; `null` when the image is switched off. */
-  image?: KirbyModelImage | null;
-  [key: string]: any;
+  image?: KirbyModelImage | null
+  [key: string]: any
 }
 
 /**
@@ -1349,39 +1305,39 @@ export interface PanelUploadReplaceFile {
  * @source panel/src/helpers/file.ts
  */
 export interface PanelUploadFile {
-  id: string;
-  src: File;
+  id: string
+  src: File
   /** File name without extension; changing it renames the upload. */
-  name: string;
+  name: string
   /** File extension without dot. */
-  extension: string;
+  extension: string
   /** Original filename with extension. */
-  filename: string;
+  filename: string
   /** File size in bytes. */
-  size: number;
+  size: number
   /**
    * Formatted file size, such as `"1.5 MB"`, with a non-breaking space
    * before the unit.
    */
-  niceSize: string;
+  niceSize: string
   /** MIME type; an empty string when the browser cannot detect it. */
-  type: string;
+  type: string
   /** Blob URL for preview, revoked once the file leaves the queue. */
-  url: string;
+  url: string
   /** Upload progress (`0`-`100`). */
-  progress: number;
-  completed: boolean;
+  progress: number
+  completed: boolean
   /**
    * Error message of a name clash or a failed upload, cleared before each
    * new attempt.
    */
-  error?: string;
+  error?: string
   /** Server file model, set once the upload completes. */
-  model?: any;
+  model?: any
   /**
    * Preview settings spread in from `preview`, such as `icon` or `color`.
    */
-  [key: string]: any;
+  [key: string]: any
 }
 
 /**
@@ -1395,37 +1351,37 @@ export interface PanelUploadDefaults {
    * File types the file picker accepts, as in the input's `accept`
    * attribute; `"*"` when unset.
    */
-  accept: string;
+  accept: string
   /** Additional file attributes. */
   attributes: {
-    sort?: number | null;
-    template?: string | null;
-    [key: string]: any;
-  };
-  files: PanelUploadFile[];
+    sort?: number | null
+    template?: string | null
+    [key: string]: any
+  }
+  files: PanelUploadFile[]
   /**
    * Maximum number of files, `null` for no limit. Selecting more keeps only
    * the newest `max` files.
    */
-  max: number | null;
+  max: number | null
   /** Whether the file picker allows several files; `true` when unset. */
-  multiple: boolean;
+  multiple: boolean
   /**
    * Listeners for the `cancel`, `complete`, `done`, `open`, and `select`
    * events, replacing the previous ones on every `set()` call.
    */
-  on: PanelEventListenerMap;
+  on: PanelEventListenerMap
   /**
    * Preview settings, such as `back`, `color`, `cover`, `icon`, or `query`,
    * spread into every queued file, or `false` when the field disables images.
    */
-  preview: Record<string, any> | false;
+  preview: Record<string, any> | false
   /**
    * Server file model being replaced. While set, `open()` shows the replace
    * dialog.
    */
-  replacing: PanelUploadReplaceFile | null;
-  url: string | null;
+  replacing: PanelUploadReplaceFile | null
+  url: string | null
 }
 
 /**
@@ -1434,8 +1390,8 @@ export interface PanelUploadDefaults {
  * @source panel/src/panel/state.ts
  */
 type PanelUploadOptions = {
-  [K in keyof PanelUploadDefaults]?: PanelUploadDefaults[K] | null;
-};
+  [K in keyof PanelUploadDefaults]?: PanelUploadDefaults[K] | null
+}
 
 /**
  * File upload with selection, progress, and completion. Large files upload in
@@ -1445,35 +1401,32 @@ type PanelUploadOptions = {
  * @source panel/src/helpers/upload.ts
  */
 export interface PanelUpload
-  extends
-    Omit<PanelState<PanelUploadDefaults>, "set">,
-    PanelEventListeners,
-    PanelUploadDefaults {
+  extends Omit<PanelState<PanelUploadDefaults>, 'set'>, PanelEventListeners, PanelUploadDefaults {
   /**
    * Controller for aborting in-flight uploads; `undefined` until the first
    * `submit()`, and kept across `reset()`.
    */
-  abort: AbortController | undefined;
+  abort: AbortController | undefined
 
   /** Server file models for files that completed uploading. */
-  readonly completed: any[];
+  readonly completed: any[]
 
   /**
    * Shows a success notification and emits `model.update` on `panel.events`.
    */
-  announce: () => void;
+  announce: () => void
 
   /**
    * Emits `cancel`, aborts any ongoing upload, and if some files already
    * finished emits `complete` and announces success before resetting state.
    */
-  cancel: () => Promise<void>;
+  cancel: () => Promise<void>
 
   /**
    * Closes the upload dialog and, if any files completed, emits `complete`
    * and `done` and announces success. Resets state either way.
    */
-  done: () => Promise<void>;
+  done: () => Promise<void>
 
   /**
    * Finds the last queued file with the same `src.name`, `src.type`,
@@ -1482,7 +1435,7 @@ export interface PanelUpload
    * @param file - Enriched upload file to check
    * @returns Index of the last duplicate file, or `-1` if none
    */
-  findDuplicate: (file: PanelUploadFile) => number;
+  findDuplicate: (file: PanelUploadFile) => number
 
   /**
    * Returns `true` unless two or more queued files share the file's `name`
@@ -1490,10 +1443,10 @@ export interface PanelUpload
    *
    * @param file - Enriched upload file to check
    */
-  hasUniqueName: (file: PanelUploadFile) => boolean;
+  hasUniqueName: (file: PanelUploadFile) => boolean
 
   /** Converts a `File` into an enriched upload file. */
-  file: (file: File) => PanelUploadFile;
+  file: (file: File) => PanelUploadFile
 
   /**
    * Opens file upload dialog.
@@ -1503,10 +1456,7 @@ export interface PanelUpload
    * @param files - Initial files (or options shorthand)
    * @param options - Upload options
    */
-  open: (
-    files?: FileList | PanelUploadOptions,
-    options?: PanelUploadOptions,
-  ) => void;
+  open: (files?: FileList | PanelUploadOptions, options?: PanelUploadOptions) => void
 
   /**
    * Opens system file picker.
@@ -1515,12 +1465,12 @@ export interface PanelUpload
    *
    * @param options - Upload options (with optional `immediate` flag)
    */
-  pick: (options?: PanelUploadOptions & { immediate?: boolean }) => void;
+  pick: (options?: PanelUploadOptions & { immediate?: boolean }) => void
 
   /**
    * @param id - File ID to remove
    */
-  remove: (id: string) => void;
+  remove: (id: string) => void
 
   /**
    * Opens the file picker to replace `file`, ignoring any `url`, `accept`,
@@ -1530,7 +1480,7 @@ export interface PanelUpload
   replace: (
     file: PanelUploadReplaceFile,
     options?: PanelUploadOptions & { immediate?: boolean },
-  ) => void;
+  ) => void
 
   /**
    * Adds files to upload list with deduplication.
@@ -1540,17 +1490,14 @@ export interface PanelUpload
    * @param files - Files to add, or an input `change` event
    * @param options - Upload options
    */
-  select: (
-    files: FileList | Event | null,
-    options?: PanelUploadOptions,
-  ) => void;
+  select: (files: FileList | Event | null, options?: PanelUploadOptions) => void
 
   /**
    * Sets the state. `max: 1` forces `multiple: false`, and `multiple: false`
    * forces `max: 1`. Returns `undefined` when called without a `state`
    * argument.
    */
-  set: (state?: PanelUploadOptions) => PanelUploadDefaults | undefined;
+  set: (state?: PanelUploadOptions) => PanelUploadDefaults | undefined
 
   /**
    * Uploads all files not yet completed and rejects when `url` is missing. A
@@ -1558,7 +1505,7 @@ export interface PanelUpload
    * `error` instead of uploading. A set `attributes.sort` increments once per
    * file, and `done()` runs once every file has completed.
    */
-  submit: () => Promise<void>;
+  submit: () => Promise<void>
 
   /**
    * Uploads a single file in chunks with the given form `attributes`. On
@@ -1571,10 +1518,7 @@ export interface PanelUpload
    * @param file - File to upload
    * @param attributes - Form data sent with the file
    */
-  upload: (
-    file: PanelUploadFile,
-    attributes?: PanelUploadDefaults["attributes"],
-  ) => Promise<void>;
+  upload: (file: PanelUploadFile, attributes?: PanelUploadDefaults['attributes']) => Promise<void>
 }
 // #endregion
 
@@ -1585,13 +1529,13 @@ export interface PanelUpload
  * @source panel/src/panel/events.ts
  */
 export interface PanelEventEmitter {
-  emit: (event: string, payload?: any) => void;
-  on: (event: string, handler: (...args: any[]) => void) => void;
+  emit: (event: string, payload?: any) => void
+  on: (event: string, handler: (...args: any[]) => void) => void
   /**
    * Removes `handler` from `event`; without `handler`, removes every handler
    * for `event`, the built-in ones included.
    */
-  off: (event: string, handler?: (...args: any[]) => void) => void;
+  off: (event: string, handler?: (...args: any[]) => void) => void
 }
 
 /**
@@ -1626,58 +1570,58 @@ export interface PanelEvents extends PanelEventEmitter {
    * Element the current drag last entered, `null` after a drop or once the
    * drag leaves it.
    */
-  entered: EventTarget | null;
+  entered: EventTarget | null
 
   // #region Global event handlers
 
   /** Re-emits the window `beforeunload` event on the bus. */
-  beforeunload: (event: BeforeUnloadEvent) => void;
+  beforeunload: (event: BeforeUnloadEvent) => void
 
   /**
    * Re-emits the document `blur` event on the bus, listening in the capture
    * phase.
    */
-  blur: (event: FocusEvent) => void;
+  blur: (event: FocusEvent) => void
 
   /** Re-emits the document `click` event on the bus. */
-  click: (event: MouseEvent) => void;
+  click: (event: MouseEvent) => void
 
   /**
    * Re-emits the document `copy` event on the bus, listening in the capture
    * phase.
    */
-  copy: (event: ClipboardEvent) => void;
+  copy: (event: ClipboardEvent) => void
 
   /**
    * Remembers the target as `entered`, stops the browser default and
    * propagation, and re-emits `dragenter` on the bus.
    */
-  dragenter: (event: DragEvent) => void;
+  dragenter: (event: DragEvent) => void
 
   /**
    * Stops the browser default and propagation. Re-emits `dragleave` on the
    * bus and clears `entered` only when the drag leaves the element it last
    * entered.
    */
-  dragleave: (event: DragEvent) => void;
+  dragleave: (event: DragEvent) => void
 
   /**
    * Stops the browser default and propagation, and re-emits `dragover` on
    * the bus.
    */
-  dragover: (event: DragEvent) => void;
+  dragover: (event: DragEvent) => void
 
   /**
    * Stops the browser default and propagation, clears `entered`, and
    * re-emits `drop` on the bus.
    */
-  drop: (event: DragEvent) => void;
+  drop: (event: DragEvent) => void
 
   /**
    * Re-emits the document `focus` event on the bus, listening in the capture
    * phase.
    */
-  focus: (event: FocusEvent) => void;
+  focus: (event: FocusEvent) => void
 
   /**
    * Builds the shortcut event name for a keyboard event, e.g.
@@ -1688,40 +1632,40 @@ export interface PanelEvents extends PanelEventEmitter {
    *
    * @param type - Event name to prefix, e.g. `keydown`
    */
-  keychain: (type: string, event: KeyboardEvent) => string;
+  keychain: (type: string, event: KeyboardEvent) => string
 
   /**
    * Emits the shortcut event for the key, e.g. `keydown.esc` or
    * `keydown.cmd.s`, then plain `keydown`, on the bus.
    */
-  keydown: (event: KeyboardEvent) => void;
+  keydown: (event: KeyboardEvent) => void
 
   /**
    * Emits the shortcut event for the key, e.g. `keyup.esc`, then plain
    * `keyup`, on the bus.
    */
-  keyup: (event: KeyboardEvent) => void;
+  keyup: (event: KeyboardEvent) => void
 
   /** Re-emits `offline` on the bus. */
-  offline: (event: Event) => void;
+  offline: (event: Event) => void
 
   /** Re-emits `online` on the bus. */
-  online: (event: Event) => void;
+  online: (event: Event) => void
 
   /**
    * Re-emits the document `paste` event on the bus, listening in the capture
    * phase.
    */
-  paste: (event: ClipboardEvent) => void;
+  paste: (event: ClipboardEvent) => void
 
   /**
    * Re-emits the window `popstate` event, fired on browser back and forward,
    * on the bus.
    */
-  popstate: (event: PopStateEvent) => void;
+  popstate: (event: PopStateEvent) => void
 
   /** Stops the event's propagation and its browser default. */
-  prevent: (event: Event) => void;
+  prevent: (event: Event) => void
   // #endregion
 
   /**
@@ -1729,9 +1673,9 @@ export interface PanelEvents extends PanelEventEmitter {
    * bus. The Panel calls it on startup; calling it again re-emits every event
    * twice.
    */
-  subscribe: () => void;
+  subscribe: () => void
 
   /** Detaches the listeners that `subscribe()` attached. */
-  unsubscribe: () => void;
+  unsubscribe: () => void
 }
 // #endregion

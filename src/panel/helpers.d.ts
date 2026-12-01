@@ -2,9 +2,9 @@
  * Types for the Panel's `$helper` utilities.
  */
 
-import type { App } from "vue";
-import type { KirbyModelItem } from "../blueprint.js";
-import type { WriterMarkExtension, WriterNodeExtension } from "./writer.js";
+import type { App } from 'vue'
+import type { KirbyModelItem } from '../blueprint.js'
+import type { WriterMarkExtension, WriterNodeExtension } from './writer.js'
 
 // #region Array Helpers
 
@@ -16,11 +16,11 @@ export interface PanelArraySearchOptions {
    * Query length at or below which the array is returned unfiltered, `0`
    * when omitted.
    */
-  min?: number;
+  min?: number
   /** Field to search in, `"text"` when omitted. */
-  field?: string;
+  field?: string
   /** Maximum results to return. */
-  limit?: number;
+  limit?: number
 }
 
 /**
@@ -31,7 +31,7 @@ export interface PanelHelpersArray {
    * Returns an array as-is, an object's values otherwise, and `[]` for `null`
    * or `undefined`.
    */
-  fromObject: <T>(object: T[] | Record<string, T> | null | undefined) => T[];
+  fromObject: <T>(object: T[] | Record<string, T> | null | undefined) => T[]
 
   /**
    * Filters items whose `options.field` value contains the query,
@@ -41,23 +41,23 @@ export interface PanelHelpersArray {
     array: T[],
     query: string | null | undefined,
     options?: PanelArraySearchOptions,
-  ) => T[];
+  ) => T[]
 
   /**
    * Sorts the array in place by field and direction, case-insensitively.
    *
    * @param sortBy - Sort specification (e.g., `"name asc"`, `"date desc"`)
    */
-  sortBy: <T extends Record<string, any>>(array: T[], sortBy: string) => T[];
+  sortBy: <T extends Record<string, any>>(array: T[], sortBy: string) => T[]
 
   /**
    * Splits the array into subarrays at every element equal to `delimiter`,
    * which is dropped from the output.
    */
-  split: <T>(array: T[], delimiter: string) => T[][];
+  split: <T>(array: T[], delimiter: string) => T[][]
 
   /** Wraps a non-array value in an array; an array comes back as-is. */
-  wrap: <T>(array: T | T[]) => T[];
+  wrap: <T>(array: T | T[]) => T[]
 }
 // #endregion
 
@@ -73,7 +73,11 @@ export interface PanelHelpersArray {
  * @source panel/src/helpers/writer.ts
  */
 export type PanelWriterAllowed<T = never> =
-  boolean | (string | T)[] | Record<string, unknown> | null | undefined;
+  | boolean
+  | (string | T)[]
+  | Record<string, unknown>
+  | null
+  | undefined
 
 /**
  * Helpers that resolve the marks and nodes a Writer field allows and build
@@ -92,7 +96,7 @@ export interface PanelHelpersWriter {
   allowedExtensions: <T = never>(
     available: Record<string, unknown>,
     allowed?: PanelWriterAllowed<T>,
-  ) => (string | T)[];
+  ) => (string | T)[]
 
   /**
    * Returns the built-in mark instances merged with the plugin marks, keyed by
@@ -102,13 +106,13 @@ export interface PanelHelpersWriter {
    */
   availableMarks: (
     options?: Record<string, Record<string, any> | undefined>,
-  ) => Record<string, WriterMarkExtension>;
+  ) => Record<string, WriterMarkExtension>
 
   /**
    * Returns the mark instances from `panel.plugins.writerMarks`, keyed by mark
    * name.
    */
-  availableMarksFromPlugins: () => Record<string, WriterMarkExtension>;
+  availableMarksFromPlugins: () => Record<string, WriterMarkExtension>
 
   /**
    * Returns the built-in node instances merged with the plugin nodes, keyed by
@@ -118,13 +122,13 @@ export interface PanelHelpersWriter {
    */
   availableNodes: (
     options?: Record<string, Record<string, any> | undefined>,
-  ) => Record<string, WriterNodeExtension>;
+  ) => Record<string, WriterNodeExtension>
 
   /**
    * Returns the node instances from `panel.plugins.writerNodes`, keyed by node
    * name.
    */
-  availableNodesFromPlugins: () => Record<string, WriterNodeExtension>;
+  availableNodesFromPlugins: () => Record<string, WriterNodeExtension>
 
   /**
    * Builds the map of mark instances to install for a Writer field from the
@@ -133,7 +137,7 @@ export interface PanelHelpersWriter {
   createMarks: (
     marks?: PanelWriterAllowed<WriterMarkExtension>,
     required?: string[],
-  ) => Record<string, WriterMarkExtension>;
+  ) => Record<string, WriterMarkExtension>
 
   /**
    * Builds the map of node instances to install for a Writer field from the
@@ -143,16 +147,14 @@ export interface PanelHelpersWriter {
   createNodes: (
     nodes?: PanelWriterAllowed<WriterNodeExtension>,
     required?: string[],
-  ) => Record<string, WriterNodeExtension>;
+  ) => Record<string, WriterNodeExtension>
 
   /**
    * Extracts per-extension options, keyed by extension name, from an
    * object-map `allowed` configuration, keeping only entries whose value is a
    * non-null object.
    */
-  extensionOptions: (
-    allowed?: PanelWriterAllowed<unknown>,
-  ) => Record<string, Record<string, any>>;
+  extensionOptions: (allowed?: PanelWriterAllowed<unknown>) => Record<string, Record<string, any>>
 
   /**
    * Filters a map of available extensions down to those listed in `allowed`.
@@ -163,12 +165,10 @@ export interface PanelHelpersWriter {
   filterExtensions: <T extends { name?: string }>(
     available: Record<string, T>,
     allowed?: PanelWriterAllowed<T>,
-  ) => Record<string, T>;
+  ) => Record<string, T>
 
   /** Keeps the node instances whose schema sets `inline: true`. */
-  keepInlineNodes: <T extends { schema: { inline?: boolean } }>(
-    nodes: T[],
-  ) => T[];
+  keepInlineNodes: <T extends { schema: { inline?: boolean } }>(nodes: T[]) => T[]
 }
 // #endregion
 
@@ -182,7 +182,7 @@ export interface PanelHelpersWriter {
  *
  * @source panel/src/helpers/string.ts
  */
-export type PanelSlugRules = Record<string, string>[];
+export type PanelSlugRules = Record<string, string>[]
 
 /**
  * @source panel/src/helpers/string.ts
@@ -190,49 +190,49 @@ export type PanelSlugRules = Record<string, string>[];
  * @source panel/src/helpers/writer.ts
  */
 export interface PanelHelpersString {
-  camelToKebab: (string: string) => string;
+  camelToKebab: (string: string) => string
 
-  escapeHTML: (string: unknown) => string;
+  escapeHTML: (string: unknown) => string
 
   /** Checks if the value is a string containing an emoji. */
-  hasEmoji: (string: unknown) => boolean;
+  hasEmoji: (string: unknown) => boolean
 
   /**
    * Checks if a string is shaped like an email address.
    *
    * @param strict - Reject a trailing query or hash after the domain
    */
-  isEmail: (string: unknown, strict?: boolean) => boolean;
+  isEmail: (string: unknown, strict?: boolean) => boolean
 
   /** Checks if the value is falsy or converts to an empty string, such as `[]`. */
-  isEmpty: (string: unknown) => boolean;
+  isEmpty: (string: unknown) => boolean
 
   /**
    * Converts first letter to lowercase.
    */
-  lcfirst: (string: string) => string;
+  lcfirst: (string: string) => string
 
   /**
    * Strips every leading repeat of `replace`, matched literally; without
    * `replace` the string comes back unchanged.
    */
-  ltrim: (string: string, replace?: string) => string;
+  ltrim: (string: string, replace?: string) => string
 
   /**
    * Prefixes the value with zeros up to `length` characters.
    *
    * @param length - Target length (default: `2`)
    */
-  pad: (value: string | number, length?: number) => string;
+  pad: (value: string | number, length?: number) => string
 
   /** Generates a random alphanumeric string of `length` characters. */
-  random: (length: number) => string;
+  random: (length: number) => string
 
   /**
    * Strips every trailing repeat of `replace`, matched literally; without
    * `replace` the string comes back unchanged.
    */
-  rtrim: (string: string, replace?: string) => string;
+  rtrim: (string: string, replace?: string) => string
 
   /**
    * Sanitizes HTML by only keeping allowed marks and nodes.
@@ -248,10 +248,10 @@ export interface PanelHelpersString {
   sanitizeHTML: (
     html: unknown,
     options?: {
-      marks?: PanelWriterAllowed<WriterMarkExtension>;
-      nodes?: PanelWriterAllowed<WriterNodeExtension>;
+      marks?: PanelWriterAllowed<WriterMarkExtension>
+      nodes?: PanelWriterAllowed<WriterNodeExtension>
     },
-  ) => string;
+  ) => string
 
   /**
    * Converts string to ASCII slug. Leading and trailing characters outside
@@ -262,42 +262,37 @@ export interface PanelHelpersString {
    *   case-insensitively (default: `"a-z0-9"`)
    * @param separator - Separator character (default: `"-"`)
    */
-  slug: (
-    string: string,
-    rules?: PanelSlugRules,
-    allowed?: string,
-    separator?: string,
-  ) => string;
+  slug: (string: string, rules?: PanelSlugRules, allowed?: string, separator?: string) => string
 
-  stripHTML: (string: string) => string;
+  stripHTML: (string: string) => string
 
   /**
    * Replaces `{name}`, `{{name}}`, and dotted-path placeholders such as
    * `{nested.prop}` with entries from `values`; an unresolved placeholder
    * renders as `…`.
    */
-  template: (string: string, values?: Record<string, any>) => string;
+  template: (string: string, values?: Record<string, any>) => string
 
   /**
    * Converts first letter to uppercase.
    */
-  ucfirst: (string: string) => string;
+  ucfirst: (string: string) => string
 
   /**
    * Converts first letter of each word to uppercase.
    */
-  ucwords: (string: string) => string;
+  ucwords: (string: string) => string
 
   /**
    * Reverses the entities `escapeHTML()` produces; any other entity stays
    * as-is.
    */
-  unescapeHTML: (string: string) => string;
+  unescapeHTML: (string: string) => string
 
   /**
    * Generates a UUID v4 string.
    */
-  uuid: () => string;
+  uuid: () => string
 }
 // #endregion
 
@@ -312,7 +307,7 @@ export interface PanelHelpersObject {
    * plain data. Every other value, including `Date`, `Map`, and class
    * instances, comes back as-is.
    */
-  clone: { <T>(value: T): T; (): undefined };
+  clone: { <T>(value: T): T; (): undefined }
 
   /**
    * Keeps the entries for which `predicate` returns `true`.
@@ -320,22 +315,22 @@ export interface PanelHelpersObject {
   filter: <T extends Record<string, any>>(
     object: T,
     predicate: (value: T[keyof T], key: string) => boolean,
-  ) => Partial<T>;
+  ) => Partial<T>
 
   /**
    * Checks if the value is `null`, `undefined`, `""`, an empty array, or a
    * plain object without keys or with a `length` of `0`.
    */
-  isEmpty: (value: unknown) => boolean;
+  isEmpty: (value: unknown) => boolean
 
   /**
    * Checks if the input is a plain object; arrays, `null`, and class instances
    * are not.
    */
-  isObject: (input: unknown) => input is Record<string, unknown>;
+  isObject: (input: unknown) => input is Record<string, unknown>
 
   /** Counts the keys of an object; `null` and `undefined` yield `0`. */
-  length: (object?: Record<string, any> | null) => number;
+  length: (object?: Record<string, any> | null) => number
 
   /**
    * Recursively merges `source` into `target`. Mutates `target` and the nested
@@ -350,13 +345,13 @@ export interface PanelHelpersObject {
   >(
     target?: T,
     source?: S,
-  ) => T & S;
+  ) => T & S
 
   /** Compares two values by their JSON serialization, so key order matters. */
-  same: (a: unknown, b: unknown) => boolean;
+  same: (a: unknown, b: unknown) => boolean
 
   /** Copies the object with every key lowercased. */
-  toLowerKeys: <T>(obj: Record<string, T>) => Record<string, T>;
+  toLowerKeys: <T>(obj: Record<string, T>) => Record<string, T>
 }
 // #endregion
 
@@ -369,7 +364,7 @@ export interface PanelHelpersUrl {
   /**
    * Returns the base URL from the `<base>` element or window origin.
    */
-  base: () => URL;
+  base: () => URL
 
   /**
    * Builds `URLSearchParams` from the origin's query, with each query entry
@@ -381,7 +376,7 @@ export interface PanelHelpersUrl {
   buildQuery: (
     query?: Record<string, unknown>,
     origin?: string | Record<string, string> | URL,
-  ) => URLSearchParams;
+  ) => URLSearchParams
 
   /**
    * Builds a full URL object with query parameters. A `URL` passed as `url`
@@ -390,24 +385,20 @@ export interface PanelHelpersUrl {
    * @param origin - Base for a `url` that is not an `http(s)` URL (default:
    *   the base URL)
    */
-  buildUrl: (
-    url?: string | URL,
-    query?: Record<string, unknown>,
-    origin?: string | URL,
-  ) => URL;
+  buildUrl: (url?: string | URL, query?: Record<string, unknown>, origin?: string | URL) => URL
 
   /**
    * Checks if a URL begins with a dangerous URI scheme (e.g. `javascript:`,
    * `vbscript:`, `data:`) after removing every character other than letters
    * and colons.
    */
-  hasDangerousScheme: (url: unknown) => boolean;
+  hasDangerousScheme: (url: unknown) => boolean
 
   /** Checks if the value starts with `http://` or `https://`. */
-  isAbsolute: (url: unknown) => boolean;
+  isAbsolute: (url: unknown) => boolean
 
   /** Checks if the URL is on the same origin as the current page. */
-  isSameOrigin: (url: string | URL) => boolean;
+  isSameOrigin: (url: string | URL) => boolean
 
   /**
    * Checks if the value is a `URL`, a `Location`, or a string that resolves
@@ -415,7 +406,7 @@ export interface PanelHelpersUrl {
    *
    * @param strict - Also check the value against Kirby's URL validator
    */
-  isUrl: (url: unknown, strict?: boolean) => url is URL | Location | string;
+  isUrl: (url: unknown, strict?: boolean) => url is URL | Location | string
 
   /**
    * Prefixes a path with `origin`; a path starting with `http://` or
@@ -423,7 +414,7 @@ export interface PanelHelpersUrl {
    *
    * @param origin - Base for the path (default: the base URL)
    */
-  makeAbsolute: (path: string | URL, origin?: string | URL) => string;
+  makeAbsolute: (path: string | URL, origin?: string | URL) => string
 
   /**
    * Converts a URL string to a URL object; a `URL` instance comes back as-is.
@@ -431,7 +422,7 @@ export interface PanelHelpersUrl {
    * @param origin - Base for a `url` that is not an `http(s)` URL (default:
    *   the base URL)
    */
-  toObject: (url: string | URL, origin?: string | URL) => URL;
+  toObject: (url: string | URL, origin?: string | URL) => URL
 }
 // #endregion
 
@@ -450,7 +441,7 @@ export interface PanelHelpersClipboard {
    * @param plain - Read only the plain text, without the space normalization
    * @returns Clipboard content, or `null` when nothing could be read
    */
-  read: (event?: Event | string | null, plain?: boolean) => string | null;
+  read: (event?: Event | string | null, plain?: boolean) => string | null
 
   /**
    * Writes to the clipboard, or to the plain text of a passed `ClipboardEvent`,
@@ -459,7 +450,7 @@ export interface PanelHelpersClipboard {
    * @param event - Clipboard event to write to
    * @returns Always `true` (no failure detection)
    */
-  write: (value: unknown, event?: Event) => boolean;
+  write: (value: unknown, event?: Event) => boolean
 }
 // #endregion
 
@@ -475,7 +466,7 @@ export interface PanelHelpersEmbed {
    * @param doNotTrack - Enable privacy-enhanced mode
    * @returns Embed URL or `false` if not valid
    */
-  youtube: (url: string, doNotTrack?: boolean) => string | false;
+  youtube: (url: string, doNotTrack?: boolean) => string | false
 
   /**
    * Converts Vimeo URL to embed URL.
@@ -483,14 +474,14 @@ export interface PanelHelpersEmbed {
    * @param doNotTrack - Enable do-not-track mode
    * @returns Embed URL or `false` if not valid
    */
-  vimeo: (url: string, doNotTrack?: boolean) => string | false;
+  vimeo: (url: string, doNotTrack?: boolean) => string | false
 
   /**
    * Auto-detects provider and converts to embed URL.
    *
    * @returns Embed URL or `false` if not valid
    */
-  video: (url: string, doNotTrack?: boolean) => string | false;
+  video: (url: string, doNotTrack?: boolean) => string | false
 }
 // #endregion
 
@@ -500,14 +491,14 @@ export interface PanelHelpersEmbed {
  * @source panel/src/helpers/field.ts
  */
 export interface PanelFieldDefinition {
-  type?: string;
-  default?: any;
-  hidden?: boolean;
+  type?: string
+  default?: any
+  hidden?: boolean
   /** Conditional visibility. */
-  when?: Record<string, any>;
+  when?: Record<string, any>
   /** API endpoint paths of the field and its model. */
-  endpoints?: { field?: string; model?: string };
-  [key: string]: any;
+  endpoints?: { field?: string; model?: string }
+  [key: string]: any
 }
 
 /**
@@ -521,7 +512,7 @@ export interface PanelHelpersField {
    *
    * @unstable
    */
-  defaultValue: (field: PanelFieldDefinition) => any;
+  defaultValue: (field: PanelFieldDefinition) => any
 
   /**
    * Collects the default value of each field, keyed by field name; a field
@@ -529,7 +520,7 @@ export interface PanelHelpersField {
    *
    * @unstable
    */
-  form: (fields: Record<string, PanelFieldDefinition>) => Record<string, any>;
+  form: (fields: Record<string, PanelFieldDefinition>) => Record<string, any>
 
   /**
    * Checks if a field is visible. Returns `false` for a field of type `hidden`
@@ -541,10 +532,7 @@ export interface PanelHelpersField {
    *
    * @unstable
    */
-  isVisible: (
-    field: PanelFieldDefinition,
-    values: Record<string, any>,
-  ) => boolean;
+  isVisible: (field: PanelFieldDefinition, values: Record<string, any>) => boolean
 
   /**
    * Appends a placeholder option with the text `[unknown]`, in the interface
@@ -558,7 +546,7 @@ export interface PanelHelpersField {
   options: <T extends { value: any }>(
     options: T[],
     value: unknown,
-  ) => (T | { text: string; value: any })[];
+  ) => (T | { text: string; value: any })[]
 
   /**
    * Gives each subfield the parent's `model` endpoint and, as its `field`
@@ -574,7 +562,7 @@ export interface PanelHelpersField {
   subfields: (
     field: PanelFieldDefinition,
     fields: Record<string, PanelFieldDefinition>,
-  ) => Record<string, PanelFieldDefinition>;
+  ) => Record<string, PanelFieldDefinition>
 }
 // #endregion
 
@@ -589,13 +577,13 @@ export interface PanelHelpersFile {
    * Extracts the part after the last dot, or the whole filename when it has
    * no dot.
    */
-  extension: (filename: string) => string;
+  extension: (filename: string) => string
 
   /**
    * Extracts the part before the last dot, or `""` when the filename has no
    * dot.
    */
-  name: (filename: string) => string;
+  name: (filename: string) => string
 
   /**
    * Formats a byte size in the interface language, with a non-breaking space
@@ -605,7 +593,7 @@ export interface PanelHelpersFile {
    * @returns Formatted size (e.g., `"1 KB"`, `"1.5 MB"`), `"0 KB"` for a size
    *   of `0` or less
    */
-  niceSize: (size: number) => string;
+  niceSize: (size: number) => string
 }
 // #endregion
 
@@ -616,7 +604,7 @@ export interface PanelHelpersFile {
  */
 export interface PanelHelpersKeyboard {
   /** Returns `"cmd"` on Apple devices, `"ctrl"` elsewhere. */
-  metaKey: () => "cmd" | "ctrl";
+  metaKey: () => 'cmd' | 'ctrl'
 }
 // #endregion
 
@@ -628,22 +616,22 @@ export interface PanelHelpersKeyboard {
  */
 export interface PanelLinkType {
   /** Returns `true` if the value belongs to this link type. */
-  detect: (value: string) => boolean;
-  icon: string;
-  id: string;
-  label: string;
+  detect: (value: string) => boolean
+  icon: string
+  id: string
+  label: string
   /** Extracts link from value. */
-  link: (value: string) => string;
-  placeholder?: string;
+  link: (value: string) => string
+  placeholder?: string
   /** Input validation pattern. */
-  pattern?: string;
+  pattern?: string
   /**
    * Panel input component the link field renders for the value, as
    * `k-<input>-input`, such as `"email"` for `k-email-input`.
    */
-  input?: string;
+  input?: string
   /** Converts input to stored value. */
-  value: (value: string) => string;
+  value: (value: string) => string
 }
 
 /**
@@ -654,8 +642,8 @@ export interface PanelLinkDetection {
    * Key of the matching link type; for an empty value, the first type's key,
    * or `"url"` when the type map is empty.
    */
-  type: string;
-  link: string;
+  type: string
+  link: string
 }
 
 /**
@@ -669,28 +657,25 @@ export interface PanelHelpersLink {
    * @returns Detection result, or `undefined` when no type matches – never
    *   with the default types
    */
-  detect: (
-    value: string,
-    types?: Record<string, PanelLinkType>,
-  ) => PanelLinkDetection | undefined;
+  detect: (value: string, types?: Record<string, PanelLinkType>) => PanelLinkDetection | undefined
 
   /**
    * Converts a file permalink to a `file://` UUID.
    */
-  getFileUUID: (value: string) => string;
+  getFileUUID: (value: string) => string
 
   /**
    * Converts a page permalink to a `page://` UUID.
    */
-  getPageUUID: (value: string) => string;
+  getPageUUID: (value: string) => string
 
   /** Checks if the value is a file UUID or permalink. */
-  isFileUUID: (value: string) => boolean;
+  isFileUUID: (value: string) => boolean
 
   /**
    * Checks if the value is `site://`, a `page://` UUID, or a page permalink.
    */
-  isPageUUID: (value: string) => boolean;
+  isPageUUID: (value: string) => boolean
 
   /**
    * Returns the built-in link types keyed by name: `url`, `page`, `file`,
@@ -699,7 +684,7 @@ export interface PanelHelpersLink {
    * @param keys - Types to keep, in this order; unknown keys are skipped, and
    *   an omitted or empty array keeps all
    */
-  types: (keys?: string[]) => Record<string, PanelLinkType>;
+  types: (keys?: string[]) => Record<string, PanelLinkType>
 }
 // #endregion
 
@@ -710,7 +695,7 @@ export interface PanelHelpersLink {
  */
 export interface PanelHelpersNumber {
   /** Formats a number in the interface language. */
-  format: (value: number, options?: Intl.NumberFormatOptions) => string;
+  format: (value: number, options?: Intl.NumberFormatOptions) => string
 }
 // #endregion
 
@@ -724,22 +709,22 @@ export interface PanelHelpersNumber {
  * @source src/Panel/Ui/Item/PageItem.php
  */
 export interface PanelPageStatusFlag {
-  icon?: string | null;
-  label?: string | null;
-  theme?: string | null;
+  icon?: string | null
+  label?: string | null
+  theme?: string | null
 }
 
 /**
  * @source panel/src/helpers/page.ts
  */
 export interface PanelPageStatusProps {
-  title: string;
-  icon: string;
-  theme: `${string}-icon`;
-  disabled: boolean;
-  size: string;
+  title: string
+  icon: string
+  theme: `${string}-icon`
+  disabled: boolean
+  size: string
   /** Inline CSS declarations. */
-  style: string;
+  style: string
 }
 
 /**
@@ -755,11 +740,7 @@ export interface PanelHelpersPage {
    * @param flag - Blueprint overrides for the status icon, label, and theme
    * @unstable
    */
-  status: (
-    status: string,
-    disabled?: boolean,
-    flag?: PanelPageStatusFlag,
-  ) => PanelPageStatusProps;
+  status: (status: string, disabled?: boolean, flag?: PanelPageStatusFlag) => PanelPageStatusProps
 }
 // #endregion
 
@@ -771,20 +752,12 @@ export interface PanelHelpersPage {
  *
  * @source panel/src/helpers/upload.ts
  */
-export type PanelUploadProgressCallback = (
-  xhr: XMLHttpRequest,
-  file: File,
-  percent: number,
-) => void;
+export type PanelUploadProgressCallback = (xhr: XMLHttpRequest, file: File, percent: number) => void
 
 /**
  * @source panel/src/helpers/upload.ts
  */
-export type PanelUploadResultCallback = (
-  xhr: XMLHttpRequest,
-  file: File,
-  response: any,
-) => void;
+export type PanelUploadResultCallback = (xhr: XMLHttpRequest, file: File, response: any) => void
 
 /**
  * @source panel/src/helpers/upload.ts
@@ -793,33 +766,33 @@ export type PanelUploadResultCallback = (
  */
 export interface PanelUploadParams {
   /** Upload endpoint URL, `"/"` when omitted. */
-  url?: string;
+  url?: string
   /** HTTP method, `"POST"` when omitted. */
-  method?: string;
+  method?: string
   /** Form field name, `"file"` when omitted. */
-  field?: string;
+  field?: string
   /** Filename sent with the file, the file's name when omitted. */
-  filename?: string;
+  filename?: string
   /**
    * Request headers; an upload to Kirby's API from a Panel session needs
    * `x-csrf` set to `panel.system.csrf`.
    */
-  headers?: Record<string, string>;
+  headers?: Record<string, string>
   /** Additional `FormData` entries; values are coerced to strings. */
-  attributes?: Record<string, string | number>;
+  attributes?: Record<string, string | number>
   /**
    * Signal that cancels the request when it aborts during the upload, without
    * calling `error`.
    */
-  abort?: AbortSignal;
-  progress?: PanelUploadProgressCallback;
+  abort?: AbortSignal
+  progress?: PanelUploadProgressCallback
   /** Receives the parsed response once the upload succeeds. */
-  success?: PanelUploadResultCallback;
+  success?: PanelUploadResultCallback
   /**
    * Receives the error response when the server reports an error, returns a
    * body that is not JSON, or the request fails.
    */
-  error?: PanelUploadResultCallback;
+  error?: PanelUploadResultCallback
 }
 // #endregion
 
@@ -833,9 +806,9 @@ export interface PanelUploadParams {
  */
 export interface PanelDebounceOptions {
   /** Whether the callback fires on the leading edge. */
-  leading?: boolean;
+  leading?: boolean
   /** Whether the callback fires on the trailing edge. */
-  trailing?: boolean;
+  trailing?: boolean
 }
 
 /**
@@ -846,25 +819,25 @@ export interface PanelDebounceOptions {
  */
 export interface PanelThrottleOptions {
   /** Whether the callback fires on the leading edge. */
-  leading?: boolean;
+  leading?: boolean
   /** Whether the callback fires on the trailing edge. */
-  trailing?: boolean;
+  trailing?: boolean
 }
 
 /**
  * @source panel/src/helpers/debounce.ts
  */
 export interface PanelDebouncedFunction<T extends (...args: any[]) => any> {
-  (...args: Parameters<T>): void;
+  (...args: Parameters<T>): void
 }
 
 /**
  * @source panel/src/helpers/throttle.ts
  */
 export interface PanelThrottledFunction<T extends (...args: any[]) => any> {
-  (...args: Parameters<T>): void;
+  (...args: Parameters<T>): void
   /** Drops the pending trailing call and ends the cooldown. */
-  cancel: () => void;
+  cancel: () => void
 }
 // #endregion
 
@@ -875,18 +848,15 @@ export interface PanelThrottledFunction<T extends (...args: any[]) => any> {
  */
 export interface PanelSortOptions {
   /** Descending order, `false` when omitted. */
-  desc?: boolean;
+  desc?: boolean
   /** Case-insensitive comparison, `false` when omitted. */
-  insensitive?: boolean;
+  insensitive?: boolean
 }
 
 /**
  * @source panel/src/helpers/sort.ts
  */
-export type PanelComparator = (
-  a: string | number,
-  b: string | number,
-) => number;
+export type PanelComparator = (a: string | number, b: string | number) => number
 // #endregion
 
 // #region Main Helpers Interface
@@ -920,16 +890,16 @@ export type PanelComparator = (
  * @source src/Panel/Controller/Request/ModelItemsRequestController.php
  */
 export interface PanelHelpers {
-  array: PanelHelpersArray;
+  array: PanelHelpersArray
 
-  clipboard: PanelHelpersClipboard;
+  clipboard: PanelHelpersClipboard
 
   /**
    * Deep copies plain objects and arrays and unwraps reactive proxies into
    * plain data. Every other value, including `Date`, `Map`, and class
    * instances, comes back as-is.
    */
-  clone: PanelHelpersObject["clone"];
+  clone: PanelHelpersObject['clone']
 
   /**
    * Resolves a color name to its `--color-*` CSS variable when one is defined
@@ -938,7 +908,7 @@ export interface PanelHelpers {
    *
    * @returns `undefined` if the value is not a string
    */
-  color: (value: unknown) => string | undefined;
+  color: (value: unknown) => string | undefined
 
   /**
    * Debounces `callback` by `delay` milliseconds.
@@ -947,13 +917,13 @@ export interface PanelHelpers {
     callback: T,
     delay: number,
     options?: PanelDebounceOptions,
-  ) => PanelDebouncedFunction<T>;
+  ) => PanelDebouncedFunction<T>
 
-  embed: PanelHelpersEmbed;
+  embed: PanelHelpersEmbed
 
-  field: PanelHelpersField;
+  field: PanelHelpersField
 
-  file: PanelHelpersFile;
+  file: PanelHelpersFile
 
   /**
    * Tries the first `field` input, `autofocus` element, input, submit button,
@@ -965,22 +935,19 @@ export interface PanelHelpers {
    * @param field - Name of the input to focus first
    * @returns The focused element, or `false` if nothing was focused
    */
-  focus: (
-    element: string | HTMLElement | null,
-    field?: string,
-  ) => HTMLElement | false;
+  focus: (element: string | HTMLElement | null, field?: string) => HTMLElement | false
 
   /**
    * Checks if a component is registered globally under exactly this name.
    *
    * @param app - Vue app instance (default: `window.panel?.app`)
    */
-  isComponent: (name: string, app?: App) => boolean;
+  isComponent: (name: string, app?: App) => boolean
 
   /**
    * Checks if a drag event carries files and no plain text.
    */
-  isUploadEvent: (event: DragEvent) => boolean;
+  isUploadEvent: (event: DragEvent) => boolean
 
   /**
    * Requests item props by model ID. Calls in the same tick are batched into
@@ -1001,34 +968,30 @@ export interface PanelHelpers {
    * @returns Item props, or an array of them in the order of the IDs
    */
   items: {
-    (
-      endpoint: string,
-      id: string,
-      query?: Record<string, any>,
-    ): Promise<KirbyModelItem | undefined>;
+    (endpoint: string, id: string, query?: Record<string, any>): Promise<KirbyModelItem | undefined>
     (
       endpoint: string,
       ids: string[],
       query?: Record<string, any>,
-    ): Promise<(KirbyModelItem | undefined)[]>;
-  };
+    ): Promise<(KirbyModelItem | undefined)[]>
+  }
 
-  keyboard: PanelHelpersKeyboard;
+  keyboard: PanelHelpersKeyboard
 
-  link: PanelHelpersLink;
+  link: PanelHelpersLink
 
-  number: PanelHelpersNumber;
+  number: PanelHelpersNumber
 
-  object: PanelHelpersObject;
+  object: PanelHelpersObject
 
   /**
    * Prefixes the value with zeros up to `length` characters.
    *
    * @param length - Target length (default: `2`)
    */
-  pad: PanelHelpersString["pad"];
+  pad: PanelHelpersString['pad']
 
-  page: PanelHelpersPage;
+  page: PanelHelpersPage
 
   /**
    * Converts aspect ratio to percentage; a zero part returns `"100%"`,
@@ -1039,7 +1002,7 @@ export interface PanelHelpers {
    *   parts (default: `"100%"`)
    * @param vertical - Calculate for vertical orientation (default: `true`)
    */
-  ratio: (fraction?: string, fallback?: string, vertical?: boolean) => string;
+  ratio: (fraction?: string, fallback?: string, vertical?: boolean) => string
 
   /**
    * Converts string to ASCII slug. Leading and trailing characters outside
@@ -1050,7 +1013,7 @@ export interface PanelHelpers {
    *   case-insensitively (default: `"a-z0-9"`)
    * @param separator - Separator character (default: `"-"`)
    */
-  slug: PanelHelpersString["slug"];
+  slug: PanelHelpersString['slug']
 
   /**
    * Creates a natural-order comparator: numeric runs compare as numbers, hex
@@ -1058,9 +1021,9 @@ export interface PanelHelpers {
    * comparator caches every value it compares, so create a new one for each
    * sort.
    */
-  sort: (options?: PanelSortOptions) => PanelComparator;
+  sort: (options?: PanelSortOptions) => PanelComparator
 
-  string: PanelHelpersString;
+  string: PanelHelpersString
 
   /**
    * Throttles `callback` to at most one call per `delay` milliseconds.
@@ -1069,7 +1032,7 @@ export interface PanelHelpers {
     callback: T,
     delay: number,
     options?: PanelThrottleOptions,
-  ) => PanelThrottledFunction<T>;
+  ) => PanelThrottledFunction<T>
 
   /**
    * Uploads a file via `XMLHttpRequest`.
@@ -1079,13 +1042,13 @@ export interface PanelHelpers {
    *   object when the body is not JSON or the request fails, or the `abort`
    *   signal's `reason` when it aborts.
    */
-  upload: (file: File, params: PanelUploadParams) => Promise<any>;
+  upload: (file: File, params: PanelUploadParams) => Promise<any>
 
-  url: PanelHelpersUrl;
+  url: PanelHelpersUrl
 
   /** Generates a UUID v4 string. */
-  uuid: PanelHelpersString["uuid"];
+  uuid: PanelHelpersString['uuid']
 
-  writer: PanelHelpersWriter;
+  writer: PanelHelpersWriter
 }
 // #endregion

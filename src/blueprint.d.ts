@@ -3,8 +3,8 @@
  * the backend sends them to the Panel.
  */
 
-import type { KirbyLayoutColumnWidth } from "./layout.js";
-import type { HtmlString } from "./panel/index.js";
+import type { KirbyLayoutColumnWidth } from './layout.js'
+import type { HtmlString } from './panel/index.js'
 
 // #region Field Options
 
@@ -29,13 +29,13 @@ import type { HtmlString } from "./panel/index.js";
  * @source src/Toolkit/HtmlString.php
  */
 export interface KirbyOption {
-  disabled: boolean;
-  icon: string | null;
-  info: string | HtmlString | null;
+  disabled: boolean
+  icon: string | null
+  info: string | HtmlString | null
   /** Display text, falling back to `value`. */
-  text: string | HtmlString | null;
+  text: string | HtmlString | null
   /** Value stored in the content file. */
-  value: string | number | null;
+  value: string | number | null
 }
 // #endregion
 
@@ -90,44 +90,44 @@ export interface KirbyOption {
  */
 export interface KirbyFieldProps {
   /** Text shown after the input. */
-  after?: string;
+  after?: string
   /** Whether the field receives focus when the form loads. */
-  autofocus?: boolean;
+  autofocus?: boolean
   /** Text shown before the input. */
-  before?: string;
+  before?: string
   /**
    * Default value for new content; sent only for fields in a structure,
    * object, or fieldset, for an entries field's `field`, and in the create
    * dialog.
    */
-  default?: any;
-  disabled?: boolean;
+  default?: any
+  disabled?: boolean
   /**
    * Help text below the field, rendered from KirbyText to HTML; an
    * `HtmlString` in the Panel.
    */
-  help?: string | HtmlString;
+  help?: string | HtmlString
   /** Whether the field type is never shown, like `hidden`. */
-  hidden: boolean;
-  icon?: string;
-  label?: string;
+  hidden: boolean
+  icon?: string
+  label?: string
   /** Field identifier within the blueprint. */
-  name: string;
+  name: string
   /** Placeholder text for empty fields. */
-  placeholder?: string;
-  required?: boolean;
+  placeholder?: string
+  required?: boolean
   /** Whether the field stores a value; `false` for `info` or `headline`. */
-  saveable: boolean;
+  saveable: boolean
   /** Whether the field is translatable on multi-language sites. */
-  translate?: boolean;
+  translate?: boolean
   /** Field type, e.g. `text`, `textarea`, or `blocks`. */
-  type: string;
+  type: string
   /** Conditional visibility rules. */
-  when?: Record<string, any>;
+  when?: Record<string, any>
   /**
    * Field width in the grid, e.g. `1/1`, `1/2`, or `1/3`; absent for `hidden`.
    */
-  width?: string;
+  width?: string
 }
 
 /**
@@ -137,12 +137,12 @@ export interface KirbyFieldProps {
  * @source src/Form/Mixin/Label.php
  */
 export interface KirbyInputFieldProps extends KirbyFieldProps {
-  autofocus: boolean;
-  disabled: boolean;
-  label: string;
-  required: boolean;
-  translate: boolean;
-  width: string;
+  autofocus: boolean
+  disabled: boolean
+  label: string
+  required: boolean
+  translate: boolean
+  width: string
 }
 
 /**
@@ -152,8 +152,8 @@ export interface KirbyInputFieldProps extends KirbyFieldProps {
  * @source src/Form/Mixin/Label.php
  */
 export interface KirbyDisplayFieldProps extends KirbyFieldProps {
-  label: string;
-  width: string;
+  label: string
+  width: string
 }
 // #endregion
 
@@ -170,15 +170,15 @@ export interface KirbyFieldsetTab {
    * Field definitions in this tab, each with the props of its own field type,
    * such as a writer's `marks`.
    */
-  fields: Record<string, KirbyFieldProps & Record<string, any>>;
+  fields: Record<string, KirbyFieldProps & Record<string, any>>
   /** Tab label; absent when the fieldset defines no `tabs`. */
-  label?: string | null;
+  label?: string | null
   /** Tab identifier; absent when the fieldset defines no `tabs`. */
-  name?: string;
+  name?: string
   /**
    * Further options the blueprint sets on the tab, such as `icon` or `badge`.
    */
-  [key: string]: any;
+  [key: string]: any
 }
 
 /**
@@ -212,43 +212,43 @@ export interface KirbyFieldsetTab {
  * @source panel/src/components/Forms/Blocks/Types/Fields.vue
  */
 export interface KirbyFieldsetProps {
-  disabled: boolean;
+  disabled: boolean
   /**
    * Whether the block can be edited; `false` when the blueprint sets
    * `editable: false` or the block has no fields.
    */
-  editable: boolean;
-  icon: string | null;
+  editable: boolean
+  icon: string | null
   /** Block title template filled from the block content, e.g. `{{ text }}`. */
-  label: string | null;
+  label: string | null
   /** Human-readable block name. */
-  name: string;
+  name: string
   /**
    * Block preview to render, e.g. `fields` or `heading`; `false` disables it,
    * and without one the block type's preview applies.
    */
-  preview: string | boolean | null;
+  preview: string | boolean | null
   /**
    * Tabs keyed by name; a single `content` tab when the blueprint sets only
    * `fields`.
    */
-  tabs: Record<string, KirbyFieldsetTab>;
+  tabs: Record<string, KirbyFieldsetTab>
   /** Whether the block is translatable. */
-  translate: boolean;
+  translate: boolean
   /** Block type, e.g. `text`, `heading`, or `image`. */
-  type: string;
+  type: string
   /**
    * Blueprint flag, forced to `true` together with `disabled` for a
    * non-translatable block in a secondary language; the Panel acts on
    * `disabled` only.
    */
-  unset: boolean;
+  unset: boolean
   /**
    * Whether the block is edited in place: a newly added block gets focus
    * instead of opening its drawer, and the `fields` preview edits its fields
    * inline.
    */
-  wysiwyg: boolean;
+  wysiwyg: boolean
 }
 
 /**
@@ -257,13 +257,13 @@ export interface KirbyFieldsetProps {
  * @source src/Cms/Fieldsets.php
  */
 export interface KirbyFieldsetGroup {
-  label: string;
+  label: string
   /** Group identifier. */
-  name: string;
+  name: string
   /** Whether the group is open by default. */
-  open: boolean;
+  open: boolean
   /** Block types in this group. */
-  sets: string[];
+  sets: string[]
 }
 // #endregion
 
@@ -290,37 +290,37 @@ export interface KirbyFieldsetGroup {
  * @source panel/src/helpers/string.ts
  */
 export interface KirbyTextFieldProps extends KirbyInputFieldProps {
-  type: "text" | "slug" | "url" | "email" | "tel" | "password";
+  type: 'text' | 'slug' | 'url' | 'email' | 'tel' | 'password'
   /**
    * Regex character class the slug may contain, replacing `a-z0-9` (slug
    * only).
    */
-  allow?: string;
+  allow?: string
   /** HTML `autocomplete` attribute of the input. */
-  autocomplete?: string;
+  autocomplete?: string
   /** Converter applied to the value before it is saved. */
-  converter?: "label" | "lower" | "upper" | "ucfirst" | "slug";
+  converter?: 'label' | 'lower' | 'upper' | 'ucfirst' | 'slug'
   /** Whether to show the character counter. */
-  counter: boolean;
-  font: "sans-serif" | "monospace";
+  counter: boolean
+  font: 'sans-serif' | 'monospace'
   /** Maximum character length. */
-  maxlength?: number;
+  maxlength?: number
   /** Minimum character length; `8` for `password` when unset. */
-  minlength?: number;
+  minlength?: number
   /**
    * Prefix of the slug preview below the field, which `help` replaces (slug
    * only).
    */
-  path?: string;
+  path?: string
   /** Validation regex pattern. */
-  pattern?: string;
+  pattern?: string
   /** Whether the input's text is selected when the form loads. */
-  preselect: boolean;
-  spellcheck?: boolean;
+  preselect: boolean
+  spellcheck?: boolean
   /** Field the slug is generated from while it changes (slug only). */
-  sync?: string;
+  sync?: string
   /** Button that fills the slug from another field (slug only). */
-  wizard?: boolean | { field?: string; text?: string };
+  wizard?: boolean | { field?: string; text?: string }
 }
 
 /**
@@ -334,16 +334,16 @@ export interface KirbyFieldUploads {
    * Accepted file types; those of `blueprint` when set, else the configured
    * `accept`, else `"*"`.
    */
-  accept?: string;
+  accept?: string
   /** File blueprint assigned to uploaded files. */
-  blueprint?: string;
+  blueprint?: string
   /**
    * Query for the model that stores the uploads; the field's model when unset.
    */
-  parent?: string;
+  parent?: string
   /** Image settings of the field's items (`filepicker` only). */
-  preview?: string | Record<string, any>;
-  [key: string]: any;
+  preview?: string | Record<string, any>
+  [key: string]: any
 }
 
 /**
@@ -358,35 +358,35 @@ export interface KirbyFieldUploads {
  * @source panel/src/components/Forms/Toolbar/TextareaToolbar.vue
  */
 export interface KirbyTextareaFieldProps extends KirbyInputFieldProps {
-  type: "textarea";
+  type: 'textarea'
   /**
    * Toolbar buttons: `true` for the default set, `false` for none, or a list
    * of `headlines`, `italic`, `bold`, `link`, `email`, `file`, `code`, `ul`,
    * `ol`, the name of a plugin's textarea button, and `|` for a divider.
    */
-  buttons: boolean | string[];
+  buttons: boolean | string[]
   /** Whether to show the character counter. */
-  counter: boolean;
-  font: "sans-serif" | "monospace";
+  counter: boolean
+  font: 'sans-serif' | 'monospace'
   /** Maximum character length. */
-  maxlength?: number;
+  maxlength?: number
   /** Minimum character length. */
-  minlength?: number;
-  size?: "small" | "medium" | "large" | "huge";
-  spellcheck?: boolean;
+  minlength?: number
+  size?: 'small' | 'medium' | 'large' | 'huge'
+  spellcheck?: boolean
   /** Upload options, or `false` without uploads. */
-  uploads: false | KirbyFieldUploads;
+  uploads: false | KirbyFieldUploads
 }
 
 /**
  * @source src/Form/Field/NumberField.php
  */
 export interface KirbyNumberFieldProps extends KirbyInputFieldProps {
-  type: "number";
-  max?: number;
-  min?: number;
+  type: 'number'
+  max?: number
+  min?: number
   /** Step increment, or `"any"` to allow any decimal value. */
-  step?: number | "any";
+  step?: number | 'any'
 }
 
 /**
@@ -402,25 +402,25 @@ export interface KirbyNumberFieldProps extends KirbyInputFieldProps {
  * @source src/Form/Mixin/Options.php
  */
 export interface KirbyOptionsFieldProps extends KirbyInputFieldProps {
-  type: "select" | "radio" | "checkboxes" | "toggles";
+  type: 'select' | 'radio' | 'checkboxes' | 'toggles'
   /** Whether to show batch select toggle (checkboxes only). */
-  batch?: boolean;
+  batch?: boolean
   /** Number of columns for layout (radio, checkboxes). */
-  columns?: number;
+  columns?: number
   /** Whether the toggles span the full width (toggles only). */
-  grow?: boolean;
+  grow?: boolean
   /** Whether to show labels for icon-only toggles (toggles only). */
-  labels?: boolean;
+  labels?: boolean
   /** Maximum number of selected options (checkboxes only). */
-  max?: number;
+  max?: number
   /**
    * Minimum number of selected options (checkboxes only); `1` when unset on a
    * required field, and setting it makes the field required.
    */
-  min?: number;
-  options: KirbyOption[];
+  min?: number
+  options: KirbyOption[]
   /** Whether a toggle can be deactivated on click (toggles only). */
-  reset?: boolean;
+  reset?: boolean
 }
 
 /**
@@ -428,12 +428,12 @@ export interface KirbyOptionsFieldProps extends KirbyInputFieldProps {
  * @source src/Toolkit/HtmlString.php
  */
 export interface KirbyToggleFieldProps extends KirbyInputFieldProps {
-  type: "toggle";
+  type: 'toggle'
   /**
    * Text next to the toggle, or a pair of texts for off and on; `HtmlString`s
    * in the Panel.
    */
-  text?: string | HtmlString | [string | HtmlString, string | HtmlString];
+  text?: string | HtmlString | [string | HtmlString, string | HtmlString]
 }
 
 /**
@@ -446,31 +446,31 @@ export interface KirbyToggleFieldProps extends KirbyInputFieldProps {
  * @source src/Toolkit/Date.php
  */
 export interface KirbyDateFieldProps extends KirbyInputFieldProps {
-  type: "date" | "time";
+  type: 'date' | 'time'
   /** Whether to show the dropdown calendar (date only). */
-  calendar?: boolean;
+  calendar?: boolean
   /** Date/time display format (dayjs tokens). */
-  display: string;
+  display: string
   /**
    * PHP `date()` format the value is saved in; when unset, `Y-m-d`,
    * `Y-m-d H:i:s` with a `time` input, or `H:i:s` for `time`.
    */
-  format: string;
+  format: string
   /** Latest allowed value. */
-  max?: string;
+  max?: string
   /** Earliest allowed value. */
-  min?: string;
+  min?: string
   /** Hour notation (time only). */
-  notation?: 12 | 24;
+  notation?: 12 | 24
   /**
    * Rounding step: a `size` of a `unit` like `"minute"`, `"hour"`, or `"day"`;
    * with a `time` input, the time input's step.
    */
-  step: { size: number; unit: string };
+  step: { size: number; unit: string }
   /** Props of the time input, or `false` without one (date only). */
-  time?: false | KirbyDateFieldProps;
+  time?: false | KirbyDateFieldProps
   /** Whether to show the dropdown of times (time only). */
-  times?: boolean;
+  times?: boolean
 }
 
 /**
@@ -482,18 +482,18 @@ export interface KirbyDateFieldProps extends KirbyInputFieldProps {
  */
 export interface KirbyModelImage {
   /** Background behind the image or icon, such as `"pattern"` or `"black"`. */
-  back: string;
+  back: string
   /** Icon color, such as `"gray-500"`. */
-  color: string;
+  color: string
   /** Whether the image fills its frame instead of fitting into it. */
-  cover: boolean;
+  cover: boolean
   /** Icon shown without an image file, such as `"page"`. */
-  icon: string;
-  url?: string;
-  src?: string;
-  srcset?: string | null;
+  icon: string
+  url?: string
+  src?: string
+  srcset?: string | null
   /** Further image options from the blueprint, such as `ratio`. */
-  [key: string]: any;
+  [key: string]: any
 }
 
 /**
@@ -508,21 +508,21 @@ export interface KirbyModelImage {
  * @source src/Panel/Ui/Item/MissingItem.php
  */
 export interface KirbyModelItem {
-  id: string;
+  id: string
   /** `null` with UUIDs disabled. */
-  uuid: string | null;
+  uuid: string | null
   /** Display text, an `HtmlString` for every layout except `table`. */
-  text: string | HtmlString;
+  text: string | HtmlString
   /** Info text, an `HtmlString` for every layout except `table`. */
-  info: string | HtmlString | null;
-  image: KirbyModelImage | null;
+  info: string | HtmlString | null
+  image: KirbyModelImage | null
   /** Panel path of the model. */
-  link: string | false;
+  link: string | false
   /** Layout of the field the item belongs to. */
-  layout: "list" | "cardlets" | "cards" | "table";
+  layout: 'list' | 'cardlets' | 'cards' | 'table'
   /** Current user's permissions on the model. */
-  permissions: Record<string, boolean> | [];
-  [key: string]: any;
+  permissions: Record<string, boolean> | []
+  [key: string]: any
 }
 
 /**
@@ -538,48 +538,48 @@ export interface KirbyModelItem {
  */
 export interface KirbyModelPickerFieldProps extends KirbyInputFieldProps {
   /** Picker type, also for blueprints that set `files`, `pages`, or `users`. */
-  type: "filepicker" | "pagepicker" | "userpicker";
+  type: 'filepicker' | 'pagepicker' | 'userpicker'
   /** Placeholder text when no items are selected. */
-  empty?: string;
+  empty?: string
   /**
    * Image settings for each item, a query string, `"icon"` to show only the
    * icon, or `false` for none.
    */
-  image?: false | string | Record<string, any>;
+  image?: false | string | Record<string, any>
   /** Info text template for each item. */
-  info?: string;
+  info?: string
   /** Display layout for selected items. */
-  layout: "list" | "cardlets" | "cards";
+  layout: 'list' | 'cardlets' | 'cards'
   /** Whether each item should be clickable. */
-  link: boolean;
+  link: boolean
   /** Maximum number of items. */
-  max?: number;
+  max?: number
   /**
    * Minimum number of items; `1` when unset on a required field, and setting
    * it makes the field required.
    */
-  min?: number;
+  min?: number
   /** Whether multiple selection is allowed. */
-  multiple: boolean;
+  multiple: boolean
   /**
    * API path of the model the blueprint's `parent` query resolves to, else of
    * the field's own model (`filepicker` only).
    */
-  parent?: string;
+  parent?: string
   /** Query for available items. */
-  query?: string;
+  query?: string
   /** Whether the picker shows a search field. */
-  search: boolean;
+  search: boolean
   /** Layout size for cards. */
-  size: "tiny" | "small" | "medium" | "large" | "huge" | "full" | "auto";
+  size: 'tiny' | 'small' | 'medium' | 'large' | 'huge' | 'full' | 'auto'
   /** Reference saved in the content file. */
-  store: "uuid" | "id";
+  store: 'uuid' | 'id'
   /** Whether the picker includes subpages (`pagepicker` only). */
-  subpages?: boolean;
+  subpages?: boolean
   /** Text template for each item. */
-  text?: string;
+  text?: string
   /** Upload options, or `false` without uploads (`filepicker` only). */
-  uploads?: false | KirbyFieldUploads;
+  uploads?: false | KirbyFieldUploads
 }
 
 /**
@@ -589,24 +589,24 @@ export interface KirbyModelPickerFieldProps extends KirbyInputFieldProps {
  * @source src/Form/Field/PageListField.php
  */
 export interface KirbyModelListColumn {
-  label: string;
-  width?: string;
+  label: string
+  width?: string
   /** Field type for display; absent on a blueprint column that sets none. */
-  type?: string;
+  type?: string
   /** Whether the column shows on mobile. */
-  mobile?: boolean;
-  align?: "left" | "center" | "right";
+  mobile?: boolean
+  align?: 'left' | 'center' | 'right'
   /** Text shown before the value. */
-  before?: string;
+  before?: string
   /** Text shown after the value. */
-  after?: string;
+  after?: string
   /**
    * Field the column reads its value from; absent on the built-in `image`,
    * `title`, `info`, and `flag` columns unless the blueprint redefines them.
    */
-  id?: string;
+  id?: string
   /** Further options the blueprint sets on the column. */
-  [key: string]: any;
+  [key: string]: any
 }
 
 /**
@@ -624,31 +624,31 @@ export interface KirbyModelListColumn {
  */
 export interface KirbyModelListFieldProps extends KirbyDisplayFieldProps {
   /** List type, also for blueprints that set a `files` or `pages` section. */
-  type: "filelist" | "pagelist";
+  type: 'filelist' | 'pagelist'
   /**
    * File types the field's file blueprint accepts, as an HTML `accept`
    * value (`filelist` only).
    */
-  accept?: string;
-  batch: boolean;
+  accept?: string
+  batch: boolean
   /** Column definitions for `layout: table`; an empty array otherwise. */
-  columns: Record<string, KirbyModelListColumn> | [];
+  columns: Record<string, KirbyModelListColumn> | []
   /** Text for the empty state. */
-  empty?: string;
-  layout: "list" | "cardlets" | "cards" | "table";
+  empty?: string
+  layout: 'list' | 'cardlets' | 'cards' | 'table'
   /**
    * Panel path of the model the entries come from; absent when that is the
    * field's own model.
    */
-  link?: string;
+  link?: string
   /** Maximum number of entries. */
-  max?: number;
+  max?: number
   /** Minimum number of entries. */
-  min?: number;
+  min?: number
   /** Whether the list offers a search to filter its entries. */
-  searchable: boolean;
+  searchable: boolean
   /** Card size for `layout: cards`. */
-  size: "tiny" | "small" | "medium" | "large" | "huge" | "full" | "auto";
+  size: 'tiny' | 'small' | 'medium' | 'large' | 'huge' | 'full' | 'auto'
 }
 
 /**
@@ -659,26 +659,26 @@ export interface KirbyModelListFieldProps extends KirbyDisplayFieldProps {
  */
 export interface KirbyColorOption {
   /** Color value (hex, rgb, or hsl). */
-  value: string;
+  value: string
   /**
    * Label of the color, an `HtmlString` in the Panel; absent when the
    * blueprint lists bare values.
    */
-  text?: string | HtmlString;
+  text?: string | HtmlString
 }
 
 /**
  * @source src/Form/Field/ColorField.php
  */
 export interface KirbyColorFieldProps extends KirbyInputFieldProps {
-  type: "color";
+  type: 'color'
   /** Whether to allow alpha transparency. */
-  alpha: boolean;
+  alpha: boolean
   /** CSS color format to display and store. */
-  format: "hex" | "rgb" | "hsl";
-  mode: "picker" | "input" | "options";
+  format: 'hex' | 'rgb' | 'hsl'
+  mode: 'picker' | 'input' | 'options'
   /** Predefined color options. */
-  options: KirbyColorOption[];
+  options: KirbyColorOption[]
 }
 
 /**
@@ -687,15 +687,15 @@ export interface KirbyColorFieldProps extends KirbyInputFieldProps {
  * @source panel/src/components/Forms/Input/RangeInput.vue
  */
 export interface KirbyRangeFieldProps extends KirbyInputFieldProps {
-  type: "range";
+  type: 'range'
   /** Maximum value, `100` when unset. */
-  max: number;
+  max: number
   /** Minimum value, `0` when unset. */
-  min?: number;
+  min?: number
   /** Step increment, `1` when unset, or `"any"` for any decimal value. */
-  step?: number | "any";
+  step?: number | 'any'
   /** Whether to show the value tooltip, or its `before` and `after` text. */
-  tooltip: boolean | { after: string | null; before: string | null };
+  tooltip: boolean | { after: string | null; before: string | null }
 }
 
 /**
@@ -705,12 +705,12 @@ export interface KirbyRangeFieldProps extends KirbyInputFieldProps {
  */
 export interface KirbyTagsSearch {
   /** Maximum items to display in dropdown. */
-  display?: number;
+  display?: number
   /** Whether the search also matches the options' info text. */
-  info?: boolean;
+  info?: boolean
   /** Minimum characters before search starts. */
-  min?: number;
-  placeholder?: string;
+  min?: number
+  placeholder?: string
 }
 
 /**
@@ -724,35 +724,35 @@ export interface KirbyTagsSearch {
  * @source panel/src/components/Navigation/Tags.vue
  */
 export interface KirbyTagsFieldProps extends KirbyInputFieldProps {
-  type: "tags" | "multiselect";
+  type: 'tags' | 'multiselect'
   /** Accepted input: any (`"all"`) or only the options (`"options"`). */
-  accept: "all" | "options";
-  icon: string;
+  accept: 'all' | 'options'
+  icon: string
   /** Display layout: `"list"` for full-width tags. */
-  layout?: "list";
+  layout?: 'list'
   /** Maximum number of tags. */
-  max?: number;
+  max?: number
   /**
    * Minimum number of tags; `1` when unset on a required field, and setting it
    * makes the field required.
    */
-  min?: number;
+  min?: number
   /** Predefined tag options. */
-  options: KirbyOption[];
-  search: boolean | KirbyTagsSearch;
+  options: KirbyOption[]
+  search: boolean | KirbyTagsSearch
   /** Separator between the stored tags, `,` when unset. */
-  separator: string;
+  separator: string
   /** Whether to sort tags by dropdown position. */
-  sort: boolean;
+  sort: boolean
 }
 
 /**
  * @source src/Form/Field/LinkField.php
  */
 export interface KirbyLinkFieldProps extends KirbyInputFieldProps {
-  type: "link";
+  type: 'link'
   /** Allowed link types. */
-  options: ("anchor" | "url" | "page" | "file" | "email" | "tel" | "custom")[];
+  options: ('anchor' | 'url' | 'page' | 'file' | 'email' | 'tel' | 'custom')[]
 }
 
 /**
@@ -761,19 +761,19 @@ export interface KirbyLinkFieldProps extends KirbyInputFieldProps {
  * @source src/Form/Mixin/TableColumns.php
  */
 export interface KirbyStructureColumn {
-  label: string;
-  width?: string;
+  label: string
+  width?: string
   /** Field type for display. */
-  type: string;
+  type: string
   /** Whether the column shows on mobile. */
-  mobile?: boolean;
-  align?: "left" | "center" | "right";
+  mobile?: boolean
+  align?: 'left' | 'center' | 'right'
   /** Text shown before the value. */
-  before?: string;
+  before?: string
   /** Text shown after the value. */
-  after?: string;
+  after?: string
   /** Further options the blueprint sets on the column, such as `display`. */
-  [key: string]: any;
+  [key: string]: any
 }
 
 /**
@@ -791,35 +791,35 @@ export interface KirbyStructureColumn {
  * @source panel/src/components/Forms/Field/StructureField.vue
  */
 export interface KirbyStructureFieldProps extends KirbyInputFieldProps {
-  type: "structure";
+  type: 'structure'
   /** Whether to enable batch editing. */
-  batch: boolean;
+  batch: boolean
   /**
    * Column definitions for table display; an empty array when no field yields
    * a column.
    */
-  columns: Record<string, KirbyStructureColumn> | [];
+  columns: Record<string, KirbyStructureColumn> | []
   /** Whether to allow duplicating rows. */
-  duplicate: boolean;
+  duplicate: boolean
   /** Placeholder text when no entries exist. */
-  empty?: string;
+  empty?: string
   /** Nested fields, each with the props of its own field type. */
-  fields: Record<string, KirbyFieldProps & Record<string, any>>;
+  fields: Record<string, KirbyFieldProps & Record<string, any>>
   /** Number of entries per page before pagination; disables drag & drop. */
-  limit?: number;
+  limit?: number
   /** Maximum number of entries. */
-  max?: number;
+  max?: number
   /**
    * Minimum number of entries; `1` when unset on a required field, and setting
    * it makes the field required.
    */
-  min?: number;
+  min?: number
   /** Whether to prepend new entries. */
-  prepend: boolean;
+  prepend: boolean
   /** Whether entries are sortable via drag & drop. */
-  sortable: boolean;
+  sortable: boolean
   /** Field to sort entries by, e.g. `title desc`; disables drag & drop. */
-  sortBy?: string;
+  sortBy?: string
 }
 
 /**
@@ -828,11 +828,11 @@ export interface KirbyStructureFieldProps extends KirbyInputFieldProps {
  * @source src/Form/Mixin/Fields.php
  */
 export interface KirbyObjectFieldProps extends KirbyInputFieldProps {
-  type: "object";
+  type: 'object'
   /** Placeholder text when no data exists. */
-  empty?: string;
+  empty?: string
   /** Nested fields, each with the props of its own field type. */
-  fields: Record<string, KirbyFieldProps & Record<string, any>>;
+  fields: Record<string, KirbyFieldProps & Record<string, any>>
 }
 
 /**
@@ -843,21 +843,21 @@ export interface KirbyObjectFieldProps extends KirbyInputFieldProps {
  * @source panel/src/components/Forms/Blocks/Blocks.vue
  */
 export interface KirbyBlocksFieldProps extends KirbyInputFieldProps {
-  type: "blocks";
+  type: 'blocks'
   /** Placeholder text when no blocks exist. */
-  empty?: string;
+  empty?: string
   /** Available block fieldsets. */
-  fieldsets: Record<string, KirbyFieldsetProps>;
-  fieldsetGroups?: Record<string, KirbyFieldsetGroup>;
+  fieldsets: Record<string, KirbyFieldsetProps>
+  fieldsetGroups?: Record<string, KirbyFieldsetGroup>
   /** Drag-and-drop group; blocks move between fields that share it. */
-  group: string;
+  group: string
   /** Maximum number of blocks. */
-  max?: number;
+  max?: number
   /**
    * Minimum number of blocks; `1` when unset on a required field, and setting
    * it makes the field required.
    */
-  min?: number;
+  min?: number
 }
 
 /**
@@ -870,35 +870,35 @@ export interface KirbyBlocksFieldProps extends KirbyInputFieldProps {
  * @source panel/src/components/Forms/Layouts/LayoutSelector.vue
  */
 export interface KirbyLayoutFieldProps extends KirbyInputFieldProps {
-  type: "layout";
+  type: 'layout'
   /** Placeholder text when no layouts exist. */
-  empty?: string;
+  empty?: string
   /** Available block fieldsets. */
-  fieldsets: Record<string, KirbyFieldsetProps>;
-  fieldsetGroups?: Record<string, KirbyFieldsetGroup>;
+  fieldsets: Record<string, KirbyFieldsetProps>
+  fieldsetGroups?: Record<string, KirbyFieldsetGroup>
   /** Unused drag-and-drop group; column blocks always use `layout`. */
-  group: string;
+  group: string
   /**
    * Layouts a row can take, each as its column widths; a single
    * full-width column (`[["1/1"]]`) when unset.
    */
-  layouts: KirbyLayoutColumnWidth[][];
+  layouts: KirbyLayoutColumnWidth[][]
   /** Maximum number of layouts. */
-  max?: number;
+  max?: number
   /**
    * Minimum number of layouts; `1` when unset on a required field, and setting
    * it makes the field required.
    */
-  min?: number;
+  min?: number
   /** Size and column count of the layout selector. */
   selector?: {
     /** Dialog size, `medium` when omitted. */
-    size?: "small" | "medium" | "large" | "huge";
+    size?: 'small' | 'medium' | 'large' | 'huge'
     /** Number of columns, `3` when omitted. */
-    columns?: number;
-  };
+    columns?: number
+  }
   /** Fieldset for each layout's settings. */
-  settings?: KirbyFieldsetProps;
+  settings?: KirbyFieldsetProps
 }
 
 /**
@@ -913,13 +913,13 @@ export interface KirbyLayoutFieldProps extends KirbyInputFieldProps {
  * @source panel/src/helpers/writer.ts
  */
 export interface KirbyWriterFieldProps extends KirbyInputFieldProps {
-  type: "writer";
+  type: 'writer'
   /** Whether to show the character counter. */
-  counter: boolean;
+  counter: boolean
   /** Available heading levels (1-6). */
-  headings: number[];
+  headings: number[]
   /** Whether only inline formatting is allowed. */
-  inline: boolean;
+  inline: boolean
   /**
    * Allowed marks out of `bold`, `clear`, `code`, `email`, `italic`, `link`,
    * `strike`, `sub`, `sup`, `underline`, and the marks plugins register,
@@ -927,11 +927,11 @@ export interface KirbyWriterFieldProps extends KirbyInputFieldProps {
    * excludes one and an object passes a built-in mark its options; all marks
    * when unset.
    */
-  marks?: string[] | boolean | Record<string, any>;
+  marks?: string[] | boolean | Record<string, any>
   /** Maximum character length. */
-  maxlength?: number;
+  maxlength?: number
   /** Minimum character length. */
-  minlength?: number;
+  minlength?: number
   /**
    * Allowed nodes out of `paragraph`, `heading`, `bulletList`, `orderedList`,
    * `horizontalRule`, `quote`, and the nodes plugins register, `true`/`false`
@@ -939,10 +939,10 @@ export interface KirbyWriterFieldProps extends KirbyInputFieldProps {
    * an object passes a built-in node its options; `heading`, `bulletList`, and
    * `orderedList` when unset.
    */
-  nodes?: string[] | boolean | Record<string, any>;
-  spellcheck?: boolean;
+  nodes?: string[] | boolean | Record<string, any>
+  spellcheck?: boolean
   /** Toolbar options `inline`, `marks`, and `nodes`; a boolean has no effect. */
-  toolbar?: boolean | Record<string, any>;
+  toolbar?: boolean | Record<string, any>
 }
 
 /**
@@ -957,7 +957,7 @@ export interface KirbyWriterFieldProps extends KirbyInputFieldProps {
  * @source panel/src/helpers/writer.ts
  */
 export interface KirbyListFieldProps extends KirbyInputFieldProps {
-  type: "list";
+  type: 'list'
   /**
    * Allowed marks out of `bold`, `clear`, `code`, `email`, `italic`, `link`,
    * `strike`, `sub`, `sup`, `underline`, and the marks plugins register,
@@ -965,16 +965,16 @@ export interface KirbyListFieldProps extends KirbyInputFieldProps {
    * excludes one and an object passes a built-in mark its options; all marks
    * when unset.
    */
-  marks?: string[] | boolean | Record<string, any>;
+  marks?: string[] | boolean | Record<string, any>
   /** Maximum character length. */
-  maxlength?: number;
+  maxlength?: number
   /** Minimum character length. */
-  minlength?: number;
+  minlength?: number
   /** Allowed list types out of `bulletList` and `orderedList`. */
-  nodes?: string[] | boolean | Record<string, any>;
-  spellcheck?: boolean;
+  nodes?: string[] | boolean | Record<string, any>
+  spellcheck?: boolean
   /** Toolbar options `inline`, `marks`, and `nodes`; a boolean has no effect. */
-  toolbar?: boolean | Record<string, any>;
+  toolbar?: boolean | Record<string, any>
 }
 
 /**
@@ -987,23 +987,23 @@ export interface KirbyListFieldProps extends KirbyInputFieldProps {
  * @source src/Form/Mixin/Sortable.php
  */
 export interface KirbyEntriesFieldProps extends KirbyInputFieldProps {
-  type: "entries";
+  type: 'entries'
   /** Placeholder text when no entries exist. */
-  empty?: string;
+  empty?: string
   /**
    * Props of the field each entry holds, with the keys of its own field type,
    * such as a select's `options`.
    */
-  field: KirbyFieldProps & Record<string, any>;
+  field: KirbyFieldProps & Record<string, any>
   /** Maximum number of entries. */
-  max?: number;
+  max?: number
   /**
    * Minimum number of entries; `1` when unset on a required field, and setting
    * it makes the field required.
    */
-  min?: number;
+  min?: number
   /** Whether entries are sortable via drag & drop. */
-  sortable: boolean;
+  sortable: boolean
 }
 
 /**
@@ -1013,18 +1013,18 @@ export interface KirbyEntriesFieldProps extends KirbyInputFieldProps {
  * @source panel/src/components/Layout/Stat.vue
  */
 export interface KirbyStatsReport {
-  label: string;
+  label: string
   /** Report value, converted to a string. */
-  value: string;
+  value: string
   /** Dialog path to open on click. */
-  dialog: string | null;
+  dialog: string | null
   /** Drawer path to open on click. */
-  drawer: string | null;
-  icon: string | null;
-  info: string | null;
+  drawer: string | null
+  icon: string | null
+  info: string | null
   /** Link URL, `null` when unset or unsafe. */
-  link: string | null;
-  theme: string | null;
+  link: string | null
+  theme: string | null
 }
 
 /**
@@ -1035,11 +1035,11 @@ export interface KirbyStatsReport {
  * @source panel/src/components/Layout/Stats.vue
  */
 export interface KirbyStatsFieldProps extends KirbyDisplayFieldProps {
-  type: "stats";
+  type: 'stats'
   /** Reports, resolved from a query if the blueprint sets a string. */
-  reports: KirbyStatsReport[];
+  reports: KirbyStatsReport[]
   /** Text size of each report's value, `large` when unset. */
-  size: "small" | "medium" | "large" | "huge";
+  size: 'small' | 'medium' | 'large' | 'huge'
 }
 
 /**
@@ -1047,7 +1047,7 @@ export interface KirbyStatsFieldProps extends KirbyDisplayFieldProps {
  * @source panel/src/components/Forms/Field/HeadlineField.vue
  */
 export interface KirbyHeadlineFieldProps extends KirbyDisplayFieldProps {
-  type: "headline";
+  type: 'headline'
 }
 
 /**
@@ -1059,14 +1059,14 @@ export interface KirbyHeadlineFieldProps extends KirbyDisplayFieldProps {
  * @source panel/src/components/Forms/Field/InfoField.vue
  */
 export interface KirbyInfoFieldProps extends KirbyDisplayFieldProps {
-  type: "info";
+  type: 'info'
   /**
    * Text in the box, rendered from KirbyText to HTML; an `HtmlString` in the
    * Panel, absent when empty.
    */
-  text?: string | HtmlString;
+  text?: string | HtmlString
   /** Theme of the box, `info` when unset. */
-  theme?: string;
+  theme?: string
 }
 // #endregion
 
@@ -1097,5 +1097,5 @@ export type KirbyAnyFieldProps =
   | KirbyListFieldProps
   | KirbyStatsFieldProps
   | KirbyHeadlineFieldProps
-  | KirbyInfoFieldProps;
+  | KirbyInfoFieldProps
 // #endregion

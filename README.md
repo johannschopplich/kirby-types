@@ -68,25 +68,25 @@ pnpm add -D prosemirror-commands prosemirror-inputrules prosemirror-model prosem
 `KirbyQueryRequest` checks a KQL request as you write it. `KirbyQueryResponse<T>` is the response, with `T` as its `result`:
 
 ```ts
-import type { KirbyQueryRequest, KirbyQueryResponse } from "kirby-types";
+import type { KirbyQueryRequest, KirbyQueryResponse } from 'kirby-types'
 
 const request: KirbyQueryRequest = {
-  query: "site",
+  query: 'site',
   select: {
     title: true,
     children: {
-      query: "site.children",
-      select: ["id", "title", "isListed"],
+      query: 'site.children',
+      select: ['id', 'title', 'isListed'],
     },
   },
-};
-
-interface SiteData {
-  title: string;
-  children: { id: string; title: string; isListed: boolean }[];
 }
 
-type SiteResponse = KirbyQueryResponse<SiteData>;
+interface SiteData {
+  title: string
+  children: { id: string; title: string; isListed: boolean }[]
+}
+
+type SiteResponse = KirbyQueryResponse<SiteData>
 ```
 
 ## Use Cases
@@ -94,26 +94,26 @@ type SiteResponse = KirbyQueryResponse<SiteData>;
 ### Type a Paginated KQL Response
 
 ```ts
-import type { KirbyQueryRequest, KirbyQueryResponse } from "kirby-types";
+import type { KirbyQueryRequest, KirbyQueryResponse } from 'kirby-types'
 
 const request: KirbyQueryRequest = {
   query: 'page("blog").children.listed',
   select: {
-    title: "page.title",
-    date: "page.date.toDate",
-    excerpt: "page.text.toBlocks.excerpt(200)",
+    title: 'page.title',
+    date: 'page.date.toDate',
+    excerpt: 'page.text.toBlocks.excerpt(200)',
   },
   pagination: { limit: 10, page: 1 },
-};
+}
 
 interface BlogPostSummary {
-  title: string;
-  date: string;
-  excerpt: string;
+  title: string
+  date: string
+  excerpt: string
 }
 
 // With pagination: `true` as the second type argument
-type PaginatedResponse = KirbyQueryResponse<BlogPostSummary[], true>;
+type PaginatedResponse = KirbyQueryResponse<BlogPostSummary[], true>
 
 // Response shape:
 // {
@@ -129,48 +129,48 @@ type PaginatedResponse = KirbyQueryResponse<BlogPostSummary[], true>;
 ### Type a Block With Content
 
 ```ts
-import type { KirbyBlock } from "kirby-types";
+import type { KirbyBlock } from 'kirby-types'
 
 // Default block types are fully typed
-const textBlock: KirbyBlock<"text"> = {
-  id: "abc123",
-  type: "text",
+const textBlock: KirbyBlock<'text'> = {
+  id: 'abc123',
+  type: 'text',
   isHidden: false,
-  content: { text: "<p>Hello world</p>" },
-};
+  content: { text: '<p>Hello world</p>' },
+}
 
 // Custom blocks with your own content structure
 interface HeroContent {
-  title: string;
-  image: string;
-  cta: string;
+  title: string
+  image: string
+  cta: string
 }
 
-const heroBlock: KirbyBlock<"hero", HeroContent> = {
-  id: "def456",
-  type: "hero",
+const heroBlock: KirbyBlock<'hero', HeroContent> = {
+  id: 'def456',
+  type: 'hero',
   isHidden: false,
   content: {
-    title: "Welcome",
-    image: "hero.jpg",
-    cta: "Learn more",
+    title: 'Welcome',
+    image: 'hero.jpg',
+    cta: 'Learn more',
   },
-};
+}
 ```
 
 ### Type a Layout
 
 ```ts
-import type { KirbyLayout } from "kirby-types";
+import type { KirbyLayout } from 'kirby-types'
 
 const layout: KirbyLayout = {
-  id: "layout-1",
-  attrs: { class: "highlight" },
+  id: 'layout-1',
+  attrs: { class: 'highlight' },
   columns: [
-    { id: "col-1", width: "1/3", blocks: [] },
-    { id: "col-2", width: "2/3", blocks: [] },
+    { id: 'col-1', width: '1/3', blocks: [] },
+    { id: 'col-2', width: '2/3', blocks: [] },
   ],
-};
+}
 ```
 
 ### Type Page Content With Blocks and Layouts
@@ -178,29 +178,29 @@ const layout: KirbyLayout = {
 `PanelModelData` wraps the content in the page data the Panel API returns, e.g. from `window.panel.api.pages.get()`:
 
 ```ts
-import type { KirbyBlock, KirbyLayout, PanelModelData } from "kirby-types";
+import type { KirbyBlock, KirbyLayout, PanelModelData } from 'kirby-types'
 
 // Define custom block types alongside defaults
 interface CallToActionContent {
-  text: string;
-  url: string;
-  style: "primary" | "secondary";
+  text: string
+  url: string
+  style: 'primary' | 'secondary'
 }
 
 type CustomBlock =
-  | KirbyBlock<"text">
-  | KirbyBlock<"heading">
-  | KirbyBlock<"image">
-  | KirbyBlock<"cta", CallToActionContent>;
+  | KirbyBlock<'text'>
+  | KirbyBlock<'heading'>
+  | KirbyBlock<'image'>
+  | KirbyBlock<'cta', CallToActionContent>
 
 interface BlogPostContent {
-  date: string;
-  author: string;
-  blocks: CustomBlock[];
-  layout: KirbyLayout[];
+  date: string
+  author: string
+  blocks: CustomBlock[]
+  layout: KirbyLayout[]
 }
 
-type BlogPostPage = PanelModelData<BlogPostContent>;
+type BlogPostPage = PanelModelData<BlogPostContent>
 ```
 
 ### Type a Panel Plugin
@@ -208,18 +208,18 @@ type BlogPostPage = PanelModelData<BlogPostContent>;
 Import the opt-in globals once, e.g. in your plugin's entry file. The import adds types for `window.panel` and for the Panel's global properties on every Vue component (`this.$panel`, `this.$t`, `this.$helper`, …):
 
 ```ts
-import "kirby-types/panel-globals";
+import 'kirby-types/panel-globals'
 
-window.panel.plugin("my/plugin", {
+window.panel.plugin('my/plugin', {
   fields: {
     color: {
-      extends: "k-text-field",
+      extends: 'k-text-field',
     },
   },
   created(instance) {
-    instance.$panel.notification.info("Plugin ready");
+    instance.$panel.notification.info('Plugin ready')
   },
-});
+})
 ```
 
 ### Type a Writer Extension
@@ -227,29 +227,29 @@ window.panel.plugin("my/plugin", {
 Install the `prosemirror-*` [peer dependencies](#optional-dependencies) to type a Writer extension:
 
 ```ts
-import type { WriterMarkExtension } from "kirby-types";
-import "kirby-types/panel-globals";
+import type { WriterMarkExtension } from 'kirby-types'
+import 'kirby-types/panel-globals'
 
 const highlight: WriterMarkExtension = {
   button: {
-    icon: "highlight",
-    label: "Highlight",
+    icon: 'highlight',
+    label: 'Highlight',
   },
   commands({ type, utils }) {
-    return () => utils.toggleMark(type);
+    return () => utils.toggleMark(type)
   },
   inputRules({ type, utils }) {
-    return [utils.markInputRule(/\*\*([^*]+)\*\*$/, type)];
+    return [utils.markInputRule(/\*\*([^*]+)\*\*$/, type)]
   },
   schema: {
-    parseDOM: [{ tag: "mark" }],
-    toDOM: () => ["mark", 0],
+    parseDOM: [{ tag: 'mark' }],
+    toDOM: () => ['mark', 0],
   },
-};
+}
 
-window.panel.plugin("my/plugin", {
+window.panel.plugin('my/plugin', {
   writerMarks: { highlight },
-});
+})
 ```
 
 ## API

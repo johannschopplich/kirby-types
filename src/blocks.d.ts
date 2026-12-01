@@ -3,51 +3,51 @@
  * @source config/blocks/code/code.yml
  */
 export type KirbyCodeLanguage =
-  | "bash"
-  | "basic"
-  | "c"
-  | "clojure"
-  | "cpp"
-  | "csharp"
-  | "css"
-  | "diff"
-  | "elixir"
-  | "elm"
-  | "erlang"
-  | "go"
-  | "graphql"
-  | "haskell"
-  | "html"
-  | "java"
-  | "js"
-  | "json"
-  | "latext"
-  | "less"
-  | "lisp"
-  | "lua"
-  | "makefile"
-  | "markdown"
-  | "markup"
-  | "objectivec"
-  | "pascal"
-  | "perl"
-  | "php"
-  | "text"
-  | "python"
-  | "r"
-  | "ruby"
-  | "rust"
-  | "sass"
-  | "scss"
-  | "shell"
-  | "sql"
-  | "swift"
-  | "typescript"
-  | "vbnet"
-  | "xml"
-  | "yaml";
+  | 'bash'
+  | 'basic'
+  | 'c'
+  | 'clojure'
+  | 'cpp'
+  | 'csharp'
+  | 'css'
+  | 'diff'
+  | 'elixir'
+  | 'elm'
+  | 'erlang'
+  | 'go'
+  | 'graphql'
+  | 'haskell'
+  | 'html'
+  | 'java'
+  | 'js'
+  | 'json'
+  | 'latext'
+  | 'less'
+  | 'lisp'
+  | 'lua'
+  | 'makefile'
+  | 'markdown'
+  | 'markup'
+  | 'objectivec'
+  | 'pascal'
+  | 'perl'
+  | 'php'
+  | 'text'
+  | 'python'
+  | 'r'
+  | 'ruby'
+  | 'rust'
+  | 'sass'
+  | 'scss'
+  | 'shell'
+  | 'sql'
+  | 'swift'
+  | 'typescript'
+  | 'vbnet'
+  | 'xml'
+  | 'yaml'
 
-type StoredToggle = boolean | "true" | "false";
+type StoredToggle = boolean | 'true' | 'false'
 
 /**
  * Content shape of each default block type, keyed by type name. Toggles hold
@@ -83,112 +83,112 @@ type StoredToggle = boolean | "true" | "false";
  */
 export interface KirbyDefaultBlocks {
   code: {
-    code: string;
+    code: string
     /** Language key, `""` for none, or any `language-*` class suffix of parsed HTML. */
-    language: KirbyCodeLanguage | "" | (string & {});
-  };
+    language: KirbyCodeLanguage | '' | (string & {})
+  }
 
   gallery: {
-    images: string[];
-    caption: string;
-    ratio: string;
-    crop: StoredToggle;
-  };
+    images: string[]
+    caption: string
+    ratio: string
+    crop: StoredToggle
+  }
 
   heading: {
     /** Heading tag, or `""` for content saved without a level. */
-    level: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "";
-    text: string;
+    level: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | ''
+    text: string
     /** Anchor ID of a heading pasted or parsed from HTML with an `id` attribute. */
-    id?: string;
-  };
+    id?: string
+  }
 
   /** Kirby image file or external image URL, discriminated by `location`. */
   image:
     | {
         /** Internal Kirby image file. */
-        location: "kirby";
+        location: 'kirby'
         /** File references. */
-        image: string[];
-        alt: string;
+        image: string[]
+        alt: string
         /** Caption, may contain inline HTML. */
-        caption: string;
+        caption: string
         /** URL the image links to. */
-        link: string;
+        link: string
         /** Aspect ratio, such as `"16/9"` or `"1/1"`, or `""` for auto. */
-        ratio: string;
+        ratio: string
         /** Whether to crop the image to fit the ratio. */
-        crop: StoredToggle;
+        crop: StoredToggle
       }
     | {
         /** External image. */
-        location: "web";
-        src: string | null;
-        alt: string | null;
+        location: 'web'
+        src: string | null
+        alt: string | null
         /** Caption, may contain inline HTML. */
-        caption: string | null;
+        caption: string | null
         /** URL the image links to. */
-        link: string | null;
+        link: string | null
         /** Aspect ratio, such as `"16/9"` or `"1/1"`, or `""` for auto. Missing for parsed HTML. */
-        ratio?: string;
+        ratio?: string
         /** Whether to crop the image to fit the ratio. Missing for parsed HTML. */
-        crop?: StoredToggle;
-      };
+        crop?: StoredToggle
+      }
 
   /** Horizontal divider with no content fields. */
-  line: Record<string, never> | [];
+  line: Record<string, never> | []
 
   /** Bulleted or numbered list. */
   list: {
-    text: string;
-  };
+    text: string
+  }
 
   markdown: {
-    text: string;
-  };
+    text: string
+  }
 
   quote: {
-    text: string;
+    text: string
     /** Citation, `null` for HTML parsed without a `<footer>`. */
-    citation: string | null;
-  };
+    citation: string | null
+  }
 
   /**
    * Table block, not offered by default, whose content follows the blueprint
    * that extends it, typically a `rows` structure.
    */
-  table: Record<string, any>;
+  table: Record<string, any>
 
   /** Rich text from a WYSIWYG editor. */
   text: {
-    text: string;
-  };
+    text: string
+  }
 
   /** Kirby video file or external video URL, discriminated by `location`. */
   video:
     | {
         /** External video source, `""` for pasted HTML, missing for parsed HTML. */
-        location?: "web" | "";
+        location?: 'web' | ''
         /** External video URL (YouTube, Vimeo, etc.). */
-        url: string;
+        url: string
         /** Caption, may contain inline HTML. */
-        caption: string | null;
+        caption: string | null
       }
     | {
         /** Internal Kirby video file. */
-        location: "kirby";
+        location: 'kirby'
         /** File references. */
-        video: string[];
+        video: string[]
         /** Poster image file references. */
-        poster: string[];
+        poster: string[]
         /** Caption, may contain inline HTML. */
-        caption: string;
-        autoplay: StoredToggle;
-        muted: StoredToggle;
-        loop: StoredToggle;
-        controls: StoredToggle;
-        preload: "auto" | "metadata" | "none" | "";
-      };
+        caption: string
+        autoplay: StoredToggle
+        muted: StoredToggle
+        loop: StoredToggle
+        controls: StoredToggle
+        preload: 'auto' | 'metadata' | 'none' | ''
+      }
 }
 
 /**
@@ -232,15 +232,15 @@ export interface KirbyBlock<
    * Content fields: `U` if given, else the default content of `T`, else any
    * fields.
    */
-  content: U;
+  content: U
   /** UUID v4. */
-  id: string;
+  id: string
   /**
    * `true` for a block hidden in the Panel. `toBlocks` drops hidden blocks; the
    * raw field value keeps them.
    */
-  isHidden: boolean;
-  type: T;
+  isHidden: boolean
+  type: T
 }
 
 /**
@@ -251,7 +251,7 @@ export interface KirbyBlock<
  * }
  * ```
  */
-export type KirbyDefaultBlockType = keyof KirbyDefaultBlocks;
+export type KirbyDefaultBlockType = keyof KirbyDefaultBlocks
 
 /**
  * Any default block, discriminated by `type`, so checking `type` narrows
@@ -265,5 +265,5 @@ export type KirbyDefaultBlockType = keyof KirbyDefaultBlocks;
  * ```
  */
 export type KirbyDefaultBlock = {
-  [K in KirbyDefaultBlockType]: KirbyBlock<K>;
-}[KirbyDefaultBlockType];
+  [K in KirbyDefaultBlockType]: KirbyBlock<K>
+}[KirbyDefaultBlockType]

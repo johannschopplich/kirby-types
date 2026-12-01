@@ -29,37 +29,37 @@ export interface KirbyApiResponse<T = any> {
    * HTTP status code. An error whose code lies outside `400`–`599` is sent as
    * HTTP `500` but keeps its own code here.
    */
-  code: number;
-  status: "ok" | "error";
+  code: number
+  status: 'ok' | 'error'
   /** Response data, present only on success. */
-  result?: T;
+  result?: T
   /**
    * Error message. Outside debug mode, an unexpected PHP error carries a
    * generic message instead of its own.
    */
-  message?: string;
+  message?: string
   /**
    * Error key of a Kirby exception, such as `error.page.notFound`, or `null`
    * for other exceptions.
    */
-  key?: string | null;
+  key?: string | null
   /**
    * Additional details of a Kirby exception, an empty array for other
    * exceptions.
    */
-  details?: Record<string, any> | any[];
+  details?: Record<string, any> | any[]
   /** Class name of the thrown exception, present only in debug mode. */
-  exception?: string;
+  exception?: string
   /**
    * File that threw the exception, relative to the document root, present
    * only in debug mode.
    */
-  file?: string;
+  file?: string
   /** Line that threw the exception, present only in debug mode. */
-  line?: number;
+  line?: number
   /**
    * Route pattern that matched the request, `null` without one, present only
    * in debug mode.
    */
-  route?: string | null;
+  route?: string | null
 }

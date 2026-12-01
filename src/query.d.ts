@@ -37,36 +37,37 @@
  * @source src/Cms/AppUsers.php
  */
 export type KirbyQueryRoot<R extends string = never> =
-  | "collection"
-  | "kirby"
-  | "site"
-  | "page"
-  | "user"
-  | "users"
-  | "file"
-  | "model"
-  | "t"
-  | "qr"
-  | "item"
-  | "arrayItem"
-  | "structureItem"
-  | "block"
-  | "this"
-  | R;
+  | 'collection'
+  | 'kirby'
+  | 'site'
+  | 'page'
+  | 'user'
+  | 'users'
+  | 'file'
+  | 'model'
+  | 't'
+  | 'qr'
+  | 'item'
+  | 'arrayItem'
+  | 'structureItem'
+  | 'block'
+  | 'this'
+  | R
 
 /**
  * Root that a query can only call, as in `t("key")`: its function requires
  * arguments and no query data supplies it bare.
  * @internal
  */
-type FunctionOnlyQueryRoot = "collection" | "t" | "qr";
+type FunctionOnlyQueryRoot = 'collection' | 't' | 'qr'
 
 /**
  * Root that a query can use without a call, as in `page.title`.
  * @internal
  */
 type AccessibleQueryRoot<R extends string = never> =
-  Exclude<KirbyQueryRoot, FunctionOnlyQueryRoot> | R;
+  | Exclude<KirbyQueryRoot, FunctionOnlyQueryRoot>
+  | R
 
 /**
  * Root that a query can call, as in `page("id")`: a global query function or a
@@ -74,11 +75,8 @@ type AccessibleQueryRoot<R extends string = never> =
  * @internal
  */
 type CallableQueryRoot<R extends string = never> =
-  | Exclude<
-      KirbyQueryRoot,
-      "model" | "item" | "arrayItem" | "structureItem" | "block" | "this"
-    >
-  | R;
+  | Exclude<KirbyQueryRoot, 'model' | 'item' | 'arrayItem' | 'structureItem' | 'block' | 'this'>
+  | R
 
 /**
  * Dot notation query, such as `root.property.method`, `root?.property`, or
@@ -88,40 +86,39 @@ type CallableQueryRoot<R extends string = never> =
 type DotNotationQuery<R extends string = never> =
   | `${AccessibleQueryRoot<R>}.${string}`
   | `${AccessibleQueryRoot<R>}?.${string}`
-  | `${AccessibleQueryRoot<R>}[${string}`;
+  | `${AccessibleQueryRoot<R>}[${string}`
 
 /**
  * Function notation query, such as `page(params)` or `page(params).chain`.
  * @internal
  */
-type FunctionNotationQuery<R extends string = never> =
-  `${CallableQueryRoot<R>}(${string})${string}`;
+type FunctionNotationQuery<R extends string = never> = `${CallableQueryRoot<R>}(${string})${string}`
 
 /**
  * Binary or ternary operator the parser accepts after an expression.
  * @internal
  */
 type QueryOperator =
-  | "??"
-  | "?:"
-  | "?"
-  | "||"
-  | "OR"
-  | "&&"
-  | "AND"
-  | "=="
-  | "==="
-  | "!="
-  | "!=="
-  | "<"
-  | "<="
-  | ">"
-  | ">="
-  | "+"
-  | "-"
-  | "*"
-  | "/"
-  | "%";
+  | '??'
+  | '?:'
+  | '?'
+  | '||'
+  | 'OR'
+  | '&&'
+  | 'AND'
+  | '=='
+  | '==='
+  | '!='
+  | '!=='
+  | '<'
+  | '<='
+  | '>'
+  | '>='
+  | '+'
+  | '-'
+  | '*'
+  | '/'
+  | '%'
 
 /**
  * Operator expression on a bare root, such as `root ?? fallback`,
@@ -129,7 +126,7 @@ type QueryOperator =
  * @internal
  */
 type OperatorQuery<R extends string = never> =
-  `${AccessibleQueryRoot<R>} ${QueryOperator} ${string}`;
+  `${AccessibleQueryRoot<R>} ${QueryOperator} ${string}`
 
 /**
  * Query that starts with a root and continues with property access, method
@@ -166,7 +163,9 @@ type OperatorQuery<R extends string = never> =
  * @source src/Query/Visitors/DefaultVisitor.php
  */
 export type KirbyQueryChain<R extends string = never> =
-  DotNotationQuery<R> | FunctionNotationQuery<R> | OperatorQuery<R>;
+  | DotNotationQuery<R>
+  | FunctionNotationQuery<R>
+  | OperatorQuery<R>
 
 /**
  * Kirby query string, checked against the known roots. It accepts:
@@ -212,9 +211,7 @@ export type KirbyQueryChain<R extends string = never> =
 export type KirbyQuery<R extends string = never> =
   | AccessibleQueryRoot<R>
   | `!${AccessibleQueryRoot<R>}`
-  | (string extends KirbyQueryChain<R>
-      ? never
-      : KirbyQueryChain<R> | `!${KirbyQueryChain<R>}`);
+  | (string extends KirbyQueryChain<R> ? never : KirbyQueryChain<R> | `!${KirbyQueryChain<R>}`)
 
 /**
  * Parses a query segment as a property access or a method call.
@@ -230,17 +227,16 @@ export type KirbyQuery<R extends string = never> =
  *
  * @internal
  */
-type ParseQuerySegment<T extends string> =
-  T extends `${infer Name}(${infer Params})`
-    ? {
-        type: "method";
-        name: Name;
-        params: Params;
-      }
-    : {
-        type: "property";
-        name: T;
-      };
+type ParseQuerySegment<T extends string> = T extends `${infer Name}(${infer Params})`
+  ? {
+      type: 'method'
+      name: Name
+      params: Params
+    }
+  : {
+      type: 'property'
+      name: T
+    }
 
 /**
  * Recursively parses a chain of query segments separated by dots.
@@ -257,10 +253,9 @@ type ParseQuerySegment<T extends string> =
  *
  * @internal
  */
-type ParseQueryChain<T extends string> =
-  T extends `${infer First}.${infer Rest}`
-    ? [ParseQuerySegment<First>, ...ParseQueryChain<Rest>]
-    : [ParseQuerySegment<T>];
+type ParseQueryChain<T extends string> = T extends `${infer First}.${infer Rest}`
+  ? [ParseQuerySegment<First>, ...ParseQueryChain<Rest>]
+  : [ParseQuerySegment<T>]
 
 /**
  * Parse result of a Kirby query string: its `root` (e.g., `site`, `page`,
@@ -321,11 +316,8 @@ export type ParseKirbyQuery<T extends string, R extends string = never> =
       : // Case 2: Method call followed by a chain (e.g., `page("blog").children`).
         T extends `${infer Root extends CallableQueryRoot<R>}(${infer Params}).${infer Chain}`
         ? {
-            root: Root;
-            chain: [
-              ParseQuerySegment<`${Root}(${Params})`>,
-              ...ParseQueryChain<Chain>,
-            ];
+            root: Root
+            chain: [ParseQuerySegment<`${Root}(${Params})`>, ...ParseQueryChain<Chain>]
           }
         : // Case 3: Method call only (e.g., `page("blog")`).
           T extends `${infer Root extends CallableQueryRoot<R>}(${string})`
@@ -333,4 +325,4 @@ export type ParseKirbyQuery<T extends string, R extends string = never> =
           : // Case 4: Dot notation (e.g., `page.children.listed`).
             T extends `${infer Root extends AccessibleQueryRoot<R>}.${infer Chain}`
             ? { root: Root; chain: ParseQueryChain<Chain> }
-            : never;
+            : never

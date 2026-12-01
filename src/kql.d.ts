@@ -1,5 +1,5 @@
-import type { KirbyApiResponse } from "./api.js";
-import type { KirbyQuery } from "./query.js";
+import type { KirbyApiResponse } from './api.js'
+import type { KirbyQuery } from './query.js'
 
 /**
  * KQL (Kirby Query Language) query with an optional, nestable field selection.
@@ -41,7 +41,7 @@ export interface KirbyQuerySchema {
    * KQL API, a page or file query starts at a call, such as `page("about")`. A
    * query that finds nothing, such as a missing page, gives a `null` result.
    */
-  query?: KirbyQuery;
+  query?: KirbyQuery
   /**
    * Field names as an array or a comma-separated string, `"?"` for help on the
    * result, or an object that maps each key to `true`, `false` (skip), a query
@@ -49,10 +49,7 @@ export interface KirbyQuerySchema {
    * default keys. On an array result, a comma-separated string fails and each
    * key takes the array's value as-is.
    */
-  select?:
-    | string
-    | string[]
-    | Record<string, string | boolean | KirbyQueryNestedRequest>;
+  select?: string | string[] | Record<string, string | boolean | KirbyQueryNestedRequest>
 }
 
 /**
@@ -74,28 +71,25 @@ export interface KirbyQuerySchema {
  * @source src/Kql/Interceptors/Content/VersionId.php
  */
 type KirbyQueryObjectAlias =
-  | "blueprint"
-  | "content"
-  | "field"
-  | "layout"
-  | "layoutColumn"
-  | "lock"
-  | "obj"
-  | "panel"
-  | "role"
-  | "translation"
-  | "version"
-  | "versionId";
+  | 'blueprint'
+  | 'content'
+  | 'field'
+  | 'layout'
+  | 'layoutColumn'
+  | 'lock'
+  | 'obj'
+  | 'panel'
+  | 'role'
+  | 'translation'
+  | 'version'
+  | 'versionId'
 
 /**
  * @internal
  *
  * @source src/Kql/Kql.php
  */
-interface KirbyQueryNestedRequest extends Omit<
-  KirbyQueryRequest,
-  "query" | "queries"
-> {
+interface KirbyQueryNestedRequest extends Omit<KirbyQueryRequest, 'query' | 'queries'> {
   /**
    * Query whose result the selection applies to, the parent object's field or
    * method of the same key when omitted. Can also start at the parent object's
@@ -104,7 +98,7 @@ interface KirbyQueryNestedRequest extends Omit<
   query?: Exclude<
     KirbyQuery<KirbyQueryObjectAlias>,
     `${KirbyQueryObjectAlias}(${string}` | `!${KirbyQueryObjectAlias}(${string}`
-  >;
+  >
 }
 
 /**
@@ -135,9 +129,7 @@ export interface KirbyQueryRequest extends KirbyQuerySchema {
    * Named queries, each run on its own. The result holds each query's result
    * under the same key; `query`, `select`, and `pagination` are ignored.
    */
-  queries?:
-    | Record<string, KirbyQuery | KirbyQueryRequest>
-    | (KirbyQuery | KirbyQueryRequest)[];
+  queries?: Record<string, KirbyQuery | KirbyQueryRequest> | (KirbyQuery | KirbyQueryRequest)[]
   /**
    * Pagination of a collection result. Applies only when `query` and `select`
    * are set and the query returns a collection; the result is then
@@ -148,13 +140,13 @@ export interface KirbyQueryRequest extends KirbyQuerySchema {
      * Maximum number of items to return, at least `1`; `20` when omitted
      * (unless the `pagination.limit` option is configured).
      */
-    limit?: number;
+    limit?: number
     /**
      * Page number, 1-indexed; `1` when omitted. A page past the last one fails
      * the request with a `404` error.
      */
-    page?: number;
-  };
+    page?: number
+  }
 }
 
 /**
@@ -208,25 +200,22 @@ export interface KirbyQueryRequest extends KirbyQuerySchema {
  * @source extensions/api.php
  * @source src/Kql/Kql.php
  */
-export type KirbyQueryResponse<
-  T = any,
-  Pagination extends boolean = false,
-> = KirbyApiResponse<
+export type KirbyQueryResponse<T = any, Pagination extends boolean = false> = KirbyApiResponse<
   Pagination extends true
     ? {
-        data: T;
+        data: T
         pagination: {
           /** Current page, 1-indexed; `0` for an empty result. */
-          page: number;
+          page: number
           /** Total number of pages; `0` for an empty result. */
-          pages: number;
+          pages: number
           /** Number of items skipped. */
-          offset: number;
+          offset: number
           /** Maximum items per page. */
-          limit: number;
+          limit: number
           /** Total number of items across all pages. */
-          total: number;
-        };
+          total: number
+        }
       }
     : T
->;
+>

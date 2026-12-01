@@ -2,8 +2,8 @@
  * Types for custom textarea toolbar buttons.
  */
 
-import type { KirbyFieldUploads } from "../blueprint.js";
-import type { PanelDropdownOption, PanelGlobalProperties } from "./index.js";
+import type { KirbyFieldUploads } from '../blueprint.js'
+import type { PanelDropdownOption, PanelGlobalProperties } from './index.js'
 
 // #region Textarea Toolbar Context
 
@@ -40,56 +40,55 @@ export interface TextareaToolbarContext extends PanelGlobalProperties {
    * ```
    */
   command: {
-    (name: "dialog", dialog: string): void;
+    (name: 'dialog', dialog: string): void
     (
-      name: "insert",
-      text:
-        string | ((input: HTMLTextAreaElement, selection: string) => string),
-    ): void;
-    (name: "prepend", text: string): void;
-    (name: "toggle" | "wrap", before: string, after?: string): void;
-    (name: "upload" | "file"): void;
-    (name: string, ...args: any[]): void;
-  };
+      name: 'insert',
+      text: string | ((input: HTMLTextAreaElement, selection: string) => string),
+    ): void
+    (name: 'prepend', text: string): void
+    (name: 'toggle' | 'wrap', before: string, after?: string): void
+    (name: 'upload' | 'file'): void
+    (name: string, ...args: any[]): void
+  }
 
   /** Closes all dropdowns. */
-  close: () => void;
+  close: () => void
 
   /**
    * Runs the `click` of the first button whose `shortcut` is the given key
    * and calls `preventDefault()` on the event; does nothing without a match.
    */
-  shortcut: (shortcut: string, event: KeyboardEvent) => void;
+  shortcut: (shortcut: string, event: KeyboardEvent) => void
 
   /**
    * Button names from the field's `buttons` option, or `true` for the
    * default toolbar. A `"|"` entry renders a separator.
    */
-  buttons: string[] | true;
+  buttons: string[] | true
 
   /** Button names of the default toolbar, used when `buttons` is `true`. */
-  default: string[];
+  default: string[]
 
   /**
    * Toolbar entries in order: `"|"` for a separator, otherwise the listed
    * button, with its `click` bound to the toolbar. A listed name without a
    * built-in or registered button is left out.
    */
-  layout: (TextareaButton | "|")[];
+  layout: (TextareaButton | '|')[]
 
   /**
    * Built-in buttons by name, such as `bold` or `link`. A plugin button
    * that replaces a built-in one can still run the original through
    * `this.commands.<name>.click()`.
    */
-  commands: Record<string, any>;
+  commands: Record<string, any>
 
   /**
    * Upload options from the field's `uploads` option, or `false` when
    * uploads are disabled. The built-in file button offers its select and
    * upload dropdown only when `uploads` is not `false`.
    */
-  uploads: false | KirbyFieldUploads;
+  uploads: false | KirbyFieldUploads
 }
 // #endregion
 
@@ -128,13 +127,13 @@ export interface TextareaToolbarContext extends PanelGlobalProperties {
  */
 export interface TextareaButton {
   /** Button label, shown as its tooltip. */
-  label?: string;
+  label?: string
 
   /**
    * The toolbar shows no button text, so a button without an icon renders
    * empty, with its `label` only as the tooltip.
    */
-  icon?: string;
+  icon?: string
 
   /**
    * Runs when the button is clicked or its `shortcut` is pressed.
@@ -155,7 +154,7 @@ export interface TextareaButton {
    * }
    * ```
    */
-  click?: (this: TextareaToolbarContext) => void;
+  click?: (this: TextareaToolbarContext) => void
 
   /**
    * Keyboard shortcut key (without modifier).
@@ -169,13 +168,13 @@ export interface TextareaButton {
    * shortcut: "b" // Cmd+B or Ctrl+B
    * ```
    */
-  shortcut?: string;
+  shortcut?: string
 
   /**
    * Runs on `keydown` while the toolbar button itself has focus. `this` is
    * the button object, not the toolbar, so `command()` is out of reach.
    */
-  key?: (event: KeyboardEvent) => void;
+  key?: (event: KeyboardEvent) => void
 
   /**
    * Dropdown menu items, or the path of a Panel dropdown route that returns
@@ -205,19 +204,19 @@ export interface TextareaButton {
    * ]
    * ```
    */
-  dropdown?: (PanelDropdownOption | "-")[] | string;
+  dropdown?: (PanelDropdownOption | '-')[] | string
 
   /** Visibility condition – the button is hidden when `false`. */
-  when?: boolean;
+  when?: boolean
 
-  disabled?: boolean;
+  disabled?: boolean
 
   /** Value of the `aria-current` attribute; `true` marks the button as active. */
-  current?: boolean | string;
+  current?: boolean | string
 
   /** Tooltip text used as a fallback when `label` is not set. */
-  title?: string;
+  title?: string
 
-  class?: string | any[] | Record<string, any>;
+  class?: string | any[] | Record<string, any>
 }
 // #endregion

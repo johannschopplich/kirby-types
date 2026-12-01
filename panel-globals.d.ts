@@ -10,14 +10,14 @@
  * @source panel/src/types/global.d.ts
  */
 
-import type { Panel, PanelGlobalProperties } from "./src/panel/index.js";
+import type { Panel, PanelGlobalProperties } from './src/panel/index.js'
 
-declare module "vue" {
+declare module 'vue' {
   interface ComponentCustomProperties extends PanelGlobalProperties {}
 }
 
 declare global {
   interface Window {
-    panel: Panel;
+    panel: Panel
   }
 }

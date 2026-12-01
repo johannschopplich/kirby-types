@@ -1,6 +1,6 @@
 /** Types for the Panel's `$library` utilities. */
 
-import type { ConfigType, Dayjs, PluginFunc, UnitTypeLong } from "dayjs";
+import type { ConfigType, Dayjs, PluginFunc, UnitTypeLong } from 'dayjs'
 
 // #region Color Types
 
@@ -9,13 +9,13 @@ import type { ConfigType, Dayjs, PluginFunc, UnitTypeLong } from "dayjs";
  */
 export interface PanelColorRgb {
   /** Red channel (0-255). */
-  r: number;
+  r: number
   /** Green channel (0-255). */
-  g: number;
+  g: number
   /** Blue channel (0-255). */
-  b: number;
+  b: number
   /** Alpha channel (0-1). */
-  a?: number;
+  a?: number
 }
 
 /**
@@ -23,13 +23,13 @@ export interface PanelColorRgb {
  */
 export interface PanelColorHsl {
   /** Hue (0-360). */
-  h: number;
+  h: number
   /** Saturation (0-1). */
-  s: number;
+  s: number
   /** Lightness (0-1). */
-  l: number;
+  l: number
   /** Alpha channel (0-1). */
-  a?: number;
+  a?: number
 }
 
 /**
@@ -37,31 +37,31 @@ export interface PanelColorHsl {
  */
 export interface PanelColorHsv {
   /** Hue (0-360). */
-  h: number;
+  h: number
   /** Saturation (0-1). */
-  s: number;
+  s: number
   /** Value, or brightness (0-1). */
-  v: number;
+  v: number
   /** Alpha channel (0-1). */
-  a?: number;
+  a?: number
 }
 
 /**
  * @source panel/src/libraries/colors.ts
  */
-export type PanelColorObject = PanelColorRgb | PanelColorHsl | PanelColorHsv;
+export type PanelColorObject = PanelColorRgb | PanelColorHsl | PanelColorHsv
 
 /**
  * Any color, as a CSS string or an object.
  *
  * @source panel/src/libraries/colors.ts
  */
-export type PanelColor = string | PanelColorObject;
+export type PanelColor = string | PanelColorObject
 
 /**
  * @source panel/src/libraries/colors.ts
  */
-export type PanelColorFormat = "hex" | "rgb" | "hsl" | "hsv";
+export type PanelColorFormat = 'hex' | 'rgb' | 'hsl' | 'hsv'
 
 /**
  * CSS color parsing and conversion between HEX, RGB, HSL, and HSV.
@@ -87,12 +87,12 @@ export interface PanelLibraryColors {
    * @throws If the color is invalid
    */
   convert: {
-    (color: PanelColor, format: "hex"): string;
-    (color: PanelColor, format: "rgb"): PanelColorRgb;
-    (color: PanelColor, format: "hsl"): PanelColorHsl;
-    (color: PanelColor, format: "hsv"): PanelColorHsv;
-    (color: PanelColor, format: PanelColorFormat): string | PanelColorObject;
-  };
+    (color: PanelColor, format: 'hex'): string
+    (color: PanelColor, format: 'rgb'): PanelColorRgb
+    (color: PanelColor, format: 'hsl'): PanelColorHsl
+    (color: PanelColor, format: 'hsv'): PanelColorHsv
+    (color: PanelColor, format: PanelColorFormat): string | PanelColorObject
+  }
 
   /**
    * Parses a CSS color string into a HEX string or a color object.
@@ -104,9 +104,7 @@ export interface PanelLibraryColors {
    *
    * @returns Parsed color, `null` if unparsable, or `false` for empty input
    */
-  parse: (
-    string: string,
-  ) => string | PanelColorRgb | PanelColorHsl | null | false;
+  parse: (string: string) => string | PanelColorRgb | PanelColorHsl | null | false
 
   /**
    * Parses a CSS color string and converts it to `format`, if given.
@@ -114,15 +112,12 @@ export interface PanelLibraryColors {
    * @returns Converted color, `null` if unparsable, or `false` for empty input
    */
   parseAs: {
-    (string: string, format: "hex"): string | null | false;
-    (string: string, format: "rgb"): PanelColorRgb | null | false;
-    (string: string, format: "hsl"): PanelColorHsl | null | false;
-    (string: string, format: "hsv"): PanelColorHsv | null | false;
-    (
-      string: string,
-      format?: PanelColorFormat,
-    ): string | PanelColorObject | null | false;
-  };
+    (string: string, format: 'hex'): string | null | false
+    (string: string, format: 'rgb'): PanelColorRgb | null | false
+    (string: string, format: 'hsl'): PanelColorHsl | null | false
+    (string: string, format: 'hsv'): PanelColorHsv | null | false
+    (string: string, format?: PanelColorFormat): string | PanelColorObject | null | false
+  }
 
   /**
    * Formats a color as a CSS string.
@@ -131,11 +126,7 @@ export interface PanelLibraryColors {
    * @param alpha - Include alpha channel (default: `true`)
    * @throws Error if unsupported color or format (HSV cannot be output as CSS)
    */
-  toString: (
-    color: PanelColor,
-    format?: PanelColorFormat,
-    alpha?: boolean,
-  ) => string;
+  toString: (color: PanelColor, format?: PanelColorFormat, alpha?: boolean) => string
 }
 // #endregion
 
@@ -146,14 +137,14 @@ export interface PanelLibraryColors {
  */
 export interface PanelDayjsParseOptions {
   /** Display pattern the input is matched against first, e.g. `DD.MM.YYYY`. */
-  pattern?: string;
+  pattern?: string
   /** Whether to skip the informed guesses when the input does not match the pattern exactly. */
-  strict?: boolean;
+  strict?: boolean
   /**
    * Datetime type to guess, the pattern's own type when omitted. `datetime`
    * guesses like `date`.
    */
-  type?: "date" | "time" | "datetime";
+  type?: 'date' | 'time' | 'datetime'
 }
 
 /**
@@ -168,7 +159,7 @@ export interface PanelDayjsExtensions {
    *
    * @param type - `"date"` → `"YYYY-MM-DD"`, `"time"` → `"HH:mm:ss"`, `"datetime"` → `"YYYY-MM-DD HH:mm:ss"` (default: `"datetime"`)
    */
-  toISO: (type?: "date" | "time" | "datetime") => string;
+  toISO: (type?: 'date' | 'time' | 'datetime') => string
 
   /**
    * Validates the datetime against a lower or upper boundary, compared at
@@ -181,7 +172,7 @@ export interface PanelDayjsExtensions {
    * @param type - `"min"` or `"max"` (default: `"min"`)
    * @returns Whether the datetime lies within the boundary
    */
-  validate: (boundary?: string, type?: "min" | "max") => boolean;
+  validate: (boundary?: string, type?: 'min' | 'max') => boolean
 
   /**
    * Rounds to the nearest step of a unit, e.g. to the nearest 15 minutes.
@@ -197,13 +188,13 @@ export interface PanelDayjsExtensions {
    * @param size - Step size (default: `1`). Has to divide the unit evenly, e.g. `15` of 60 minutes; `date`, `month`, and `year` only take `1`.
    * @throws If the unit or the step size is not supported
    */
-  round: (unit?: UnitTypeLong, size?: number) => Dayjs & PanelDayjsExtensions;
+  round: (unit?: UnitTypeLong, size?: number) => Dayjs & PanelDayjsExtensions
 }
 
 /**
  * @source panel/src/libraries/dayjs.ts
  */
-export type PanelDayjsInstance = Dayjs & PanelDayjsExtensions;
+export type PanelDayjsInstance = Dayjs & PanelDayjsExtensions
 
 /**
  * Date or time unit a pattern token refers to, e.g. `YYYY` to `year`.
@@ -211,22 +202,28 @@ export type PanelDayjsInstance = Dayjs & PanelDayjsExtensions;
  * @source panel/src/libraries/dayjs-pattern.ts
  */
 export type PanelDayjsPatternUnit =
-  "year" | "month" | "day" | "hour" | "minute" | "second" | "meridiem";
+  | 'year'
+  | 'month'
+  | 'day'
+  | 'hour'
+  | 'minute'
+  | 'second'
+  | 'meridiem'
 
 /**
  * @source panel/src/libraries/dayjs-pattern.ts
  */
 export interface PanelDayjsPatternPart {
-  index: number;
+  index: number
   /**
    * Unit the part refers to; `undefined` for a letter sequence that is not a
    * supported token, e.g. `Do`.
    */
-  unit?: PanelDayjsPatternUnit;
+  unit?: PanelDayjsPatternUnit
   /** Start position in the pattern, or in the rendered string when the parts are positioned against a datetime. */
-  start: number;
+  start: number
   /** End position (inclusive) in the pattern, or in the rendered string when the parts are positioned against a datetime. */
-  end: number;
+  end: number
 }
 
 /**
@@ -235,26 +232,26 @@ export interface PanelDayjsPatternPart {
  */
 export interface PanelDayjsPattern {
   /** Display pattern the analyzer reads, empty when none is given. */
-  source: string;
+  source: string
 
   /**
    * Strings the pattern escapes and prints as they are,
    * e.g. `["um"]` for `DD.MM.YYYY [um] HH:mm`.
    */
-  readonly literals: string[];
+  readonly literals: string[]
 
   /**
    * Whether the pattern describes a date or a time: `time` when every unit
    * it shows is a time unit, `date` otherwise, including for a pattern
    * without any unit.
    */
-  readonly type: "date" | "time";
+  readonly type: 'date' | 'time'
 
   /**
    * Units the pattern is made up of, in the order they appear,
    * e.g. `["month", "day", "year"]` for `MM/DD/YYYY`.
    */
-  readonly units: PanelDayjsPatternUnit[];
+  readonly units: PanelDayjsPatternUnit[]
 
   /**
    * Returns the parts of the pattern, one per letter sequence.
@@ -266,7 +263,7 @@ export interface PanelDayjsPattern {
    *
    * @param dt - Datetime to position the parts against
    */
-  parts: (dt?: Dayjs | null) => PanelDayjsPatternPart[];
+  parts: (dt?: Dayjs | null) => PanelDayjsPatternPart[]
 
   /**
    * Returns the part spanning a cursor position or selection range, falling
@@ -277,18 +274,14 @@ export interface PanelDayjsPattern {
    * @param dt - Datetime to position the parts against
    * @returns Matching part, or `undefined` if the pattern has no parts
    */
-  at: (
-    start: number,
-    end?: number,
-    dt?: Dayjs | null,
-  ) => PanelDayjsPatternPart | undefined;
+  at: (start: number, end?: number, dt?: Dayjs | null) => PanelDayjsPatternPart | undefined
 
   /**
    * Formats a datetime with this pattern.
    *
    * @returns Formatted string, or `null` for a missing or invalid datetime
    */
-  format: (dt?: Dayjs | null) => string | null;
+  format: (dt?: Dayjs | null) => string | null
 }
 
 /**
@@ -309,10 +302,7 @@ export interface PanelDayjsStaticExtensions {
    *
    * @returns Dayjs instance, or `null` for empty input or when nothing matched
    */
-  parse: (
-    input: string,
-    options?: PanelDayjsParseOptions,
-  ) => PanelDayjsInstance | null;
+  parse: (input: string, options?: PanelDayjsParseOptions) => PanelDayjsInstance | null
 
   /**
    * Parses input against a display pattern, falling back to informed guesses.
@@ -324,9 +314,9 @@ export interface PanelDayjsStaticExtensions {
    */
   interpret: (
     input: string,
-    format?: "date" | "time" | "datetime",
+    format?: 'date' | 'time' | 'datetime',
     pattern?: string,
-  ) => PanelDayjsInstance | null;
+  ) => PanelDayjsInstance | null
 
   /**
    * Parses an ISO string in one of the formats `toISO()` writes.
@@ -334,17 +324,14 @@ export interface PanelDayjsStaticExtensions {
    * @param type - Format to expect, else all three are tried
    * @returns Dayjs instance, or `null` if invalid
    */
-  iso: (
-    value: string,
-    type?: "date" | "time" | "datetime",
-  ) => PanelDayjsInstance | null;
+  iso: (value: string, type?: 'date' | 'time' | 'datetime') => PanelDayjsInstance | null
 
   /**
    * Creates a pattern analyzer for date/time formatting.
    *
    * @param pattern - Display pattern, e.g. `DD.MM.YYYY`. A missing pattern reads as an empty one.
    */
-  pattern: (pattern?: string | null) => PanelDayjsPattern;
+  pattern: (pattern?: string | null) => PanelDayjsPattern
 }
 
 /**
@@ -355,11 +342,11 @@ export interface PanelDayjsStaticExtensions {
  * @source panel/src/libraries/dayjs-locale.ts
  */
 export interface PanelDayjsLocaleMonths {
-  (dt: Dayjs, pattern: string): string;
+  (dt: Dayjs, pattern: string): string
   /** Month names as a full date uses them, January first. */
-  f: string[];
+  f: string[]
   /** Standalone month names, January first. */
-  s: string[];
+  s: string[]
 }
 
 /**
@@ -371,18 +358,16 @@ export interface PanelDayjsLocaleMonths {
  * @source panel/src/libraries/dayjs-locale.ts
  * @source dayjs/locale/types.d.ts
  */
-export interface PanelDayjsLocale extends Partial<
-  Omit<ILocale, "months" | "monthsShort">
-> {
-  name: string;
+export interface PanelDayjsLocale extends Partial<Omit<ILocale, 'months' | 'monthsShort'>> {
+  name: string
   /**
    * Returns the day period for a time, e.g. `午前` or `午後` for `ja`.
    *
    * @param isLowercase - Whether to return the period in lower case
    */
-  meridiem?: (hour: number, minute: number, isLowercase: boolean) => string;
-  months?: PanelDayjsLocaleMonths | string[];
-  monthsShort?: PanelDayjsLocaleMonths | string[];
+  meridiem?: (hour: number, minute: number, isLowercase: boolean) => string
+  months?: PanelDayjsLocaleMonths | string[]
+  monthsShort?: PanelDayjsLocaleMonths | string[]
 }
 
 /**
@@ -408,13 +393,13 @@ export interface PanelLibraryDayjs extends PanelDayjsStaticExtensions {
        * Registered locale name, such as `pt-br` – not a Kirby code like
        * `pt_BR`.
        */
-      locale?: string;
-      utc?: boolean;
+      locale?: string
+      utc?: boolean
     },
-  ): PanelDayjsInstance;
+  ): PanelDayjsInstance
 
   /** Registers a plugin once and returns the dayjs function for chaining. */
-  extend: <T = unknown>(plugin: PluginFunc<T>, option?: T) => PanelLibraryDayjs;
+  extend: <T = unknown>(plugin: PluginFunc<T>, option?: T) => PanelLibraryDayjs
 
   /**
    * Activates or registers a locale and returns the active locale name.
@@ -427,22 +412,18 @@ export interface PanelLibraryDayjs extends PanelDayjsStaticExtensions {
    * @param object - Locale data to register under `preset`
    * @param isLocal - Whether to return the locale without activating it
    */
-  locale: (
-    preset?: string | ILocale,
-    object?: Partial<ILocale>,
-    isLocal?: boolean,
-  ) => string;
+  locale: (preset?: string | ILocale, object?: Partial<ILocale>, isLocal?: boolean) => string
 
   /**
    * Loaded locales, keyed by locale name, e.g. `pt-br`; a name passed as a
    * string is lowercased.
    */
-  Ls: Record<string, PanelDayjsLocale>;
+  Ls: Record<string, PanelDayjsLocale>
 
-  isDayjs: (value: unknown) => value is PanelDayjsInstance;
+  isDayjs: (value: unknown) => value is PanelDayjsInstance
 
   /** Creates a dayjs instance from a Unix timestamp in seconds. */
-  unix: (t: number) => PanelDayjsInstance;
+  unix: (t: number) => PanelDayjsInstance
 }
 // #endregion
 
@@ -459,21 +440,21 @@ export interface PanelLibraryAutosize {
    *
    * @returns The input element(s)
    */
-  <T extends ArrayLike<Element> | Element>(element: T): T;
+  <T extends ArrayLike<Element> | Element>(element: T): T
 
   /**
    * Recomputes the height, e.g. after a script changed the value.
    *
    * @returns The input element(s)
    */
-  update: <T extends ArrayLike<Element> | Element>(element: T) => T;
+  update: <T extends ArrayLike<Element> | Element>(element: T) => T
 
   /**
    * Removes autosize behavior and restores the original textarea styling.
    *
    * @returns The input element(s)
    */
-  destroy: <T extends ArrayLike<Element> | Element>(element: T) => T;
+  destroy: <T extends ArrayLike<Element> | Element>(element: T) => T
 }
 // #endregion
 
@@ -493,10 +474,10 @@ export interface PanelLibraryAutosize {
  * @source panel/src/libraries/index.ts
  */
 export interface PanelLibrary {
-  autosize: PanelLibraryAutosize;
+  autosize: PanelLibraryAutosize
 
-  colors: PanelLibraryColors;
+  colors: PanelLibraryColors
 
-  dayjs: PanelLibraryDayjs;
+  dayjs: PanelLibraryDayjs
 }
 // #endregion

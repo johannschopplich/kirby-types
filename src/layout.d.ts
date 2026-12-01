@@ -1,4 +1,4 @@
-import type { KirbyBlock } from "./blocks.js";
+import type { KirbyBlock } from './blocks.js'
 
 /**
  * Column width as a fraction of the row, such as `"1/2"` for half. A
@@ -9,35 +9,35 @@ import type { KirbyBlock } from "./blocks.js";
  * @source panel/src/components/Layout/Grid.vue
  */
 export type KirbyLayoutColumnWidth =
-  | "1/1"
-  | "1/2"
-  | "1/3"
-  | "1/4"
-  | "1/6"
-  | "1/12"
-  | "2/2"
-  | "2/3"
-  | "2/4"
-  | "2/6"
-  | "2/12"
-  | "3/3"
-  | "3/4"
-  | "3/6"
-  | "3/12"
-  | "4/4"
-  | "4/6"
-  | "4/12"
-  | "5/6"
-  | "5/12"
-  | "6/6"
-  | "6/12"
-  | "7/12"
-  | "8/12"
-  | "9/12"
-  | "10/12"
-  | "11/12"
-  | "12/12"
-  | (string & {});
+  | '1/1'
+  | '1/2'
+  | '1/3'
+  | '1/4'
+  | '1/6'
+  | '1/12'
+  | '2/2'
+  | '2/3'
+  | '2/4'
+  | '2/6'
+  | '2/12'
+  | '3/3'
+  | '3/4'
+  | '3/6'
+  | '3/12'
+  | '4/4'
+  | '4/6'
+  | '4/12'
+  | '5/6'
+  | '5/12'
+  | '6/6'
+  | '6/12'
+  | '7/12'
+  | '8/12'
+  | '9/12'
+  | '10/12'
+  | '11/12'
+  | '12/12'
+  | (string & {})
 
 /**
  * Column of a layout row.
@@ -63,10 +63,10 @@ export type KirbyLayoutColumnWidth =
  */
 export interface KirbyLayoutColumn {
   /** UUID v4. */
-  id: string;
+  id: string
   /** `"1/1"` when unset. */
-  width: KirbyLayoutColumnWidth;
-  blocks: KirbyBlock[];
+  width: KirbyLayoutColumnWidth
+  blocks: KirbyBlock[]
 }
 
 /**
@@ -89,11 +89,11 @@ export interface KirbyLayoutColumn {
  */
 export interface KirbyLayout {
   /** UUID v4. */
-  id: string;
+  id: string
   /**
    * Values of the layout's settings fields; an empty array, not an object,
    * when there are none.
    */
-  attrs: Record<string, any>;
-  columns: KirbyLayoutColumn[];
+  attrs: Record<string, any>
+  columns: KirbyLayoutColumn[]
 }
