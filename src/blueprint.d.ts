@@ -209,6 +209,7 @@ export interface KirbyFieldsetTab {
  * @source src/Cms/Fieldset.php
  * @source panel/src/components/Forms/Blocks/Block.vue
  * @source panel/src/components/Forms/Blocks/Blocks.vue
+ * @source panel/src/components/Forms/Blocks/Elements/BlockTitle.vue
  * @source panel/src/components/Forms/Blocks/Types/Fields.vue
  */
 export interface KirbyFieldsetProps {
@@ -502,6 +503,7 @@ export interface KirbyModelImage {
  * stands in with the stored reference as `id` and `uuid`, plain-string
  * `text`, `info: null`, `link: false`, and empty `permissions`.
  *
+ * @source src/Form/Field/ModelPickerField.php
  * @source src/Panel/Ui/Item.php
  * @source src/Panel/Ui/Item/ModelItem.php
  * @source src/Panel/Ui/Item/ProtectedItem.php
@@ -655,6 +657,7 @@ export interface KirbyModelListFieldProps extends KirbyDisplayFieldProps {
  * Color option for the color field.
  *
  * @source src/Form/Field/ColorField.php
+ * @source src/Option/Option.php
  * @source src/Toolkit/HtmlString.php
  */
 export interface KirbyColorOption {
@@ -866,6 +869,7 @@ export interface KirbyBlocksFieldProps extends KirbyInputFieldProps {
  * @source src/Form/Mixin/EmptyState.php
  * @source src/Form/Mixin/Max.php
  * @source src/Form/Mixin/Min.php
+ * @source panel/src/components/Dialogs/Dialog.vue
  * @source panel/src/components/Forms/Layouts/LayoutColumn.vue
  * @source panel/src/components/Forms/Layouts/LayoutSelector.vue
  */
@@ -893,7 +897,7 @@ export interface KirbyLayoutFieldProps extends KirbyInputFieldProps {
   /** Size and column count of the layout selector. */
   selector?: {
     /** Dialog size, `medium` when omitted. */
-    size?: 'small' | 'medium' | 'large' | 'huge'
+    size?: 'small' | 'default' | 'medium' | 'large' | 'huge'
     /** Number of columns, `3` when omitted. */
     columns?: number
   }
@@ -1009,6 +1013,7 @@ export interface KirbyEntriesFieldProps extends KirbyInputFieldProps {
 /**
  * Stats report item for the stats field.
  *
+ * @source src/Panel/Ui/HasModals.php
  * @source src/Panel/Ui/Stat.php
  * @source panel/src/components/Layout/Stat.vue
  */
@@ -1016,10 +1021,10 @@ export interface KirbyStatsReport {
   label: string
   /** Report value, converted to a string. */
   value: string
-  /** Dialog path to open on click. */
-  dialog: string | null
-  /** Drawer path to open on click. */
-  drawer: string | null
+  /** Dialog to open on click: an endpoint path or options. */
+  dialog: string | Record<string, any> | null
+  /** Drawer to open on click: an endpoint path or options. */
+  drawer: string | Record<string, any> | null
   icon: string | null
   info: string | null
   /** Link URL, `null` when unset or unsafe. */
@@ -1068,6 +1073,15 @@ export interface KirbyInfoFieldProps extends KirbyDisplayFieldProps {
   /** Theme of the box, `info` when unset. */
   theme?: string
 }
+
+/**
+ * @source src/Form/Field/ButtonsField.php
+ */
+export interface KirbyButtonsFieldProps extends KirbyDisplayFieldProps {
+  type: 'buttons'
+  /** Props of each button. */
+  buttons: Record<string, any>[]
+}
 // #endregion
 
 // #region Union Types
@@ -1098,4 +1112,5 @@ export type KirbyAnyFieldProps =
   | KirbyStatsFieldProps
   | KirbyHeadlineFieldProps
   | KirbyInfoFieldProps
+  | KirbyButtonsFieldProps
 // #endregion
