@@ -154,6 +154,7 @@ export interface PanelApiLoginData {
  * @source src/Auth/Status.php
  * @source src/Auth/Auth.php
  * @source src/Auth/Method/PasswordMethod.php
+ * @source src/Auth/Challenges.php
  */
 export interface PanelApiAuth {
   /**
@@ -276,8 +277,11 @@ export interface PanelApiLanguageCreateData {
    * Kirby's own translation keys.
    */
   translations?: Record<string, any>
-  /** Custom URL for this language, absolute or relative to the site URL. */
-  url?: string
+  /**
+   * Custom URL for this language, absolute or relative to the site URL;
+   * `null` restores the default `/<code>` path.
+   */
+  url?: string | null
 }
 
 /**
@@ -293,6 +297,7 @@ export type PanelApiLanguage = Omit<PanelLanguageInfo, 'hasCustomDomain'>
  * @source config/api/routes.php
  * @source config/api/routes/languages.php
  * @source src/Cms/Language.php
+ * @source config/api/collections.php
  */
 export interface PanelApiLanguages {
   create: (data: PanelApiLanguageCreateData) => Promise<PanelApiLanguage>
@@ -340,6 +345,7 @@ export interface PanelApiPageCompact {
  * @source src/Cms/PageActions.php
  * @source src/Cms/ModelWithContent.php
  * @source src/Content/Translations.php
+ * @source src/Guards/PageValidators.php
  */
 export interface PanelApiPageCreateData {
   /** Page slug, derived from `content.title` when omitted. */
@@ -362,7 +368,11 @@ export interface PanelApiPageCreateData {
     /** Slug of the page in this language. */
     slug?: string
   }[]
-  /** Whether the page starts as a draft, `true` when omitted – `false` creates an unlisted page. */
+  /**
+   * Whether the page starts as a draft, `true` when omitted – `false` creates
+   * an unlisted page and rejects content that fails the blueprint's
+   * validation in any language.
+   */
   draft?: boolean
 }
 
@@ -682,11 +692,16 @@ export interface PanelApiSystem {
 /**
  * @source config/api/models/Translation.php
  * @source src/Cms/Translation.php
+ * @source src/Cms/AppTranslations.php
  */
 export interface PanelApiTranslation {
   author: string
-  /** Translation strings by key, the English strings filling the gaps. */
-  data: Record<string, string>
+  /**
+   * Translation strings by key, the English strings filling the gaps. A
+   * string a plugin adds, or a language variable with several values, may be
+   * an array.
+   */
+  data: Record<string, any>
   direction: 'ltr' | 'rtl'
   /** Translation code. */
   id: string

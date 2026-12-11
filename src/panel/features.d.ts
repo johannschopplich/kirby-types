@@ -510,8 +510,12 @@ export interface PanelSystem extends PanelState<PanelSystemDefaults>, PanelSyste
 export interface PanelTranslationDefaults {
   /** Translation code (e.g., `"en"`, `"de"`). */
   code: string
-  /** Translation strings by key. */
-  data: Record<string, string>
+  /**
+   * Translation strings by key, the English strings filling the gaps. A
+   * string a plugin adds, or a language variable with several values, may be
+   * an array.
+   */
+  data: Record<string, any>
   direction: 'ltr' | 'rtl'
   name: string
   /**
