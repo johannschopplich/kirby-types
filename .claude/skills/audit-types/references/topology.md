@@ -178,7 +178,7 @@ Field props as PHP sends them to the Panel: the field class's props are the shap
 
 ### `blueprint-fields`
 
-- **Symbols**: KirbyOption, KirbyFieldProps, KirbyFieldUploads, KirbyInputFieldProps, KirbyDisplayFieldProps, KirbyListFieldProps, KirbyTextFieldProps, KirbyTextareaFieldProps, KirbyNumberFieldProps, KirbyOptionsFieldProps, KirbyToggleFieldProps, KirbyDateFieldProps, KirbyColorOption, KirbyColorFieldProps, KirbyRangeFieldProps, KirbyTagsSearch, KirbyTagsFieldProps, KirbyLinkFieldProps, KirbyAnyFieldProps
+- **Symbols**: KirbyOption, KirbyFieldProps, KirbyFieldUploads, KirbyInputFieldProps, KirbyDisplayFieldProps, KirbyListFieldProps, KirbyTextFieldProps, KirbyTextareaFieldProps, KirbyNumberFieldProps, KirbyOptionsFieldProps, KirbyToggleFieldProps, KirbyDateFieldProps, KirbyColorOption, KirbyColorFieldProps, KirbyRangeFieldProps, KirbyTagsSearch, KirbyTagsFieldProps, KirbyLinkFieldProps, KirbyButtonsFieldProps, KirbyAnyFieldProps
 - **Modules**: `panel/src/components/Forms/Field/*`
 - **PHP**: `src/Form/{Field,Fields,FieldOptions}.php`, `src/Form/Field/*.php`, `src/Form/Mixin/*.php`, `src/Option/*.php`
 - **Watch**: `KirbyAnyFieldProps` unions every field props interface of the file: a props interface added or deleted moves it too.
