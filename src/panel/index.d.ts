@@ -1170,6 +1170,7 @@ export interface Panel {
  * @source src/Panel/Ui/Component.php
  * @source src/Panel/Ui/Button/LanguagesButton.php
  * @source panel/src/components/Navigation/Button.vue
+ * @source src/Panel/Ui/HasModals.php
  */
 export interface PanelViewPropsButton {
   component: string
@@ -1179,11 +1180,11 @@ export interface PanelViewPropsButton {
     class?: string
     /** Value of the button's `aria-current` attribute. */
     current?: string | boolean
-    /** Dialog endpoint to open on click. */
-    dialog?: string
+    /** Dialog to open on click: an endpoint path or options. */
+    dialog?: string | Record<string, any>
     disabled: boolean
-    /** Drawer endpoint to open on click. */
-    drawer?: string
+    /** Drawer to open on click: an endpoint path or options. */
+    drawer?: string | Record<string, any>
     /** Whether the button opens a dropdown. */
     dropdown?: boolean
     /** Whether another translation has unsaved changes. Present on the languages button. */
@@ -1283,6 +1284,7 @@ export interface PanelViewPropsTabColumn {
 /**
  * @source src/Blueprint/Tab.php
  * @source src/Blueprint/Tabs.php
+ * @source src/Blueprint/Normalizer.php
  */
 export interface PanelViewPropsTab {
   label: string
