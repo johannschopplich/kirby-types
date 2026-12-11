@@ -420,11 +420,13 @@ export interface PanelApiPages {
    */
   create: (parent: string | null, data: PanelApiPageCreateData) => Promise<any>
 
-  /**
-   * @param data - Delete options
-   * @param data.force - Force delete even if the page has children or drafts
-   */
-  delete: (id: string, data?: { force?: boolean }) => Promise<any>
+  delete: (
+    id: string,
+    data?: {
+      /** Whether to delete a page with children or drafts. */
+      force?: boolean
+    },
+  ) => Promise<any>
 
   /**
    * @param slug - New slug, or `null` to append the duplicate suffix to the current one
