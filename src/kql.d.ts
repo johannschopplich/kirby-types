@@ -111,9 +111,6 @@ interface KirbyQueryNestedRequest extends Omit<KirbyQueryRequest, 'query' | 'que
 }
 
 /**
- * KQL request: a {@link KirbyQuerySchema} with optional pagination, or a set
- * of named queries.
- *
  * @example
  * ```ts
  * // Paginated request for blog posts
@@ -160,8 +157,6 @@ export interface KirbyQueryRequest extends KirbyQuerySchema {
 }
 
 /**
- * KQL response, wrapped in a {@link KirbyApiResponse}.
- *
  * @typeParam T - Type of the result data
  * @typeParam Pagination - Whether `result` is `{ data, pagination }`
  *
@@ -219,11 +214,8 @@ export type KirbyQueryResponse<T = any, Pagination extends boolean = false> = Ki
           page: number
           /** Total number of pages; `0` for an empty result. */
           pages: number
-          /** Number of items skipped. */
           offset: number
-          /** Maximum items per page. */
           limit: number
-          /** Total number of items across all pages. */
           total: number
         }
       }

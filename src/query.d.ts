@@ -78,20 +78,13 @@ type CallableQueryRoot<R extends string = never> =
   | Exclude<KirbyQueryRoot, 'model' | 'item' | 'arrayItem' | 'structureItem' | 'block' | 'this'>
   | R
 
-/**
- * Dot notation query, such as `root.property.method`, `root?.property`, or
- * `root[key]`.
- * @internal
- */
+/** @internal */
 type DotNotationQuery<R extends string = never> =
   | `${AccessibleQueryRoot<R>}.${string}`
   | `${AccessibleQueryRoot<R>}?.${string}`
   | `${AccessibleQueryRoot<R>}[${string}`
 
-/**
- * Function notation query, such as `page(params)` or `page(params).chain`.
- * @internal
- */
+/** @internal */
 type FunctionNotationQuery<R extends string = never> = `${CallableQueryRoot<R>}(${string})${string}`
 
 /**
@@ -120,11 +113,7 @@ type QueryOperator =
   | '/'
   | '%'
 
-/**
- * Operator expression on a bare root, such as `root ?? fallback`,
- * `root ? a : b`, or `root && other`.
- * @internal
- */
+/** @internal */
 type OperatorQuery<R extends string = never> =
   | `${AccessibleQueryRoot<R>}${'' | ' '}${Exclude<QueryOperator, 'AND' | 'OR'>}${string}`
   | `${AccessibleQueryRoot<R>} ${'AND' | 'OR'} ${string}`
@@ -169,18 +158,12 @@ export type KirbyQueryChain<R extends string = never> =
   | OperatorQuery<R>
 
 /**
- * Kirby query string, checked against the known roots. It accepts:
- * - Bare roots (e.g., `"site"`, `"page"`)
- * - Property chains (e.g., `"page.children.listed"`)
- * - Method calls (e.g., `'page("home")'`, `'page.children.filterBy("status", "listed")'`)
- * - Complex mixed queries (e.g., `'page("blog").children.filterBy("featured", true).sortBy("date")'`).
- *
- * A query is a type error unless it starts with a known root, alone or followed
- * by `.`, `?.`, `[`, `(`, or an operator such as `??`, `?:`, `?`, `&&`, `==`,
- * or `+`; `AND` and `OR` take a space on each side. A single `!` may negate it,
- * as in `!page.isListed`. `collection`, `t`, and `qr` only work as calls;
- * `model`, `item`, `arrayItem`, `structureItem`, `block`, and `this` never take
- * `(`. The rest of the chain is not checked.
+ * Kirby query string: a type error unless it starts with a known root, alone
+ * or followed by `.`, `?.`, `[`, `(`, or an operator such as `??`, `?:`, `?`,
+ * `&&`, `==`, or `+`; `AND` and `OR` take a space on each side. A single `!`
+ * may negate it, as in `!page.isListed`. `collection`, `t`, and `qr` only work
+ * as calls; `model`, `item`, `arrayItem`, `structureItem`, `block`, and `this`
+ * never take `(`. The rest of the chain is not checked.
  *
  * @example
  * ```ts
@@ -216,8 +199,6 @@ export type KirbyQuery<R extends string = never> =
   | `!${KirbyQueryChain<R>}`
 
 /**
- * Parses a query segment as a property access or a method call.
- *
  * @example
  * ```ts
  * type Property = ParseQuerySegment<"children">;
@@ -241,8 +222,6 @@ type ParseQuerySegment<T extends string> = T extends `${infer Name}(${infer Para
     }
 
 /**
- * Recursively parses a chain of query segments separated by dots.
- *
  * @example
  * ```ts
  * type Chain = ParseQueryChain<"children.listed.first">;
@@ -260,13 +239,12 @@ type ParseQueryChain<T extends string> = T extends `${infer First}.${infer Rest}
   : [ParseQuerySegment<T>]
 
 /**
- * Parse result of a Kirby query string: its `root` (e.g., `site`, `page`,
- * `user`) and a `chain` of property accesses and method calls. The chain splits
- * at every dot, including dots inside method arguments; only a root call's
- * arguments stay whole, up to their first `).`. `?.` reads as `.` everywhere,
- * inside arguments too. A query that holds `[key]` access or an operator such
- * as `??`, `?:`, `==`, or `!` parses to `never` or to segments and params that
- * contain it.
+ * Parse result of a Kirby query string: its `root` and a `chain` of property
+ * accesses and method calls. The chain splits at every dot, including dots
+ * inside method arguments; only a root call's arguments stay whole, up to their
+ * first `).`. `?.` reads as `.` everywhere, inside arguments too. A query that
+ * holds `[key]` access or an operator such as `??`, `?:`, `==`, or `!` parses
+ * to `never` or to segments and params that contain it.
  *
  * @example
  * ```ts
@@ -308,23 +286,24 @@ type ParseQueryChain<T extends string> = T extends `${infer First}.${infer Rest}
  *
  * @source src/Query/Parser/Parser.php
  */
-export type ParseKirbyQuery<T extends string, R extends string = never> =
-  // Case 0: Null-safe access parses like a dot (e.g., `page?.title`).
-  T extends `${infer Head}?.${infer Tail}`
-    ? ParseKirbyQuery<`${Head}.${Tail}`, R>
-    : // Case 1: Bare root (e.g., `site`, `page`).
-      T extends AccessibleQueryRoot<R>
-      ? { root: T; chain: [] }
-      : // Case 2: Method call followed by a chain (e.g., `page("blog").children`).
-        T extends `${infer Root extends CallableQueryRoot<R>}(${infer Params}).${infer Chain}`
-        ? {
-            root: Root
-            chain: [ParseQuerySegment<`${Root}(${Params})`>, ...ParseQueryChain<Chain>]
-          }
-        : // Case 3: Method call only (e.g., `page("blog")`).
-          T extends `${infer Root extends CallableQueryRoot<R>}(${string})`
-          ? { root: Root; chain: [ParseQuerySegment<T>] }
-          : // Case 4: Dot notation (e.g., `page.children.listed`).
-            T extends `${infer Root extends AccessibleQueryRoot<R>}.${infer Chain}`
-            ? { root: Root; chain: ParseQueryChain<Chain> }
-            : never
+export type ParseKirbyQuery<
+  T extends string,
+  R extends string = never,
+> = T extends `${infer Head}?.${infer Tail}`
+  ? ParseKirbyQuery<`${Head}.${Tail}`, R>
+  : // Bare root (e.g., `site`, `page`).
+    T extends AccessibleQueryRoot<R>
+    ? { root: T; chain: [] }
+    : // Method call followed by a chain (e.g., `page("blog").children`).
+      T extends `${infer Root extends CallableQueryRoot<R>}(${infer Params}).${infer Chain}`
+      ? {
+          root: Root
+          chain: [ParseQuerySegment<`${Root}(${Params})`>, ...ParseQueryChain<Chain>]
+        }
+      : // Method call only (e.g., `page("blog")`).
+        T extends `${infer Root extends CallableQueryRoot<R>}(${string})`
+        ? { root: Root; chain: [ParseQuerySegment<T>] }
+        : // Dot notation (e.g., `page.children.listed`).
+          T extends `${infer Root extends AccessibleQueryRoot<R>}.${infer Chain}`
+          ? { root: Root; chain: ParseQueryChain<Chain> }
+          : never

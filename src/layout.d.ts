@@ -1,8 +1,8 @@
 import type { KirbyBlock } from './blocks.js'
 
 /**
- * Column width as a fraction of the row, such as `"1/2"` for half. A
- * blueprint's `layouts` may list any fraction, such as `"1/5"`.
+ * Column width as a fraction of the row. A blueprint's `layouts` may list any
+ * fraction, such as `"1/5"`.
  *
  * @source src/Cms/LayoutColumn.php
  * @source src/Form/Field/LayoutField.php
@@ -40,8 +40,6 @@ export type KirbyLayoutColumnWidth =
   | (string & {})
 
 /**
- * Column of a layout row.
- *
  * @example
  * ```ts
  * const column: KirbyLayoutColumn = {
@@ -70,7 +68,7 @@ export interface KirbyLayoutColumn {
 }
 
 /**
- * Row of a layout field, split into columns.
+ * Row of a layout field.
  *
  * @example
  * ```ts

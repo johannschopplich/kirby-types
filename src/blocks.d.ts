@@ -104,7 +104,6 @@ export interface KirbyDefaultBlocks {
     id?: string
   }
 
-  /** Kirby image file or external image URL, discriminated by `location`. */
   image:
     | {
         /** Internal Kirby image file. */
@@ -139,7 +138,6 @@ export interface KirbyDefaultBlocks {
   /** Horizontal divider with no content fields. */
   line: Record<string, never> | []
 
-  /** Bulleted or numbered list. */
   list: {
     text: string
   }
@@ -160,12 +158,11 @@ export interface KirbyDefaultBlocks {
    */
   table: Record<string, any>
 
-  /** Rich text from a WYSIWYG editor. */
+  /** Rich text. */
   text: {
     text: string
   }
 
-  /** Kirby video file or external video URL, discriminated by `location`. */
   video:
     | {
         /** External video source, `""` for pasted HTML, missing for parsed HTML. */
@@ -230,10 +227,6 @@ export interface KirbyBlock<
     ? KirbyDefaultBlocks[T]
     : Record<string, any>,
 > {
-  /**
-   * Content fields: `U` if given, else the default content of `T`, else any
-   * fields.
-   */
   content: U
   /** UUID v4. */
   id: string
