@@ -25,6 +25,7 @@ import type { HtmlString } from './index.js'
  * Interval timer behind the notification auto-close.
  *
  * @source panel/src/helpers/timer.ts
+ * @source panel/src/panel/notification.ts
  */
 export interface PanelTimer {
   readonly isRunning: boolean
@@ -690,16 +691,17 @@ export interface PanelDialogDefaults extends PanelModalDefaults {}
  *
  * @source panel/src/panel/dialog.ts
  * @source panel/src/panel/modal.ts
+ * @source panel/src/panel/feature.ts
  * @source panel/src/helpers/history.ts
  * @source src/Panel/Response/DialogResponse.php
  */
 export interface PanelDialog extends PanelModal<PanelDialogDefaults> {
   /**
-   * Opens a dialog by path, `URL`, or state object. A string path loads from
-   * `/dialogs/`; an object with `component` and `props` opens inline. An
-   * object with `url` loads that path and passes its other keys as options
-   * in place of `options`. `replace: true` on a state object swaps the
-   * current dialog in the history instead of stacking on top of it.
+   * Opens a dialog by path, `URL`, or state object and focuses it. A string
+   * path loads from `/dialogs/`; an object with `component` and `props`
+   * opens inline. An object with `url` loads that path and passes its other
+   * keys as options in place of `options`. `replace: true` on a state object
+   * swaps the current dialog in the history instead of stacking on top of it.
    */
   open: (
     dialog: string | URL | (Partial<PanelDialogDefaults> & { url?: string; replace?: boolean }),
@@ -720,6 +722,7 @@ export interface PanelDrawerDefaults extends PanelModalDefaults {}
  *
  * @source panel/src/panel/drawer.ts
  * @source panel/src/panel/modal.ts
+ * @source panel/src/panel/feature.ts
  * @source panel/src/helpers/history.ts
  * @source src/Panel/Response/DrawerResponse.php
  */
@@ -808,7 +811,10 @@ export interface PanelDropdownOption {
 
   disabled?: boolean
 
-  /** Value of the `aria-current` attribute, for active-state styling. */
+  /**
+   * Value of the `aria-current` attribute; `true` marks the option as selected
+   * with a check mark.
+   */
   current?: boolean | string
 
   /**
@@ -909,6 +915,8 @@ export interface PanelDropdown extends PanelFeature<PanelFeatureDefaults> {
  * @source panel/src/panel/content.ts
  * @source src/Panel/State.php
  * @source src/Panel/Controller/View/ModelViewController.php
+ * @source src/Panel/Model.php
+ * @source src/Panel/Page.php
  */
 export interface PanelContentEnv {
   /** Panel path of the model, such as `/pages/blog+post`. */
@@ -1228,6 +1236,7 @@ export interface PanelSearchResponse {
  * Search dialog and the queries behind it.
  *
  * @source panel/src/panel/search.ts
+ * @source panel/src/panel/menu.ts
  */
 export interface PanelSearcher {
   /**
@@ -1266,8 +1275,7 @@ export interface PanelSearcher {
 // #region Upload
 
 /**
- * Server-side file model to replace, as opposed to a queued
- * `PanelUploadFile`.
+ * File, such as an item of a files field or the file view's model.
  *
  * @source panel/src/panel/upload.ts
  * @source panel/src/components/Dialogs/UploadReplaceDialog.vue
@@ -1412,7 +1420,9 @@ export interface PanelUpload
   readonly completed: any[]
 
   /**
-   * Shows a success notification and emits `model.update` on `panel.events`.
+   * Shows a success notification and emits `model.update` on `panel.events`
+   * with the replaced file's `link` as `path`; `path` is `undefined` for a
+   * plain upload.
    */
   announce: () => void
 
