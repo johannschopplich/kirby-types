@@ -34,20 +34,25 @@ import type { KirbyQuery } from './query.js'
  * @source extensions/api.php
  * @source src/Kql/Interceptor.php
  * @source src/Kql/Kql.php
+ * @source src/Kql/Query.php
  */
 export interface KirbyQuerySchema {
   /**
    * Query whose result the selection applies to, `site` when omitted. Over the
    * KQL API, a page or file query starts at a call, such as `page("about")`. A
    * query that finds nothing, such as a missing page, gives a `null` result.
+   * Unless the `kql.auth` option is `false`, a model the user may not access
+   * gives `null` too, and a collection holds only the entries the user may
+   * list.
    */
   query?: KirbyQuery
   /**
    * Field names as an array or a comma-separated string, `"?"` for help on the
    * result, or an object that maps each key to `true`, `false` (skip), a query
    * string, or a nested query. Without it, an object result comes with its
-   * default keys. On an array result, a comma-separated string fails and each
-   * key takes the array's value as-is.
+   * default keys and a collection result as the collection renders itself,
+   * such as a list of page ids. On an array result, a comma-separated string
+   * fails and each key takes the array's value as-is.
    */
   select?: string | string[] | Record<string, string | boolean | KirbyQueryNestedRequest>
 }
@@ -60,10 +65,12 @@ export interface KirbyQuerySchema {
  * @source src/Kql/Interceptors/Blueprint/Blueprint.php
  * @source src/Kql/Interceptors/Content/Content.php
  * @source src/Kql/Interceptors/Content/Field.php
+ * @source src/Kql/Interceptors/Cms/Language.php
  * @source src/Kql/Interceptors/Cms/Layout.php
  * @source src/Kql/Interceptors/Cms/LayoutColumn.php
  * @source src/Kql/Interceptors/Content/Lock.php
  * @source src/Kql/Interceptors/Toolkit/Obj.php
+ * @source src/Kql/Interceptors/Cms/Pagination.php
  * @source src/Kql/Interceptors/Panel/Model.php
  * @source src/Kql/Interceptors/Cms/Role.php
  * @source src/Kql/Interceptors/Cms/Translation.php
@@ -74,10 +81,12 @@ type KirbyQueryObjectAlias =
   | 'blueprint'
   | 'content'
   | 'field'
+  | 'language'
   | 'layout'
   | 'layoutColumn'
   | 'lock'
   | 'obj'
+  | 'pagination'
   | 'panel'
   | 'role'
   | 'translation'
@@ -131,9 +140,10 @@ export interface KirbyQueryRequest extends KirbyQuerySchema {
    */
   queries?: Record<string, KirbyQuery | KirbyQueryRequest> | (KirbyQuery | KirbyQueryRequest)[]
   /**
-   * Pagination of a collection result. Applies only when `query` and `select`
-   * are set and the query returns a collection; the result is then
-   * `{ data, pagination }`. An empty object leaves the result unpaginated.
+   * Pagination of a collection result; the result is then
+   * `{ data, pagination }`. A collection already paginated comes that way
+   * without it. An empty object leaves the result unpaginated. A nested request
+   * applies it only with its own `query`.
    */
   pagination?: {
     /**
