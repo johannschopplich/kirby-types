@@ -2,14 +2,14 @@
  * Types for custom textarea toolbar buttons.
  */
 
+import type { ComponentPublicInstance } from 'vue'
 import type { KirbyFieldUploads } from '../blueprint.js'
 import type { PanelDropdownOption, PanelGlobalProperties } from './index.js'
 
 // #region Textarea Toolbar Context
 
 /**
- * The toolbar component context available as `this` in button click handlers.
- * The Panel's global properties, such as `$panel` and `$helper`, are available too.
+ * The toolbar component instance available as `this` in button click handlers.
  *
  * @unstable
  *
@@ -20,10 +20,11 @@ import type { PanelDropdownOption, PanelGlobalProperties } from './index.js'
  * @source src/Form/Field/TextareaField.php
  * @source src/Form/Mixin/Upload.php
  */
-export interface TextareaToolbarContext extends PanelGlobalProperties {
+export interface TextareaToolbarContext
+  extends PanelGlobalProperties, Omit<ComponentPublicInstance, keyof PanelGlobalProperties> {
   /**
    * Runs a command on the textarea:
-   * - `"dialog"`: Opens the toolbar dialog of the given name, such as `"link"`, `"email"`, or a plugin's `k-toolbar-<name>-dialog`. The dialog gets the selection as its `value` prop, `{ href, title }` – `href` is `null` unless the selection is a link – and the text it emits with `submit` replaces the selection.
+   * - `"dialog"`: Opens the toolbar dialog of the given name, such as `"link"`, `"email"`, or a plugin's `k-toolbar-<name>-dialog`. The dialog gets the selection as its `value` prop, `{ href, title }`: `href` is `null` unless the selection is a link, and `title` is the link text or the selection, `null` when the selection is empty or a link has no text. The text the dialog emits with `submit` replaces the selection.
    * - `"insert"`: Replaces the current selection with the given text, or with the return value of an `(input, selection)` callback.
    * - `"prepend"`: Prepends the given text and a space to the current selection.
    * - `"toggle"`: Toggles wrapping of the current selection in the given `before` text and the optional `after` text, `before` when omitted.
@@ -74,7 +75,7 @@ export interface TextareaToolbarContext extends PanelGlobalProperties {
    * button, with its `click` bound to the toolbar. A listed name without a
    * built-in or registered button is left out.
    */
-  layout: (TextareaButton | '|')[]
+  layout: ((Omit<TextareaButton, 'click'> & { click: () => void }) | '|')[]
 
   /**
    * Built-in buttons by name, such as `bold` or `link`. A plugin button
@@ -177,11 +178,13 @@ export interface TextareaButton {
   key?: (event: KeyboardEvent) => void
 
   /**
-   * Dropdown menu items, or the path of a Panel dropdown route that returns
-   * them. A `"-"` entry renders a separator.
+   * Dropdown menu items, the path of a Panel dropdown route that returns
+   * them, or a callback that passes them to `ready`. A `"-"` entry renders a
+   * separator.
    *
    * If non-empty, clicking the button opens the dropdown instead of running
-   * `click`. The `shortcut` still runs `click`.
+   * `click`. The `shortcut` still runs `click`. A callback must declare its
+   * `ready` parameter, or the button runs `click` instead.
    *
    * An item's `click` cannot reach `command()`: neither its `this` nor a
    * `textareaButtons` entry has the toolbar. To react to an item elsewhere,
@@ -204,7 +207,10 @@ export interface TextareaButton {
    * ]
    * ```
    */
-  dropdown?: (PanelDropdownOption | '-')[] | string
+  dropdown?:
+    | (PanelDropdownOption | '-')[]
+    | string
+    | ((ready: (items: (PanelDropdownOption | '-')[]) => void) => void)
 
   /** Visibility condition – the button is hidden when `false`. */
   when?: boolean
