@@ -79,6 +79,7 @@ type StoredToggle = boolean | 'true' | 'false'
  * @source src/Form/Field/ModelPickerField.php
  * @source src/Form/Field/OptionField.php
  * @source src/Form/Field/ToggleField.php
+ * @source src/Form/Fields.php
  * @source src/Parsley/Schema/Blocks.php
  */
 export interface KirbyDefaultBlocks {
@@ -218,6 +219,7 @@ export interface KirbyDefaultBlocks {
  * ```
  *
  * @source src/Cms/Block.php
+ * @source src/Cms/Blocks.php
  * @source src/Cms/Item.php
  * @source src/Content/Content.php
  * @source src/Content/FieldMethods.php
