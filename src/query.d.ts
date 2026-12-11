@@ -126,7 +126,8 @@ type QueryOperator =
  * @internal
  */
 type OperatorQuery<R extends string = never> =
-  `${AccessibleQueryRoot<R>} ${QueryOperator} ${string}`
+  | `${AccessibleQueryRoot<R>}${'' | ' '}${Exclude<QueryOperator, 'AND' | 'OR'>}${string}`
+  | `${AccessibleQueryRoot<R>} ${'AND' | 'OR'} ${string}`
 
 /**
  * Query that starts with a root and continues with property access, method
@@ -175,11 +176,11 @@ export type KirbyQueryChain<R extends string = never> =
  * - Complex mixed queries (e.g., `'page("blog").children.filterBy("featured", true).sortBy("date")'`).
  *
  * A query is a type error unless it starts with a known root, alone or followed
- * by `.`, `?.`, `[`, `(`, or a spaced operator such as `??`, `?:`, `?`, `&&`,
- * `==`, or `+` – `page??fallback` fails. A single `!` may negate it, as in
- * `!page.isListed`. `collection`, `t`, and `qr` only work as calls; `model`,
- * `item`, `arrayItem`, `structureItem`, `block`, and `this` never take `(`.
- * The rest of the chain is not checked.
+ * by `.`, `?.`, `[`, `(`, or an operator such as `??`, `?:`, `?`, `&&`, `==`,
+ * or `+`; `AND` and `OR` take a space on each side. A single `!` may negate it,
+ * as in `!page.isListed`. `collection`, `t`, and `qr` only work as calls;
+ * `model`, `item`, `arrayItem`, `structureItem`, `block`, and `this` never take
+ * `(`. The rest of the chain is not checked.
  *
  * @example
  * ```ts
@@ -211,7 +212,8 @@ export type KirbyQueryChain<R extends string = never> =
 export type KirbyQuery<R extends string = never> =
   | AccessibleQueryRoot<R>
   | `!${AccessibleQueryRoot<R>}`
-  | (string extends KirbyQueryChain<R> ? never : KirbyQueryChain<R> | `!${KirbyQueryChain<R>}`)
+  | KirbyQueryChain<R>
+  | `!${KirbyQueryChain<R>}`
 
 /**
  * Parses a query segment as a property access or a method call.

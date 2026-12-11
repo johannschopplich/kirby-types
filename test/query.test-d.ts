@@ -29,6 +29,8 @@ expectAssignable<KirbyQuery>('this["my-key"]')
 
 // Operators
 expectAssignable<KirbyQuery>('page ?? site')
+expectAssignable<KirbyQuery>('page??site')
+expectNotAssignable<KirbyQuery>('pageORsite')
 
 // Negation
 expectAssignable<KirbyQuery>('!page.isListed')
