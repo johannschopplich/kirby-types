@@ -168,7 +168,7 @@ export interface PanelHelpersWriter {
   ) => Record<string, T>
 
   /** Keeps the node instances whose schema sets `inline: true`. */
-  keepInlineNodes: <T extends { schema: { inline?: boolean } }>(nodes: T[]) => T[]
+  keepInlineNodes: <T extends { schema?: { inline?: boolean } }>(nodes: T[]) => T[]
 }
 // #endregion
 
@@ -239,11 +239,12 @@ export interface PanelHelpersString {
    *
    * @param html - HTML to sanitize; a falsy value returns `""`
    * @param options - Allowed marks and nodes
-   * @param options.marks - Allowed marks; omitted or `null`, `bold`, `code`,
-   *   `italic`, `link`, `strike`, `sub`, `sup`, and `underline`
-   * @param options.nodes - Allowed nodes; omitted or `null`, inline content
-   *   only, which flattens block structure. `doc`, `text`, and `paragraph`
-   *   are always installed.
+   * @param options.marks - Allowed marks; `null` counts as omitted (default:
+   *   `bold`, `code`, `italic`, `link`, `strike`, `sub`, `sup`, and
+   *   `underline`)
+   * @param options.nodes - Allowed nodes; `null` counts as omitted (default:
+   *   inline content only, which flattens block structure). `doc`, `text`,
+   *   and `paragraph` are always installed.
    */
   sanitizeHTML: (
     html: unknown,
@@ -257,7 +258,9 @@ export interface PanelHelpersString {
    * Converts string to ASCII slug. Leading and trailing characters outside
    * `a-z0-9` are always trimmed, whatever `allowed` and `separator` permit.
    *
-   * @param rules - Language/ASCII conversion rules
+   * @param rules - Character maps, such as
+   *   `[panel.language.rules, panel.system.ascii]`; `panel.system.slugs` takes
+   *   the place of empty language rules.
    * @param allowed - Body of a regex character class, matched
    *   case-insensitively (default: `"a-z0-9"`)
    * @param separator - Separator character (default: `"-"`)
@@ -1008,7 +1011,9 @@ export interface PanelHelpers {
    * Converts string to ASCII slug. Leading and trailing characters outside
    * `a-z0-9` are always trimmed, whatever `allowed` and `separator` permit.
    *
-   * @param rules - Language/ASCII conversion rules
+   * @param rules - Character maps, such as
+   *   `[panel.language.rules, panel.system.ascii]`; `panel.system.slugs` takes
+   *   the place of empty language rules.
    * @param allowed - Body of a regex character class, matched
    *   case-insensitively (default: `"a-z0-9"`)
    * @param separator - Separator character (default: `"-"`)
