@@ -419,7 +419,8 @@ export interface PanelModal<TDefaults extends PanelModalDefaults = PanelModalDef
    * the view. A registered `success` listener replaces all of this.
    *
    * @param success - Success response object or message string
-   * @returns The `success` listener's result if one is registered, `undefined` for a string message, otherwise the given response
+   * @returns The `success` listener's result if one is registered, otherwise
+   *   the response, a string message wrapped as `{ message }`
    */
   success: (success: PanelModalSubmitResponse | string) => any
 }
