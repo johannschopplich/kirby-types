@@ -18,7 +18,6 @@
  * };
  * ```
  *
- * @source config/api/routes/kql.php
  * @source src/Api/Api.php
  * @source src/Api/Collection.php
  * @source src/Api/Model.php
