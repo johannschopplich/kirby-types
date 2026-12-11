@@ -274,7 +274,6 @@ expectAssignable<PanelApi['auth']>({
   verifyCode: async () => ({ code: 200, status: 'ok', user: {} }),
 })
 
-// Plugin-author surface on the Panel
 expectType<void>(panel.events.on('view.open', () => {}))
 expectType<void>(panel.events.emit('view.open', { id: 'home' }))
 expectType<void>(panel.events.off('view.open'))
@@ -308,7 +307,6 @@ expectType<string | undefined>(model.id)
 expectType<string | undefined>(model.title)
 expectType<Record<string, any>>(model.content)
 
-// Generic content
 interface ArticleContent {
   text: string
   author: string

@@ -43,7 +43,6 @@ expectAssignable<KirbyBlock<'heading'>>({
   type: 'heading',
 })
 
-// Image: internal (kirby)
 expectAssignable<KirbyBlock<'image'>>({
   content: {
     location: 'kirby',
@@ -59,7 +58,6 @@ expectAssignable<KirbyBlock<'image'>>({
   type: 'image',
 })
 
-// Image: external (web)
 expectAssignable<KirbyBlock<'image'>>({
   content: {
     location: 'web',
@@ -97,7 +95,6 @@ expectAssignable<KirbyBlock<'quote'>>({
   type: 'quote',
 })
 
-// Quote: citation is `null` for HTML parsed without a footer
 expectAssignable<KirbyBlock<'quote'>>({
   content: { text: 'An anonymous quote.', citation: null },
   id: 'quote-2',
@@ -105,7 +102,6 @@ expectAssignable<KirbyBlock<'quote'>>({
   type: 'quote',
 })
 
-// Video: external (web)
 expectAssignable<KirbyBlock<'video'>>({
   content: {
     location: 'web',
@@ -117,7 +113,6 @@ expectAssignable<KirbyBlock<'video'>>({
   type: 'video',
 })
 
-// Video: internal (kirby)
 expectAssignable<KirbyBlock<'video'>>({
   content: {
     location: 'kirby',
@@ -173,13 +168,10 @@ expectType<{ code: string; language: KirbyCodeLanguage | '' | (string & {}) }>(
 expectType<{ text: string }>({} as KirbyBlock<'text'>['content'])
 expectType<{ videoId: number }>({} as KirbyBlock<'video', { videoId: number }>['content'])
 
-// Custom block type without a content shape takes any fields.
 expectType<Record<string, any>>({} as KirbyBlock<'unknownType'>['content'])
 
-// Without type arguments, any block
 expectAssignable<KirbyBlock>({} as KirbyBlock<'hero', { title: string }>)
 
-// Checking `type` narrows a default block's content.
 const defaultBlock = {} as KirbyDefaultBlock
 if (defaultBlock.type === 'heading') expectType<KirbyDefaultBlocks['heading']>(defaultBlock.content)
 // #endregion
@@ -189,14 +181,14 @@ if (defaultBlock.type === 'heading') expectType<KirbyDefaultBlocks['heading']>(d
 // #region Wrong Content Types
 
 expectNotAssignable<KirbyBlock<'code'>>({
-  content: { text: 'wrong content' }, // Should be { code: string; language: string }
+  content: { text: 'wrong content' },
   id: '1',
   isHidden: false,
   type: 'code',
 })
 
 expectNotAssignable<KirbyBlock<'gallery'>>({
-  content: { videos: ['video.mp4'] }, // Should be { images: string[] }
+  content: { videos: ['video.mp4'] },
   id: '1',
   isHidden: false,
   type: 'gallery',
@@ -207,7 +199,6 @@ expectNotAssignable<KirbyBlock<'gallery'>>({
 
 expectNotAssignable<KirbyBlock<'text'>>({
   content: { text: 'Hello' },
-  // Missing id, isHidden, type
 })
 // #endregion
 
@@ -217,7 +208,7 @@ expectNotAssignable<KirbyBlock<'text'>>({
   content: { text: 'Hello' },
   id: '1',
   isHidden: false,
-  type: 'wrong', // Should be "text"
+  type: 'wrong',
 })
 // #endregion
 

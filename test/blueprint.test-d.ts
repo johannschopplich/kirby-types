@@ -79,7 +79,6 @@ expectAssignable<KirbyFieldProps>({
   width: '1/1',
 })
 
-// Hidden field, which sends neither input nor layout props
 expectAssignable<KirbyFieldProps>({
   hidden: true,
   name: 'id',
@@ -127,7 +126,6 @@ expectAssignable<KirbyTextareaFieldProps>({
   width: '1/2',
 })
 
-// All text-like types
 expectType<'text' | 'slug' | 'url' | 'email' | 'tel' | 'password'>(
   {} as KirbyTextFieldProps['type'],
 )
@@ -201,7 +199,6 @@ expectAssignable<KirbyOptionsFieldProps>({
   width: '1/1',
 })
 
-// All options types
 expectType<'select' | 'radio' | 'checkboxes' | 'toggles'>({} as KirbyOptionsFieldProps['type'])
 // #endregion
 
@@ -620,7 +617,7 @@ expectAssignable<KirbyFieldsetGroup>({
 
 // #region Negative Tests
 
-// Missing required base props
+// Missing required base props.
 expectNotAssignable<KirbyFieldProps>({
   name: 'title',
   type: 'text',
@@ -628,7 +625,7 @@ expectNotAssignable<KirbyFieldProps>({
 
 expectAssignable<KirbyFieldProps['help']>({} as HtmlString)
 
-// Input field without its label
+// Input field without its label.
 expectNotAssignable<KirbyToggleFieldProps>({
   autofocus: false,
   disabled: false,
@@ -641,7 +638,7 @@ expectNotAssignable<KirbyToggleFieldProps>({
   width: '1/4',
 })
 
-// Wrong type literal
+// Wrong type literal.
 expectNotAssignable<KirbyTextFieldProps>({
   autofocus: false,
   counter: true,
@@ -659,12 +656,12 @@ expectNotAssignable<KirbyTextFieldProps>({
   width: '1/1',
 })
 
-// Invalid font value
+// Invalid font value.
 expectNotAssignable<KirbyTextFieldProps>({
   autofocus: false,
   counter: true,
   disabled: false,
-  font: 'comic-sans', // Should be sans-serif or monospace
+  font: 'comic-sans',
   hidden: false,
   label: 'Title',
   name: 'title',

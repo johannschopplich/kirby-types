@@ -4,7 +4,6 @@ import { expectAssignable, expectNotAssignable, expectType } from 'tsd'
 
 // #region Query Validation
 
-// Bare roots
 expectAssignable<KirbyQuery>('site')
 expectAssignable<KirbyQuery>('page')
 expectAssignable<KirbyQuery>('user')
@@ -17,7 +16,6 @@ expectAssignable<KirbyQuery>('arrayItem')
 expectAssignable<KirbyQuery>('structureItem')
 expectAssignable<KirbyQuery>('block')
 
-// Dot notation
 expectAssignable<KirbyQuery>('site.title')
 expectAssignable<KirbyQuery>('page.slug')
 expectAssignable<KirbyQuery>('user.email')
@@ -27,20 +25,16 @@ expectAssignable<KirbyQuery>('page?.title')
 expectAssignable<KirbyQuery>('page["my-key"]')
 expectAssignable<KirbyQuery>('this["my-key"]')
 
-// Operators
 expectAssignable<KirbyQuery>('page ?? site')
 expectAssignable<KirbyQuery>('page??site')
 expectNotAssignable<KirbyQuery>('pageORsite')
 
-// Negation
 expectAssignable<KirbyQuery>('!page.isListed')
 
-// Function calls
 expectAssignable<KirbyQuery>('page("notes")')
 expectAssignable<KirbyQuery>('user("admin")')
 expectAssignable<KirbyQuery>('file("image.jpg")')
 
-// Complex chains
 expectAssignable<KirbyQuery>('site.children.listed().sortBy("date", "desc")')
 expectAssignable<KirbyQuery>('page.images.template("gallery").first()')
 expectAssignable<KirbyQuery>('collection("articles").filterBy("status", "published")')
@@ -49,7 +43,6 @@ expectAssignable<KirbyQuery>(
   'page("blog").children.filterBy("status", "published").sortBy("date").limit(10)',
 )
 
-// Custom roots
 expectAssignable<KirbyQuery<'customModel'>>('customModel')
 expectAssignable<KirbyQuery<'customModel'>>('customModel.cover')
 expectAssignable<KirbyQuery<'product' | 'category'>>('product.price')
@@ -80,7 +73,6 @@ expectType<{
 
 expectType<{ root: 'customModel'; chain: [] }>({} as ParseKirbyQuery<'customModel', 'customModel'>)
 
-// Invalid queries return never
 expectType<never>({} as ParseKirbyQuery<'unknown'>)
 expectType<never>({} as ParseKirbyQuery<'model("x")'>)
 // #endregion
@@ -89,11 +81,11 @@ expectType<never>({} as ParseKirbyQuery<'model("x")'>)
 
 expectNotAssignable<KirbyQuery>('unknown')
 expectNotAssignable<KirbyQuery>('invalidModel')
-expectNotAssignable<KirbyQuery>('Site') // Case sensitive
-expectNotAssignable<KirbyQuery>('') // Empty string
+expectNotAssignable<KirbyQuery>('Site') // Case-sensitive.
+expectNotAssignable<KirbyQuery>('')
 expectNotAssignable<KirbyQuery>('content')
-expectNotAssignable<KirbyQuery>('model("x")') // Not callable
-expectNotAssignable<KirbyQuery>('collection') // Only works as a call
+expectNotAssignable<KirbyQuery>('model("x")') // Not callable.
+expectNotAssignable<KirbyQuery>('collection') // Only works as a call.
 expectNotAssignable<KirbyQuery>('t.foo')
 expectNotAssignable<KirbyQuery>('!unknown.isListed')
 expectNotAssignable<KirbyQuery<'customModel'>>('otherModel')

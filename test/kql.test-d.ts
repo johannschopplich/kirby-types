@@ -19,7 +19,6 @@ expectAssignable<KirbyQueryRequest>({
   select: ['id', 'title', 'slug', 'content'],
 })
 
-// Nested queries
 expectAssignable<KirbyQueryRequest>({
   query: 'site',
   select: {
@@ -30,25 +29,22 @@ expectAssignable<KirbyQueryRequest>({
   },
 })
 
-// Nested query starting at a KQL object alias
+// Nested query starting at a KQL object alias.
 expectAssignable<KirbyQueryRequest>({
   query: 'page("home").layouts',
   select: { columns: { query: 'layout.columns', select: ['width'] } },
 })
 
-// Pagination
 expectAssignable<KirbyQueryRequest>({
   query: 'site.children',
   select: { id: true, title: true },
   pagination: { limit: 10, page: 1 },
 })
 
-// Named queries
 expectAssignable<KirbyQueryRequest>({
   queries: { site: 'site', about: 'page("about")' },
 })
 
-// Response
 expectAssignable<KirbyQueryResponse<KirbySite>>({
   code: 200,
   status: 'ok',
@@ -76,7 +72,7 @@ expectNotAssignable<KirbyQueryRequest>({
   query: 'site',
   select: {
     children: {
-      query: 'some.children', // Invalid query root
+      query: 'some.children', // Invalid query root.
       select: { id: true },
     },
   },
@@ -103,7 +99,7 @@ expectNotAssignable<KirbyQueryRequest>({
   select: {
     children: {
       query: 'site.children',
-      select: { id: null }, // null is not allowed
+      select: { id: null }, // `null` is not allowed.
     },
   },
 } as const)

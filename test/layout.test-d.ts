@@ -35,7 +35,6 @@ expectAssignable<KirbyLayoutColumn>({
   ],
 })
 
-// Default blocks fit a column too.
 expectAssignable<KirbyLayoutColumn['blocks']>([{} as KirbyBlock<'text'>])
 
 expectAssignable<KirbyLayout>({
@@ -44,7 +43,6 @@ expectAssignable<KirbyLayout>({
   columns: [{ id: 'col-1', width: '1/1', blocks: [] }],
 })
 
-// Kirby returns [] when no attrs.
 expectAssignable<KirbyLayout>({
   id: 'layout-2',
   attrs: [],

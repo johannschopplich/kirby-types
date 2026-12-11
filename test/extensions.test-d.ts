@@ -1,4 +1,4 @@
-// Tests representative plugin-author types (writer + textarea + plugin extensions) – not exhaustive.
+// Tests representative plugin-author types – not exhaustive.
 import type { Node as ProseMirrorNode } from 'prosemirror-model'
 import type { EditorView } from 'prosemirror-view'
 import type { ComponentPublicInstance } from 'vue'
@@ -43,7 +43,6 @@ expectAssignable<WriterToolbarButton>({
 
 // #region Writer Generic Extension
 
-// Minimal
 expectAssignable<WriterExtension>({
   name: 'history',
   type: 'extension',
@@ -61,7 +60,6 @@ expectNotAssignable<WriterExtension>({
   init() {},
 })
 
-// With commands
 expectAssignable<WriterExtension>({
   name: 'history',
   defaults: {
@@ -87,7 +85,6 @@ expectAssignable<WriterExtension>({
   },
 })
 
-// Generic extension with custom keyboard shortcuts (like Keys)
 expectAssignable<WriterExtension>({
   name: 'customKeys',
   bindEditor() {},
@@ -98,7 +95,6 @@ expectAssignable<WriterExtension>({
   keys() {
     return {
       'Ctrl-s': () => {
-        // Custom save handler
         return true
       },
     }
@@ -108,7 +104,6 @@ expectAssignable<WriterExtension>({
 
 // #region Writer Mark Extension
 
-// Minimal
 expectAssignable<WriterMarkExtension>({
   schema: {
     parseDOM: [{ tag: 'mark' }],
@@ -116,7 +111,6 @@ expectAssignable<WriterMarkExtension>({
   },
 })
 
-// Full (like Bold)
 expectAssignable<WriterMarkExtension>({
   button: {
     icon: 'bold',
@@ -154,7 +148,6 @@ expectAssignable<WriterMarkExtension>({
   },
 })
 
-// With multiple commands
 expectAssignable<WriterMarkExtension>({
   button: { icon: 'url', label: 'Link' },
   schema: {
@@ -170,7 +163,6 @@ expectAssignable<WriterMarkExtension>({
   },
 })
 
-// With multiple buttons
 expectAssignable<WriterMarkExtension>({
   button: [
     { id: 'h1', icon: 'h1', label: 'Heading 1' },
@@ -185,7 +177,6 @@ expectAssignable<WriterMarkExtension>({
 
 // #region Writer Node Extension
 
-// Minimal
 expectAssignable<WriterNodeExtension>({
   schema: {
     content: 'block+',
@@ -195,7 +186,6 @@ expectAssignable<WriterNodeExtension>({
   },
 })
 
-// Full (like Heading)
 expectAssignable<WriterNodeExtension>({
   button: [
     { id: 'h1', icon: 'h1', label: 'H1', attrs: { level: 1 } },
@@ -417,10 +407,8 @@ expectType<Record<string, WriterNodeExtension>>(panel.plugins.writerNodes)
 
 // #region Negative Tests
 
-// Missing required fields
 expectNotAssignable<WriterToolbarButton>({
   icon: 'bold',
-  // Missing label
 })
 // #endregion
 
