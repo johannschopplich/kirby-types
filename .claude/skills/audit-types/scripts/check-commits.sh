@@ -22,6 +22,9 @@ git -C "$root" worktree add --quiet --detach "$worktree" "$base"
 trap 'git -C "$root" worktree remove --force "$worktree"; rm -rf "$tmp"' EXIT
 ln -s "$root/node_modules" "$worktree/node_modules"
 
+# Without the flag, pnpm reinstalls into the borrowed node_modules and links
+# it to the worktree, which the exit trap deletes.
+pnpm_opts=--config.verify-deps-before-run=false
 status=0
 for commit in $commits; do
   git -C "$worktree" checkout --quiet "$commit"
@@ -31,7 +34,7 @@ for commit in $commits; do
     shipped=$worktree/.claude/skills/$skill/scripts/check-versions.mjs
     if [ -f "$shipped" ]; then check_versions=$shipped; break; fi
   done
-  if output=$( (cd "$worktree" && pnpm exec tsc --noEmit -p . && pnpm -s test && pnpm -s lint && node "$check_versions" .) 2>&1); then
+  if output=$( (cd "$worktree" && pnpm $pnpm_opts exec tsc --noEmit -p . && pnpm $pnpm_opts -s test && pnpm $pnpm_opts -s lint && node "$check_versions" .) 2>&1); then
     echo "OK   $(git -C "$root" log --oneline -1 "$commit")"
   else
     echo "FAIL $(git -C "$root" log --oneline -1 "$commit")"
