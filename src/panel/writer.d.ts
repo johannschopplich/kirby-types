@@ -36,9 +36,10 @@ import type { EditorView, MarkViewConstructor, NodeViewConstructor } from 'prose
  */
 export interface WriterToolbarButton {
   /**
-   * Key of a button in an extension's button array, `name` when omitted. The
-   * block dropdown also marks an entry as current when its `id` matches the
-   * active node's entry, so node buttons there need a unique `id`.
+   * Key of a button in an extension's button array, `name` when omitted; a
+   * button with neither is dropped. The block dropdown also marks an entry as
+   * current when its `id` matches the active node's entry, so node buttons
+   * there need a unique `id`.
    */
   id?: string
   /** Command name to execute, the button's key when omitted. */
@@ -220,9 +221,10 @@ export interface WriterEditor {
   clearContent: (emitUpdate?: boolean) => void
   command: (command: string, attrs?: any) => void
   /**
-   * Creates a ProseMirror document from content.
+   * Creates a ProseMirror document from content. `null` and a JSON object that
+   * fails to parse both yield the `emptyDocument` from the options.
    *
-   * @param content - HTML string, JSON object, or `null` for an empty document
+   * @param content - HTML string or JSON object
    * @returns The created document node, or `false` for any other content type
    */
   createDocument: ((
@@ -381,8 +383,7 @@ export interface WriterExtensions {
   nodeViews: Record<string, NodeViewConstructor>
   /**
    * Options of each extension, keyed by extension name. Assigning a changed
-   * value updates the editor view. Reading it throws unless every extension
-   * defines `options`.
+   * value updates the editor view.
    */
   options: Record<string, Record<string, any>>
 }
@@ -577,21 +578,6 @@ export interface WriterUtils {
  * Context passed to the `commands`, `keys`, `inputRules`, `pasteRules`, and
  * `plugins` methods of a mark extension.
  *
- * @example
- * ```js
- * export default class Bold extends Mark {
- *   commands({ type, utils }) {
- *     return () => utils.toggleMark(type);
- *   }
- *
- *   inputRules({ type, utils }) {
- *     return [
- *       utils.markInputRule(/\*\*([^*]+)\*\*$/, type)
- *     ];
- *   }
- * }
- * ```
- *
  * @source panel/src/components/Forms/Writer/Mark.ts
  * @source panel/src/components/Forms/Writer/Extension.ts
  * @source panel/src/components/Forms/Writer/Extensions.ts
@@ -609,10 +595,8 @@ export interface WriterMarkContext {
  *
  * @example
  * ```js
- * export default class Heading extends Node {
- *   commands({ type, schema, utils }) {
- *     return (attrs) => utils.toggleBlockType(type, schema.nodes.paragraph, attrs);
- *   }
+ * commands({ type, schema, utils }) {
+ *   return (attrs) => utils.toggleBlockType(type, schema.nodes.paragraph, attrs);
  * }
  * ```
  *
