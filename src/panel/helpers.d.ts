@@ -19,7 +19,6 @@ export interface PanelArraySearchOptions {
   min?: number
   /** Field to search in, `"text"` when omitted. */
   field?: string
-  /** Maximum results to return. */
   limit?: number
 }
 
@@ -80,9 +79,6 @@ export type PanelWriterAllowed<T = never> =
   | undefined
 
 /**
- * Helpers that resolve the marks and nodes a Writer field allows and build
- * their extension instances, plugin extensions included.
- *
  * @source panel/src/helpers/writer.ts
  */
 export interface PanelHelpersWriter {
@@ -167,7 +163,6 @@ export interface PanelHelpersWriter {
     allowed?: PanelWriterAllowed<T>,
   ) => Record<string, T>
 
-  /** Keeps the node instances whose schema sets `inline: true`. */
   keepInlineNodes: <T extends { schema?: { inline?: boolean } }>(nodes: T[]) => T[]
 }
 // #endregion
@@ -197,19 +192,12 @@ export interface PanelHelpersString {
   /** Checks if the value is a string containing an emoji. */
   hasEmoji: (string: unknown) => boolean
 
-  /**
-   * Checks if a string is shaped like an email address.
-   *
-   * @param strict - Reject a trailing query or hash after the domain
-   */
+  /** @param strict - Reject a trailing query or hash after the domain */
   isEmail: (string: unknown, strict?: boolean) => boolean
 
   /** Checks if the value is falsy or converts to an empty string, such as `[]`. */
   isEmpty: (string: unknown) => boolean
 
-  /**
-   * Converts first letter to lowercase.
-   */
   lcfirst: (string: string) => string
 
   /**
@@ -312,9 +300,6 @@ export interface PanelHelpersObject {
    */
   clone: { <T>(value: T): T; (): undefined }
 
-  /**
-   * Keeps the entries for which `predicate` returns `true`.
-   */
   filter: <T extends Record<string, any>>(
     object: T,
     predicate: (value: T[keyof T], key: string) => boolean,
@@ -450,8 +435,7 @@ export interface PanelHelpersClipboard {
    * Writes to the clipboard, or to the plain text of a passed `ClipboardEvent`,
    * preventing its default; every non-string value is JSON-stringified.
    *
-   * @param event - Clipboard event to write to
-   * @returns Always `true` (no failure detection)
+   * @returns Always `true`
    */
   write: (value: unknown, event?: Event) => boolean
 }
@@ -463,27 +447,12 @@ export interface PanelHelpersClipboard {
  * @source panel/src/helpers/embed.ts
  */
 export interface PanelHelpersEmbed {
-  /**
-   * Converts YouTube URL to embed URL.
-   *
-   * @param doNotTrack - Enable privacy-enhanced mode
-   * @returns Embed URL or `false` if not valid
-   */
+  /** @param doNotTrack - Enable privacy-enhanced mode */
   youtube: (url: string, doNotTrack?: boolean) => string | false
 
-  /**
-   * Converts Vimeo URL to embed URL.
-   *
-   * @param doNotTrack - Enable do-not-track mode
-   * @returns Embed URL or `false` if not valid
-   */
   vimeo: (url: string, doNotTrack?: boolean) => string | false
 
-  /**
-   * Auto-detects provider and converts to embed URL.
-   *
-   * @returns Embed URL or `false` if not valid
-   */
+  /** Auto-detects provider and converts to embed URL. */
   video: (url: string, doNotTrack?: boolean) => string | false
 }
 // #endregion
@@ -618,7 +587,6 @@ export interface PanelHelpersKeyboard {
  * @source panel/src/helpers/link.ts
  */
 export interface PanelLinkType {
-  /** Returns `true` if the value belongs to this link type. */
   detect: (value: string) => boolean
   icon: string
   id: string
@@ -654,8 +622,6 @@ export interface PanelLinkDetection {
  */
 export interface PanelHelpersLink {
   /**
-   * Detects link type and extracts link value.
-   *
    * @param types - Link types to match against (default: all link types)
    * @returns Detection result, or `undefined` when no type matches – never
    *   with the default types
@@ -735,12 +701,9 @@ export interface PanelPageStatusProps {
  */
 export interface PanelHelpersPage {
   /**
-   * Returns props for page status button.
-   *
    * @param status - Page status (`"draft"`, `"unlisted"`, `"listed"`)
    * @param disabled - Whether the button is disabled; also appends the
    *   translated `disabled` label to the title
-   * @param flag - Blueprint overrides for the status icon, label, and theme
    * @unstable
    */
   status: (status: string, disabled?: boolean, flag?: PanelPageStatusFlag) => PanelPageStatusProps
@@ -808,9 +771,7 @@ export interface PanelUploadParams {
  * @source panel/src/helpers/debounce.ts
  */
 export interface PanelDebounceOptions {
-  /** Whether the callback fires on the leading edge. */
   leading?: boolean
-  /** Whether the callback fires on the trailing edge. */
   trailing?: boolean
 }
 
@@ -821,9 +782,7 @@ export interface PanelDebounceOptions {
  * @source panel/src/helpers/throttle.ts
  */
 export interface PanelThrottleOptions {
-  /** Whether the callback fires on the leading edge. */
   leading?: boolean
-  /** Whether the callback fires on the trailing edge. */
   trailing?: boolean
 }
 
@@ -1040,8 +999,6 @@ export interface PanelHelpers {
   ) => PanelThrottledFunction<T>
 
   /**
-   * Uploads a file via `XMLHttpRequest`.
-   *
    * @returns Promise resolving to the parsed JSON response; rejects with the
    *   server's error response, a generic `{ status: "error", message }`
    *   object when the body is not JSON or the request fails, or the `abort`

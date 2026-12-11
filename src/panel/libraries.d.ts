@@ -1,5 +1,3 @@
-/** Types for the Panel's `$library` utilities. */
-
 import type { ConfigType, Dayjs, PluginFunc, UnitTypeLong } from 'dayjs'
 
 // #region Color Types
@@ -81,8 +79,6 @@ export type PanelColorFormat = 'hex' | 'rgb' | 'hsl' | 'hsv'
  */
 export interface PanelLibraryColors {
   /**
-   * Converts a color to another color space.
-   *
    * @param color - Hex string or color object
    * @throws If the color is invalid
    */
@@ -260,8 +256,6 @@ export interface PanelDayjsPattern {
    * With one, they are positioned in the string the datetime renders into,
    * as a token and what it prints can differ in width, e.g. `MMMM` printing
    * `September`.
-   *
-   * @param dt - Datetime to position the parts against
    */
   parts: (dt?: Dayjs | null) => PanelDayjsPatternPart[]
 
@@ -360,11 +354,7 @@ export interface PanelDayjsLocaleMonths {
  */
 export interface PanelDayjsLocale extends Partial<Omit<ILocale, 'months' | 'monthsShort'>> {
   name: string
-  /**
-   * Returns the day period for a time, e.g. `午前` or `午後` for `ja`.
-   *
-   * @param isLowercase - Whether to return the period in lower case
-   */
+  /** Returns the day period for a time, e.g. `午前` or `午後` for `ja`. */
   meridiem?: (hour: number, minute: number, isLowercase: boolean) => string
   months?: PanelDayjsLocaleMonths | string[]
   monthsShort?: PanelDayjsLocaleMonths | string[]
@@ -435,25 +425,13 @@ export interface PanelLibraryDayjs extends PanelDayjsStaticExtensions {
  * @source @types/autosize/index.d.ts
  */
 export interface PanelLibraryAutosize {
-  /**
-   * Enables autosize on textarea element(s).
-   *
-   * @returns The input element(s)
-   */
+  /** Enables autosize on textarea element(s). */
   <T extends ArrayLike<Element> | Element>(element: T): T
 
-  /**
-   * Recomputes the height, e.g. after a script changed the value.
-   *
-   * @returns The input element(s)
-   */
+  /** Recomputes the height, e.g. after a script changed the value. */
   update: <T extends ArrayLike<Element> | Element>(element: T) => T
 
-  /**
-   * Removes autosize behavior and restores the original textarea styling.
-   *
-   * @returns The input element(s)
-   */
+  /** Removes autosize behavior and restores the original textarea styling. */
   destroy: <T extends ArrayLike<Element> | Element>(element: T) => T
 }
 // #endregion

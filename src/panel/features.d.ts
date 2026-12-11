@@ -88,14 +88,11 @@ export interface PanelDrag extends PanelState<PanelDragDefaults>, PanelDragDefau
   readonly isDragging: boolean
 
   /**
-   * Starts a drag operation with type and data.
-   *
    * @param type - Drag item type (e.g., `"text"`, `"data"`)
    * @param data - Payload, the drag text for `"text"`
    */
   start: (type: string, data: string | Record<string, any>) => void
 
-  /** Stops the current drag operation and resets state. */
   stop: () => void
 }
 // #endregion
@@ -113,7 +110,6 @@ export interface PanelThemeDefaults {
 }
 
 /**
- * Theme preference accepted by `set()`.
  * @source panel/src/panel/theme.ts
  */
 export type PanelThemeValue = 'light' | 'dark' | 'system'
@@ -147,7 +143,6 @@ export interface PanelTheme
    */
   reset: () => void
 
-  /** Sets the user's theme preference. */
   set: (theme: PanelThemeValue) => void
 }
 // #endregion
@@ -202,11 +197,6 @@ export interface PanelBadge {
 }
 
 /**
- * Props of a menu button.
- *
- * Only `disabled`, `responsive`, and `type` are always present; unset props
- * are left out.
- *
  * @source panel/src/components/Navigation/Button.vue
  * @source src/Panel/Ui/Button.php
  * @source src/Panel/Ui/Component.php
@@ -225,7 +215,6 @@ export interface PanelMenuButtonProps {
    * navigating.
    */
   dialog?: string | Record<string, any>
-  /** Whether the entry is shown disabled and ignores clicks. */
   disabled: boolean
   /**
    * Drawer URL or options – when set, the entry opens a drawer instead of
@@ -245,7 +234,6 @@ export interface PanelMenuButtonProps {
   /** Button size, e.g. `"xs"` or `"sm"`. */
   size?: string
   style?: string
-  /** Anchor target attribute (e.g. `"_blank"`). */
   target?: string
   text?: string
   theme?: string
@@ -258,8 +246,6 @@ export interface PanelMenuButtonProps {
 }
 
 /**
- * Menu item: a component and its props.
- *
  * @source panel/src/panel/menu.ts
  * @source src/Panel/Menu.php
  * @source src/Panel/Ui/Component.php
@@ -311,10 +297,7 @@ export interface PanelMenu extends Omit<PanelState<PanelMenuDefaults>, 'set'>, P
   /** Expands the sidebar menu; on desktop, it stays expanded after reloads. */
   open: () => void
 
-  /**
-   * Handles resize between mobile and desktop.
-   * @internal
-   */
+  /** @internal */
   resize: () => void
 
   /**
@@ -334,7 +317,6 @@ export interface PanelMenu extends Omit<PanelState<PanelMenuDefaults>, 'set'>, P
  * @source panel/src/helpers/timer.ts
  */
 export interface PanelNotificationDefaults {
-  /** Context where notification appears. */
   context: PanelContext | null
   /**
    * Details passed to `open()`, unread by the Panel; an empty object when
@@ -378,7 +360,7 @@ export interface PanelErrorObject {
  * @source panel/src/helpers/timer.ts
  */
 export interface PanelNotificationOptions {
-  /** Context where the notification appears; the current one when omitted. */
+  /** Current context when omitted. */
   context?: PanelContext | null
   details?: Record<string, any>
   icon?: string | null
@@ -412,7 +394,6 @@ export interface PanelNotification
 
   readonly isFatal: boolean
 
-  /** Closes the notification and resets state. */
   close: () => PanelNotificationDefaults
 
   /** Logs the message to the console, prefixed with `Deprecated: `. */
@@ -435,32 +416,24 @@ export interface PanelNotification
    * Creates a fatal error notification, rendering the message as an HTML
    * document in an isolated iframe. A response that cannot be parsed shows
    * its raw text.
-   *
-   * @param error - Error object, string, or plain `{ message }` object
    */
   fatal: (error: Error | string | PanelErrorObject) => PanelNotificationDefaults
 
   /**
    * Creates an info notification with the `info` icon and theme, which the
    * options override.
-   *
-   * @param info - Message string or options object
    */
   info: (info?: string | PanelNotificationOptions) => PanelNotificationDefaults
 
   /**
    * Opens a notification; a string opens a success notification. Fields the
    * options omit reset to their defaults.
-   *
-   * @param notification - Message string or options object
    */
   open: (notification: string | PanelNotificationOptions) => PanelNotificationDefaults
 
   /**
    * Creates a success notification with the `check` icon and the `positive`
    * theme, which the options override.
-   *
-   * @param success - Message string or options object
    */
   success: (success?: string | PanelNotificationOptions) => PanelNotificationDefaults
 }
@@ -491,8 +464,6 @@ export interface PanelSystemDefaults {
 }
 
 /**
- * System information from the backend.
- *
  * @source panel/src/panel/system.ts
  * @source src/Panel/State.php
  */
@@ -544,10 +515,6 @@ export interface PanelTranslation
    * Fetches a translation string and fills its placeholders from `data`.
    * Falls back to `fallback`, then to the key itself. A string as second
    * argument is the fallback shorthand. Non-string keys return `undefined`.
-   *
-   * @param key - Translation key
-   * @param data - Placeholder values, or the fallback string
-   * @param fallback - Fallback if the key is not found
    */
   translate: {
     (key: string, fallback: string): string
@@ -559,10 +526,6 @@ export interface PanelTranslation
    * Translates like `translate()`, but escapes every filled placeholder and
    * marks the result as trusted HTML. Values wrapped with `panel.html()` pass
    * through unescaped. A string as second argument is the fallback shorthand.
-   *
-   * @param key - Translation key
-   * @param data - Placeholder values, or the fallback string
-   * @param fallback - Fallback if the key is not found
    */
   translateHtml: {
     (key: string, fallback: string): HtmlString
@@ -691,8 +654,6 @@ export interface PanelView
 export interface PanelDialogDefaults extends PanelModalDefaults {}
 
 /**
- * Panel dialog, loaded from the backend or opened from a state object.
- *
  * @source panel/src/panel/dialog.ts
  * @source panel/src/panel/modal.ts
  * @source panel/src/panel/feature.ts
@@ -762,8 +723,6 @@ export interface PanelDrawer extends PanelModal<PanelDrawerDefaults> {
    * copies that tab's `fields` into `props.fields`, sets `props.tab` to its
    * name, fires the `tab` listener, and focuses the drawer. Does nothing when
    * the drawer has no tabs and `tab` is omitted.
-   *
-   * @param tab - Tab name to switch to
    */
   tab: (tab?: string) => void
 
@@ -838,10 +797,7 @@ export interface PanelDropdownOption {
    */
   rel?: string
 
-  /**
-   * Downloads the linked file instead of opening it. Applies only with
-   * `link`.
-   */
+  /** Whether to download the linked file; applies only with `link`. */
   download?: boolean
 
   /** Tooltip text. Also the option's accessible label when `text` is unset. */
@@ -862,8 +818,6 @@ export interface PanelDropdownOption {
 }
 
 /**
- * Dropdown menu, loaded from the backend or opened from a state object.
- *
  * @source panel/src/panel/dropdown.ts
  * @source panel/src/panel/feature.ts
  * @source panel/src/components/Dropdowns/Dropdown.vue
@@ -959,7 +913,7 @@ export interface PanelContentLock {
 }
 
 /**
- * Field values of one content version, keyed by field name.
+ * Field values of one content version.
  * @source panel/src/panel/content.ts
  * @source src/Panel/Controller/View/ModelViewController.php
  */
@@ -1035,7 +989,6 @@ export interface PanelContent {
    * merged over `options`.
    *
    * @param event - Event name, emitted as `content.<event>`
-   * @param options - Additional event data
    */
   emit: (event: string, options?: Record<string, any>, env?: PanelContentEnv) => void
 
@@ -1061,18 +1014,10 @@ export interface PanelContent {
    */
   isCurrent: (env?: PanelContentEnv) => boolean
 
-  /**
-   * Returns whether the current view is locked.
-   *
-   * @throws Error if called for another view
-   */
+  /** @throws Error if called for another view */
   isLocked: (env?: PanelContentEnv) => boolean
 
-  /**
-   * Gets the lock state for the current view.
-   *
-   * @throws Error if called for another view
-   */
+  /** @throws Error if called for another view */
   lock: (env?: PanelContentEnv) => PanelContentLock
 
   /**
@@ -1265,8 +1210,6 @@ export interface PanelSearcher {
    * Queries a Panel search type, aborting the previous query first. A query
    * shorter than two characters resolves without hitting the server. Resolves
    * to `undefined` when a later search aborts the request.
-   *
-   * @param options - Pagination options
    */
   query: (
     type: string,
@@ -1364,7 +1307,6 @@ export interface PanelUploadDefaults {
    * attribute; `"*"` when unset.
    */
   accept: string
-  /** Additional file attributes. */
   attributes: {
     sort?: number | null
     template?: string | null
@@ -1446,7 +1388,6 @@ export interface PanelUpload
    * Finds the last queued file with the same `src.name`, `src.type`,
    * `src.size`, and `src.lastModified`, so the newest duplicate wins.
    *
-   * @param file - Enriched upload file to check
    * @returns Index of the last duplicate file, or `-1` if none
    */
   findDuplicate: (file: PanelUploadFile) => number
@@ -1454,21 +1395,15 @@ export interface PanelUpload
   /**
    * Returns `true` unless two or more queued files share the file's `name`
    * and `extension`.
-   *
-   * @param file - Enriched upload file to check
    */
   hasUniqueName: (file: PanelUploadFile) => boolean
 
-  /** Converts a `File` into an enriched upload file. */
   file: (file: File) => PanelUploadFile
 
   /**
    * Opens file upload dialog.
    * If `files` is a `FileList`, applies `options` and selects the files.
    * Otherwise treats the first argument as options shorthand.
-   *
-   * @param files - Initial files (or options shorthand)
-   * @param options - Upload options
    */
   open: (files?: FileList | PanelUploadOptions, options?: PanelUploadOptions) => void
 
@@ -1476,14 +1411,9 @@ export interface PanelUpload
    * Opens system file picker.
    * When `options.immediate` is `true`, bypasses the upload dialog and
    * submits selected files straight away.
-   *
-   * @param options - Upload options (with optional `immediate` flag)
    */
   pick: (options?: PanelUploadOptions & { immediate?: boolean }) => void
 
-  /**
-   * @param id - File ID to remove
-   */
   remove: (id: string) => void
 
   /**
@@ -1502,7 +1432,6 @@ export interface PanelUpload
    * Throws if the resolved value is not a `FileList`.
    *
    * @param files - Files to add, or an input `change` event
-   * @param options - Upload options
    */
   select: (files: FileList | Event | null, options?: PanelUploadOptions) => void
 
@@ -1528,9 +1457,6 @@ export interface PanelUpload
    * a call before `submit()` has set `abort`, it resets `progress` to `0` and
    * emits `file.upload.error` there. An upload aborted in flight keeps its
    * `progress` and emits nothing.
-   *
-   * @param file - File to upload
-   * @param attributes - Form data sent with the file
    */
   upload: (file: PanelUploadFile, attributes?: PanelUploadDefaults['attributes']) => Promise<void>
 }

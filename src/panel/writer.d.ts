@@ -44,7 +44,6 @@ export interface WriterToolbarButton {
   id?: string
   /** Command name to execute, the button's key when omitted. */
   command?: string
-  /** Icon name from Kirby's icon set. */
   icon: string
   label: string
   /**
@@ -76,8 +75,6 @@ export interface WriterToolbarButton {
 // #region Writer Editor
 
 /**
- * Payload of the editor's `transaction` and `update` events.
- *
  * @source panel/src/components/Forms/Writer/Editor.ts
  */
 export interface WriterEditorTransactionPayload {
@@ -89,8 +86,6 @@ export interface WriterEditorTransactionPayload {
 }
 
 /**
- * Payload of the editor's `select` and `deselect` events.
- *
  * @source panel/src/components/Forms/Writer/Editor.ts
  */
 export interface WriterEditorSelectPayload extends WriterEditorTransactionPayload {
@@ -101,10 +96,6 @@ export interface WriterEditorSelectPayload extends WriterEditorTransactionPayloa
 }
 
 /**
- * Payloads of the editor events and of the events the built-in `link` and
- * `email` marks send, keyed by event name. Each listener receives its payload
- * as the only argument.
- *
  * @source panel/src/components/Forms/Writer/Editor.ts
  * @source panel/src/components/Forms/Writer/Marks/Anchor.ts
  * @source panel/src/components/Forms/Writer/Marks/Link.ts
@@ -188,14 +179,10 @@ export interface WriterEditor {
   focused: boolean
   inputRules: InputRule[]
   keymaps: Plugin[]
-  /** Raw mark specs; `schema.marks` holds the `MarkType` instances. */
   marks: Record<string, MarkSpec>
-  /** Raw node specs; `schema.nodes` holds the `NodeType` instances. */
   nodes: Record<string, NodeSpec>
-  /** Options merged over the defaults, so every key is set. */
   options: Required<WriterEditorOptions>
   pasteRules: Plugin[]
-  /** ProseMirror plugins contributed by the extensions. */
   plugins: Plugin[]
   schema: Schema
   selection: ProseMirrorSelection
@@ -251,7 +238,6 @@ export interface WriterEditor {
   getHTML: (fragment?: Fragment) => string
   getHTMLStartToSelection: () => string
   getHTMLSelectionToEnd: () => string
-  /** Returns the HTML before and after the selection, in that order. */
   getHTMLStartToSelectionToEnd: () => [string, string]
   getJSON: () => Record<string, any>
   /**
@@ -282,11 +268,6 @@ export interface WriterEditor {
     fn?: (payload: WriterEditorEvents[K]) => void,
   ) => this) &
     ((event?: string, fn?: (...args: any[]) => any) => this)
-  /**
-   * Subscribes to an event.
-   *
-   * @param event - Event name; a key of `WriterEditorEvents` types the payload.
-   */
   on: (<K extends keyof WriterEditorEvents>(
     event: K,
     fn: (payload: WriterEditorEvents[K]) => void,
@@ -322,7 +303,6 @@ export interface WriterEditor {
    * @param to - End position (default: `0`)
    */
   setSelection: (from?: number, to?: number) => void
-  /** Toggles a mark on the current selection. */
   toggleMark: (mark: string) => boolean | undefined
   /**
    * Sets the mark with the given attributes on the selection, or on the
@@ -363,8 +343,6 @@ export interface WriterEditorOptions {
 }
 
 /**
- * Extensions manager holding the editor's mark, node, and generic extensions.
- *
  * @source panel/src/components/Forms/Writer/Extensions.ts
  */
 export interface WriterExtensions {
@@ -373,13 +351,9 @@ export interface WriterExtensions {
 
   /** Returns toolbar buttons for the given type, `mark` when omitted. */
   buttons: (type?: 'mark' | 'node') => Record<string, WriterToolbarButton>
-  /** Raw mark schema definitions from all mark extensions. */
   marks: Record<string, MarkSpec>
-  /** Views of the mark extensions that define one, keyed by mark name. */
   markViews: Record<string, MarkViewConstructor>
-  /** Raw node schema definitions from all node extensions. */
   nodes: Record<string, NodeSpec>
-  /** Views of the node extensions that define one, keyed by node name. */
   nodeViews: Record<string, NodeViewConstructor>
   /**
    * Options of each extension, keyed by extension name. Assigning a changed
@@ -392,9 +366,6 @@ export interface WriterExtensions {
 // #region Writer Utilities
 
 /**
- * ProseMirror commands and custom helpers for marks, nodes, and editor state,
- * passed to extension methods as the context's `utils`.
- *
  * @source panel/src/components/Forms/Writer/Utils/index.ts
  * @source panel/src/components/Forms/Writer/Utils/getMarkAttrs.ts
  * @source panel/src/components/Forms/Writer/Utils/getMarkRange.ts
@@ -416,39 +387,26 @@ export interface WriterExtensions {
 export interface WriterUtils {
   // #region ProseMirror Commands
 
-  /** Chains multiple commands, executing until one returns `true`. */
   chainCommands: typeof import('prosemirror-commands').chainCommands
-  /** Exits a code block at the cursor position. */
   exitCode: typeof import('prosemirror-commands').exitCode
-  /** Lifts content out of its wrapping node. */
   lift: typeof import('prosemirror-commands').lift
-  /** Creates a command that sets the textblock type of the selection. */
   setBlockType: typeof import('prosemirror-commands').setBlockType
-  /** Creates a command that toggles a mark on the selection. */
   toggleMark: typeof import('prosemirror-commands').toggleMark
-  /** Creates a command that wraps the selection in a node type. */
   wrapIn: typeof import('prosemirror-commands').wrapIn
   // #endregion
 
   // #region ProseMirror Input Rules
 
-  /** Creates an input rule that wraps matching text in a node. */
   wrappingInputRule: typeof import('prosemirror-inputrules').wrappingInputRule
-  /** Creates an input rule that changes the textblock type. */
   textblockTypeInputRule: typeof import('prosemirror-inputrules').textblockTypeInputRule
   // #endregion
 
   // #region ProseMirror Schema List
 
-  /** Returns the node map with list nodes appended. */
   addListNodes: typeof import('prosemirror-schema-list').addListNodes
-  /** Creates a command that wraps the selection in a list. */
   wrapInList: typeof import('prosemirror-schema-list').wrapInList
-  /** Creates a command that splits the list item at the cursor. */
   splitListItem: typeof import('prosemirror-schema-list').splitListItem
-  /** Creates a command that lifts the selected list item out of its parent list. */
   liftListItem: typeof import('prosemirror-schema-list').liftListItem
-  /** Creates a command that sinks the selected list item into a nested list. */
   sinkListItem: typeof import('prosemirror-schema-list').sinkListItem
   // #endregion
 
@@ -484,7 +442,6 @@ export interface WriterUtils {
     getAttrs?: Attrs | ((match: RegExpMatchArray) => Attrs),
   ) => InputRule
 
-  /** Checks if a mark of the given type is active in the current selection. */
   markIsActive: (state: EditorState, type: MarkType) => boolean
 
   /**
@@ -559,7 +516,6 @@ export interface WriterUtils {
    */
   toggleList: (type: NodeType, itemType: NodeType) => Command
 
-  /** Creates a command that toggles wrapping the selection in a node. */
   toggleWrap: (type: NodeType, attrs?: Attrs) => Command
 
   /**
@@ -575,15 +531,11 @@ export interface WriterUtils {
 // #region Writer Contexts
 
 /**
- * Context passed to the `commands`, `keys`, `inputRules`, `pasteRules`, and
- * `plugins` methods of a mark extension.
- *
  * @source panel/src/components/Forms/Writer/Mark.ts
  * @source panel/src/components/Forms/Writer/Extension.ts
  * @source panel/src/components/Forms/Writer/Extensions.ts
  */
 export interface WriterMarkContext {
-  /** The ProseMirror schema with all registered nodes and marks. */
   schema: Schema
   /** Type of the mark this extension defines. */
   type: MarkType
@@ -591,8 +543,6 @@ export interface WriterMarkContext {
 }
 
 /**
- * Context passed to node extension methods (`commands`, `keys`, `inputRules`, `pasteRules`, `plugins`).
- *
  * @example
  * ```js
  * commands({ type, schema, utils }) {
@@ -605,7 +555,6 @@ export interface WriterMarkContext {
  * @source panel/src/components/Forms/Writer/Extensions.ts
  */
 export interface WriterNodeContext {
-  /** The ProseMirror schema with all registered nodes and marks. */
   schema: Schema
   /** Type of the node this extension defines. */
   type: NodeType
@@ -613,14 +562,10 @@ export interface WriterNodeContext {
 }
 
 /**
- * Context passed to the methods of a generic extension, one that is neither a
- * mark nor a node.
- *
  * @source panel/src/components/Forms/Writer/Extension.ts
  * @source panel/src/components/Forms/Writer/Extensions.ts
  */
 export interface WriterExtensionContext {
-  /** The ProseMirror schema with all registered nodes and marks. */
   schema: Schema
   utils: WriterUtils
 }
@@ -629,13 +574,10 @@ export interface WriterExtensionContext {
 // #region Writer Generic Extension
 
 /**
- * A generic Writer extension (non-mark, non-node).
- *
- * Generic extensions provide editor-wide features such as history (undo/redo),
- * HTML insertion, or keyboard shortcuts. `window.panel.plugin()` registers
- * only marks and nodes (`writerMarks`, `writerNodes`), so custom generic
- * extensions reach the editor as instances passed to the `extensions` prop of
- * `k-writer-input`, and custom shortcuts through its `keys` prop.
+ * `window.panel.plugin()` registers only marks and nodes (`writerMarks`,
+ * `writerNodes`), so custom generic extensions reach the editor as instances
+ * passed to the `extensions` prop of `k-writer-input`, and custom shortcuts
+ * through its `keys` prop.
  *
  * @source panel/src/components/Forms/Writer/Extension.ts
  * @source panel/src/components/Forms/Writer/Extensions.ts
@@ -647,8 +589,8 @@ export interface WriterExtension {
   name: string
 
   /**
-   * Discriminator value. A plain extension contributes `inputRules`, `keys`,
-   * `pasteRules`, and `plugins` only when typed `"extension"`.
+   * A plain extension contributes `inputRules`, `keys`, `pasteRules`, and
+   * `plugins` only when typed `"extension"`.
    */
   type?: string
 
@@ -670,7 +612,6 @@ export interface WriterExtension {
    */
   bindEditor: (editor: WriterEditor) => void
 
-  /** Runs after the editor is bound to the extension. */
   init: () => void
 
   /**
@@ -681,13 +622,10 @@ export interface WriterExtension {
     context: WriterExtensionContext,
   ) => ((attrs?: any) => any) | Record<string, (attrs?: any) => any>
 
-  /** Returns additional ProseMirror plugins. */
   plugins?: (context: WriterExtensionContext) => (Plugin | PluginSpec<any>)[]
 
-  /** Returns input rules for automatic formatting. */
   inputRules?: (context: WriterExtensionContext) => InputRule[]
 
-  /** Returns paste rules that process pasted content. */
   pasteRules?: (context: WriterExtensionContext) => Plugin[]
 
   /**
@@ -701,11 +639,6 @@ export interface WriterExtension {
 // #region Writer Mark Extension
 
 /**
- * A custom Writer mark extension.
- *
- * Marks are inline formatting such as bold, italic, or links, registered
- * through `window.panel.plugin("name", { writerMarks: { ... } })`.
- *
  * Getters in the definition run with `this` bound to the definition itself,
  * so `this.name`, `this.editor`, and `this.options` are unset there.
  *
@@ -808,8 +741,6 @@ export interface WriterMarkExtension {
   ) => ((attrs?: any) => any) | Record<string, (attrs?: any) => any>
 
   /**
-   * Returns input rules for automatic formatting.
-   *
    * @example
    * ```js
    * inputRules({ type, utils }) {
@@ -837,8 +768,6 @@ export interface WriterMarkExtension {
   keys?: (context: WriterMarkContext) => Record<string, Command | (() => void)>
 
   /**
-   * Returns paste rules that process pasted content.
-   *
    * @example
    * ```js
    * pasteRules({ type, utils }) {
@@ -851,8 +780,6 @@ export interface WriterMarkExtension {
   pasteRules?: (context: WriterMarkContext) => Plugin[]
 
   /**
-   * Returns additional ProseMirror plugins.
-   *
    * @example
    * ```js
    * plugins() {
@@ -883,10 +810,7 @@ export interface WriterMarkExtension {
    */
   bindEditor?: (editor: WriterEditor) => void
 
-  /**
-   * Runs after the editor is bound to the extension and before the editor
-   * builds its schema, view, and commands.
-   */
+  /** Runs before the editor builds its schema, view, and commands. */
   init?: () => void
   // #endregion
 
@@ -911,11 +835,7 @@ export interface WriterMarkExtension {
 // #region Writer Node Extension
 
 /**
- * A custom Writer node extension.
- *
- * Nodes are block-level or inline elements such as headings, lists, or images,
- * registered through `window.panel.plugin("name", { writerNodes: { ... } })`.
- * A writer field installs one only when its `nodes` setting names it or is
+ * A writer field installs a node only when its `nodes` setting names it or is
  * `true`.
  *
  * Getters in the definition run with `this` bound to the definition itself,
@@ -1007,7 +927,6 @@ export interface WriterNodeExtension {
     context: WriterNodeContext,
   ) => ((attrs?: any) => any) | Record<string, (attrs?: any) => any>
 
-  /** Returns input rules for automatic formatting. */
   inputRules?: (context: WriterNodeContext) => InputRule[]
 
   /**
@@ -1016,10 +935,8 @@ export interface WriterNodeExtension {
    */
   keys?: (context: WriterNodeContext) => Record<string, Command | (() => void)>
 
-  /** Returns paste rules that process pasted content. */
   pasteRules?: (context: WriterNodeContext) => Plugin[]
 
-  /** Returns additional ProseMirror plugins. */
   plugins?: (context: WriterNodeContext) => (Plugin | PluginSpec<any>)[]
 
   /**
@@ -1037,10 +954,7 @@ export interface WriterNodeExtension {
    */
   bindEditor?: (editor: WriterEditor) => void
 
-  /**
-   * Runs after the editor is bound to the extension and before the editor
-   * builds its schema, view, and commands.
-   */
+  /** Runs before the editor builds its schema, view, and commands. */
   init?: () => void
   // #endregion
 }

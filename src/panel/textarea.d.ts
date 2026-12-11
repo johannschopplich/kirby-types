@@ -131,8 +131,8 @@ export interface TextareaButton {
   label?: string
 
   /**
-   * The toolbar shows no button text, so a button without an icon renders
-   * empty, with its `label` only as the tooltip.
+   * Icon name; the toolbar shows no button text, so a button without one
+   * renders empty, with its `label` only as the tooltip.
    */
   icon?: string
 

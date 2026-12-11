@@ -183,32 +183,19 @@ export interface PanelGlobalProperties {
   $panel: Panel
   $library: PanelLibrary
   $helper: PanelHelpers
-  /** Escapes HTML; alias of `$helper.string.escapeHTML()`. */
   $esc: PanelHelpers['string']['escapeHTML']
   // #region Shortcuts
 
   $api: PanelApi
-  /** Opens a dialog; alias of `$panel.dialog.open()`. */
   $dialog: PanelFeatures.PanelDialog['open']
-  /** Opens a drawer; alias of `$panel.drawer.open()`. */
   $drawer: PanelFeatures.PanelDrawer['open']
-  /**
-   * Returns a closure that opens a dropdown; alias of
-   * `$panel.dropdown.openAsync()`.
-   */
   $dropdown: PanelFeatures.PanelDropdown['openAsync']
   $events: PanelFeatures.PanelEvents
-  /** Opens a view; alias of `$panel.view.open()`. */
   $go: PanelFeatures.PanelView['open']
-  /** Wraps a value as trusted HTML; alias of `$panel.html()`. */
   $h: Panel['html']
-  /** Reloads the current view; alias of `$panel.reload()`. */
   $reload: Panel['reload']
-  /** Translates a key; alias of `$panel.t()`. */
   $t: Panel['t']
-  /** Translates a key into trusted HTML; alias of `$panel.th()`. */
   $th: Panel['th']
-  /** Builds a Panel URL; alias of `$panel.url()`. */
   $url: Panel['url']
   // #endregion
 }
@@ -228,16 +215,8 @@ export type PanelApp = Omit<App, 'config'> & {
 // #region Plugin Component Types
 
 /**
- * Vue component options for Panel plugin extensions.
- *
- * Components can be an options object or a `defineComponent()` result that
- * provides at least one of:
- * - a template
- * - a render function
- * - a `setup()` function
- * - an `extends` component.
- *
- * Without any of them, the component is skipped with a console warning.
+ * A component without a template, a render function, a `setup()` function,
+ * or an `extends` component is skipped with a console warning.
  * @source panel/src/panel/plugins.ts
  */
 export type PanelComponentExtension =
@@ -454,7 +433,6 @@ export interface PanelSearchType {
 }
 
 /**
- * Available search types in the Panel.
  * @source panel/src/panel/panel.ts
  * @source src/Panel/State.php
  * @source src/Panel/Area.php
@@ -500,8 +478,6 @@ export interface PanelUrls {
 // #region Panel Request Response
 
 /**
- * Result of `panel.request()`.
- *
  * @source panel/src/panel/request.ts
  * @source panel/src/panel/html.ts
  */
@@ -511,10 +487,6 @@ export interface PanelRequestResponse {
    * `external` is set.
    */
   request: Request
-  /**
-   * Parsed response: a plain object that exposes the pre-resolved body
-   * (`json`, `text`) alongside status metadata.
-   */
   response: {
     headers: Headers
     /**
@@ -536,8 +508,6 @@ export interface PanelRequestResponse {
 // #region Panel Plugin Extensions
 
 /**
- * Extensions object passed to `window.panel.plugin()`.
- *
  * @example
  * ```ts
  * window.panel.plugin("my-plugin", {
@@ -611,7 +581,6 @@ export interface PanelPluginExtensions {
   /** Registered as `k-${name}-view-button` components. */
   viewButtons?: Record<string, PanelComponentExtension>
 
-  /** Vue plugins to install via `app.use()`. */
   use?: Record<string, Plugin> | Plugin[]
 
   /**
@@ -638,14 +607,8 @@ export interface PanelPluginExtensions {
    */
   thirdParty?: Record<string, any>
 
-  /**
-   * Custom Writer inline formatting marks.
-   */
   writerMarks?: Record<string, WriterMarkExtension>
 
-  /**
-   * Custom Writer block-level nodes.
-   */
   writerNodes?: Record<string, WriterNodeExtension>
 }
 // #endregion
@@ -653,8 +616,6 @@ export interface PanelPluginExtensions {
 // #region Panel Plugins
 
 /**
- * Components, icons, and extensions registered by plugins.
- *
  * @source panel/src/panel/plugins.ts
  * @source panel/public/js/plugins.js
  * @source panel/src/panel/app.ts
@@ -697,7 +658,6 @@ export interface PanelPlugins {
 
   components: Record<string, PanelComponentExtension>
 
-  /** Callbacks to run in the `created` hook of the root component. */
   created: ((instance: ComponentPublicInstance) => void)[]
 
   icons: Record<string, string>
@@ -706,7 +666,6 @@ export interface PanelPlugins {
 
   thirdParty: Record<string, any>
 
-  /** Vue plugins installed via `app.use()`. */
   use: Plugin[]
 
   writerMarks: Record<string, WriterMarkExtension>
@@ -719,7 +678,6 @@ export interface PanelPlugins {
 // #region Panel Language Info
 
 /**
- * Language information for multi-language sites.
  * @source panel/src/panel/panel.ts
  * @source src/Cms/Language.php
  * @source src/Panel/State.php
@@ -755,7 +713,6 @@ export interface PanelLanguageInfo {
 // #region Panel Global State
 
 /**
- * Global Panel state for `panel.state()`.
  * @source panel/src/panel/panel.ts
  * @source src/Panel/State.php
  */
@@ -832,9 +789,6 @@ export interface PanelHtml {
 // #region Main Panel Interface
 
 /**
- * Panel instance, holding every feature, the configuration, and the API
- * client.
- *
  * @example
  * ```ts
  * // `window.panel` in the browser, `this.$panel` inside components
@@ -950,7 +904,6 @@ export interface Panel {
 
   // #region Features
 
-  /** Content versioning and saving. */
   content: PanelFeatures.PanelContent
 
   dropdown: PanelFeatures.PanelDropdown
@@ -1049,12 +1002,7 @@ export interface Panel {
    */
   plugin: (name: string, extensions: PanelPluginExtensions) => void
 
-  /**
-   * Sends a POST request through the Panel router.
-   *
-   * @param data - Request body
-   * @returns Response data
-   */
+  /** Sends a POST request through the Panel router. */
   post: <T = any>(
     url: string | URL,
     data?: PanelRequestOptions['body'],
@@ -1064,8 +1012,6 @@ export interface Panel {
   /**
    * Throws a redirect error that the Panel's error handler catches and
    * answers by navigating the browser to the absolute URL.
-   *
-   * @param path - Path or URL to navigate to
    */
   redirect: (path: string | URL) => never
 
@@ -1084,8 +1030,6 @@ export interface Panel {
    *
    * With `external: true`, sends a plain request to a third-party URL instead,
    * rejecting on a non-OK status.
-   *
-   * @param options - Request options, including the `method`
    */
   request: (url: string | URL, options?: PanelRequestOptions) => Promise<PanelRequestResponse>
 
@@ -1095,8 +1039,7 @@ export interface Panel {
    *
    * @param type - Search type, such as `"pages"`, `"files"`, or `"users"`
    *   (default: the current view's search type)
-   * @param options - Search options (`page`, `limit`)
-   * @returns Search results when a query is provided, `undefined` if a newer search aborted the request
+   * @returns `undefined` if a newer search aborted the request
    */
   search: {
     (type?: string): Promise<void>
@@ -1128,16 +1071,13 @@ export interface Panel {
     (key: string, data?: Record<string, any>, fallback?: string): string
   }
 
-  /** @deprecated Alias of `t()`; use `t()` instead. */
+  /** @deprecated Use `t()` instead. */
   $t: Panel['t']
 
   /**
    * Translates a key like `t()`, but escapes every filled placeholder and
    * returns trusted HTML. Values already wrapped by `html()` pass through
    * unescaped.
-   *
-   * @param data - Placeholder values
-   * @param fallback - Text used when the key is missing
    */
   th: {
     (key: string, fallback: string): HtmlString
@@ -1185,7 +1125,6 @@ export interface PanelViewPropsButton {
     disabled: boolean
     /** Drawer to open on click: an endpoint path or options. */
     drawer?: string | Record<string, any>
-    /** Whether the button opens a dropdown. */
     dropdown?: boolean
     /** Whether another translation has unsaved changes. Present on the languages button. */
     hasDiff?: boolean
@@ -1213,7 +1152,6 @@ export interface PanelViewPropsButton {
 }
 
 /**
- * Content permissions for a view.
  * @source src/Guards/ModelGuards.php
  * @source src/Blueprint/PageBlueprint.php
  * @source src/Blueprint/FileBlueprint.php
@@ -1302,7 +1240,6 @@ export interface PanelViewPropsTab {
 }
 
 /**
- * Link to a sibling model, for `next` and `prev`.
  * @source src/Panel/Model.php
  * @source src/Panel/Controller/View/ModelViewController.php
  * @source src/Panel/Controller/View/PageViewController.php

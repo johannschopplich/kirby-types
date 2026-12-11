@@ -1,13 +1,7 @@
-/**
- * Base types of the Panel's state hierarchy: State → Feature → Modal.
- */
-
 // #region State Management
 
 /**
  * Vue-reactive base of every Panel state, including features and modals.
- *
- * @typeParam TDefaults - Shape of the default state object
  *
  * @example
  * ```ts
@@ -31,9 +25,6 @@ export interface PanelState<TDefaults extends object = Record<string, any>> {
   /**
    * Sets a new state, filling missing and `null` properties from defaults; on
    * a feature, also replaces its event listeners with the state's `on`.
-   *
-   * @param state - Partial state to merge
-   * @returns The complete merged state
    */
   set: (state: Partial<TDefaults>) => TDefaults
 
@@ -64,8 +55,6 @@ export type PanelEventListenerMap<TEvents extends string = string> = Partial<
  * `panel.dialog`, and `panel.drawer`, for custom events without a full
  * event bus.
  *
- * @typeParam TEvents - Union of valid event names
- *
  * @example
  * ```ts
  * panel.dialog.addEventListener("submit", (value) => {
@@ -83,37 +72,20 @@ export interface PanelEventListeners<TEvents extends string = string> {
   /**
    * Registers the listener for `event`, replacing any other one with a
    * console warning.
-   *
-   * @param event - Event name to listen for
-   * @param callback - Function to call when event fires
    */
   addEventListener: (event: TEvents, callback: PanelEventCallback) => void
 
-  /**
-   * Registers multiple event listeners at once.
-   *
-   * @param listeners - Object mapping event names to callbacks
-   */
   addEventListeners: (listeners?: PanelEventListenerMap<TEvents>) => void
 
-  /**
-   * Emits an event, calling the registered listener if any.
-   *
-   * @param event - Event name to emit
-   * @param args - Arguments to pass to the listener
-   * @returns Listener result, or `undefined` when no listener is registered
-   */
+  /** @returns Listener result, or `undefined` when no listener is registered */
   emit: <TReturn = any>(event: TEvents, ...args: any[]) => TReturn | undefined
 
-  /** Checks if a listener is registered for `event`. */
   hasEventListener: (event: TEvents) => boolean
 
   listeners: () => PanelEventListenerMap<TEvents>
 
-  /** Removes the listener registered for `event`. */
   removeEventListener: (event: TEvents) => void
 
-  /** Clears every registered listener. */
   removeEventListeners: () => void
 }
 // #endregion
@@ -126,7 +98,6 @@ export interface PanelEventListeners<TEvents extends string = string> {
  * @source src/Panel/State.php
  */
 export interface PanelFeatureDefaults {
-  /** Current Vue component name to render. */
   component: string | null
 
   /** Whether a `get()`, `post()`, or non-silent `load()` call is running. */
@@ -137,7 +108,6 @@ export interface PanelFeatureDefaults {
   /** Relative path, used for API requests and URL building. */
   path: string | null
 
-  /** Props passed to the Vue component. */
   props: Record<string, any>
 
   /** URL query parameters from the latest request. */
@@ -154,10 +124,7 @@ export interface PanelFeatureDefaults {
 }
 
 /**
- * State that loads from the server, with request methods, a loading state,
- * and event listeners. Features include `panel.view` and `panel.dropdown`.
- *
- * @typeParam TDefaults - Shape of the feature's default state
+ * State that loads from the server, such as `panel.view` and `panel.dropdown`.
  *
  * @example
  * ```ts
@@ -179,30 +146,20 @@ export interface PanelFeature<TDefaults extends PanelFeatureDefaults = PanelFeat
    */
   abortController: AbortController | undefined
 
-  /**
-   * Sends a GET request and returns the response.
-   *
-   * @param url - URL to fetch
-   * @returns Response data or `false` on error
-   */
+  /** @returns Response data or `false` on error */
   get: (url: string | URL, options?: PanelRequestOptions) => Promise<Record<string, any> | false>
 
   /**
    * Loads a feature from the server and opens it. The response may open
    * other features too, such as a drawer or a notification. Registers the
    * `on` listeners from `options` after the loaded state is set.
-   *
-   * @param url - Feature URL to load
-   * @returns The feature's state after loading
    */
   load: (url: string | URL, options?: PanelRequestOptions) => Promise<TDefaults>
 
   /**
-   * Opens a feature by URL or state object.
-   * If given a URL, delegates to `load()`. Otherwise sets state directly.
+   * Delegates to `load()` for a URL, otherwise sets the state directly.
    *
    * @param options - Request options, or a function to register as the `submit` listener
-   * @returns The feature's state after opening
    */
   open: (
     feature: string | URL | Partial<TDefaults>,
@@ -211,9 +168,8 @@ export interface PanelFeature<TDefaults extends PanelFeatureDefaults = PanelFeat
 
   /**
    * Sends a POST request to the feature's path.
-   * Uses `props.value` if no value is provided.
    *
-   * @param value - Data to send
+   * @param value - Data to send (default: `props.value`)
    * @returns Response data or `false` on error
    * @throws Error if feature has no path
    */
@@ -256,7 +212,6 @@ export interface PanelResponseActions {
   event?: string | string[]
   /** Text of the success notification. */
   message?: string
-  /** URL to open. */
   redirect?: string | { url: string; options?: PanelRequestOptions } | null
   /**
    * Whether to reload the view, or its reload options, when no `redirect` is
@@ -266,7 +221,6 @@ export interface PanelResponseActions {
 }
 
 /**
- * Success response from modal submission.
  * @source panel/src/panel/modal.ts
  * @source src/Panel/Response/DialogResponse.php
  * @source src/Panel/Response/DrawerResponse.php
@@ -295,7 +249,6 @@ export interface PanelModalDefaults extends PanelFeatureDefaults {
 }
 
 /**
- * Bound listener functions returned by `modal.listeners()`.
  * @source panel/src/panel/modal.ts
  */
 export interface PanelModalListeners {
@@ -308,10 +261,7 @@ export interface PanelModalListeners {
 }
 
 /**
- * Feature shown as an overlay, such as `panel.dialog` and `panel.drawer`,
- * with history navigation, form handling, and open and close states.
- *
- * @typeParam TDefaults - Shape of the modal's default state
+ * Feature shown as an overlay, such as `panel.dialog` and `panel.drawer`.
  *
  * @example
  * ```ts
@@ -358,7 +308,7 @@ export interface PanelModal<TDefaults extends PanelModalDefaults = PanelModalDef
    * button in the modal. Without `input`, keeps focus that is already
    * inside the modal.
    *
-   * @param input - Optional input name to focus
+   * @param input - Input name to focus
    */
   focus: (input?: string) => void
 
@@ -375,19 +325,14 @@ export interface PanelModal<TDefaults extends PanelModalDefaults = PanelModalDef
    */
   input: (value: Record<string, any>) => void
 
-  /**
-   * Returns the listeners to bind on the modal component via `v-on`:
-   * `cancel`, `close`, `input`, `submit`, `success`, plus custom listeners.
-   */
+  /** Returns the listeners to bind on the modal component via `v-on`. */
   listeners: () => PanelModalListeners
 
   /**
-   * Opens the modal by URL or state object.
    * Closes the current notification on first open and marks the modal
    * as open once a component is set.
    *
    * @param options - Request options, or a function to register as the `submit` listener
-   * @returns The modal's state after opening
    */
   open: (
     modal: string | URL | Partial<TDefaults>,
@@ -418,7 +363,6 @@ export interface PanelModal<TDefaults extends PanelModalDefaults = PanelModalDef
    * notification, emits the response's events, then redirects or reloads
    * the view. A registered `success` listener replaces all of this.
    *
-   * @param success - Success response object or message string
    * @returns The `success` listener's result if one is registered, otherwise
    *   the response, a string message wrapped as `{ message }`
    */
@@ -441,8 +385,6 @@ export interface PanelHistoryMilestone {
  * Navigation history of nested dialogs and drawers, each milestone a
  * complete state snapshot.
  *
- * @typeParam TMilestone - Shape of a stored state snapshot
- *
  * @example
  * ```ts
  * // Navigate back in drawer history
@@ -461,7 +403,6 @@ export interface PanelHistory<TMilestone extends { id: string } = PanelHistoryMi
    * Adds a state to history. A state whose `id` is already stored is
    * ignored, unless `replace` is `true`.
    *
-   * @param state - State object with required `id`
    * @param replace - If `true`, replaces the last milestone instead of adding
    * @throws Error if state has no `id`
    */
@@ -489,7 +430,6 @@ export interface PanelHistory<TMilestone extends { id: string } = PanelHistoryMi
    */
   goto: (id: string) => TMilestone | undefined
 
-  /** Checks if a milestone with the given ID exists in history. */
   has: (id: string) => boolean
 
   /**
