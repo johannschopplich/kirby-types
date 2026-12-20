@@ -275,7 +275,9 @@ expectAssignable<TextareaButton>({
 
 // #region Textarea Toolbar Context
 
-// A key pattern like the one Nuxt adds for plugin injections.
+// A key pattern like the one Nuxt adds for plugin injections. It reaches every
+// file of this tsd run, where any `$` key on `ComponentCustomProperties`
+// type-checks.
 declare module 'vue' {
   interface ComponentCustomProperties {
     [key: `$${string}`]: unknown
@@ -422,7 +424,8 @@ expectNotAssignable<WriterToolbarButton>({
 
 // #region Panel App
 // The index signature of `globalProperties` stays open to custom keys without
-// widening the helpers to `any`.
+// widening the helpers to `any`. The custom key has no `$`, which the run-wide
+// `$${string}` pattern would accept without the index signature.
 declare const app: PanelApp
 expectType<PanelHelpers>(app.config.globalProperties.$helper)
 expectType<PanelLibrary>(app.config.globalProperties.$library)
