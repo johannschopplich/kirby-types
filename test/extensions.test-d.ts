@@ -275,6 +275,13 @@ expectAssignable<TextareaButton>({
 
 // #region Textarea Toolbar Context
 
+// A key pattern like the one Nuxt adds for plugin injections.
+declare module 'vue' {
+  interface ComponentCustomProperties {
+    [key: `$${string}`]: unknown
+  }
+}
+
 declare const context: TextareaToolbarContext
 
 expectType<void>(context.command('toggle', '**'))
@@ -284,6 +291,7 @@ expectType<void>(context.close())
 expectType<Record<string, any>>(context.commands)
 expectType<string>(context.$t('toolbar.button.bold'))
 expectType<string>(context.$t('key', { n: 1 }))
+expectType<(event: string, ...args: any[]) => void>(context.$emit)
 // #endregion
 
 // #region Panel Plugin Extensions
@@ -419,7 +427,7 @@ declare const app: PanelApp
 expectType<PanelHelpers>(app.config.globalProperties.$helper)
 expectType<PanelLibrary>(app.config.globalProperties.$library)
 expectType<(string: unknown) => string>(app.config.globalProperties.$esc)
-app.config.globalProperties.$myHelper = () => 1
+app.config.globalProperties.myHelper = () => 1
 // #endregion
 
 // #region Panel Libraries

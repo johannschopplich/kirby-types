@@ -8,6 +8,15 @@ import type { PanelDropdownOption, PanelGlobalProperties } from './index.js'
 
 // #region Textarea Toolbar Context
 
+// Not `Omit`: a key pattern on `ComponentCustomProperties`, such as Nuxt's
+// `$${string}`, absorbs every `$` key, and `Omit` would type each `$` member as
+// the pattern's `unknown`.
+type VueInstanceProperties = {
+  [
+    Key in keyof ComponentPublicInstance as Key extends keyof PanelGlobalProperties ? never : Key
+  ]: ComponentPublicInstance[Key]
+}
+
 /**
  * The toolbar component instance available as `this` in button click handlers.
  *
@@ -20,8 +29,7 @@ import type { PanelDropdownOption, PanelGlobalProperties } from './index.js'
  * @source src/Form/Field/TextareaField.php
  * @source src/Form/Mixin/Upload.php
  */
-export interface TextareaToolbarContext
-  extends PanelGlobalProperties, Omit<ComponentPublicInstance, keyof PanelGlobalProperties> {
+export interface TextareaToolbarContext extends PanelGlobalProperties, VueInstanceProperties {
   /**
    * Runs a command on the textarea:
    * - `"dialog"`: Opens the toolbar dialog of the given name, such as `"link"`, `"email"`, or a plugin's `k-toolbar-<name>-dialog`. The dialog gets the selection as its `value` prop, `{ href, title }`: `href` is `null` unless the selection is a link, and `title` is the link text or the selection, `null` when the selection is empty or a link has no text. The text the dialog emits with `submit` replaces the selection.
